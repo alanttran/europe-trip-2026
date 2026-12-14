@@ -35,7 +35,14 @@ function overview() {
 }
 function dayHTML(i) {
   const x = DAYS[i];
-  const it = x.it.map(r => '<li' + (r[2] ? ' data-p="' + r[2] + '" style="--k:' + K[P[r[2]].k] + '"' : '') + '><span class="t">' + esc(r[0]) + '</span>' + esc(r[1]) + '</li>').join('');
+  const S = window.SEGS || {};
+  let prev = x.pins[0];
+  const it = x.it.map(r => {
+    let seg = '';
+    if (r[2]) { const key = prev + '-' + r[2], g = S[key]; if (g) seg = key; prev = r[2]; }
+    const g = seg && S[seg], hop = g ? '<span class="hop">' + (g.m === 'w' ? '🚶 Walk ' : '🚗 Ride ') + (g.min >= 60 ? Math.floor(g.min / 60) + ' h ' + (g.min % 60) + ' min' : g.min + ' min') + ' · ' + g.km + ' km from ' + esc(P[seg.split('-')[0]].n) + '</span>' : '';
+    return '<li' + (r[2] ? ' data-p="' + r[2] + '"' + (seg ? ' data-s="' + seg + '"' : '') + ' style="--k:' + K[P[r[2]].k] + '"' : '') + '><span class="t">' + esc(r[0]) + '</span>' + esc(r[1]) + hop + '</li>';
+  }).join('');
   const eat = (x.eat || []).map(e => '<div class="eat"><h3>' + esc(e[0]) + '</h3><ul>' + e[1].map(p =>
     '<li><a href="' + esc(p[2]) + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>' + (p[1] ? ' <span>· ' + esc(p[1]) + '</span>' : '') + '</li>').join('') + '</ul></div>').join('');
   return '<div class="dh"><div><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? ' · today' : '') + '</span><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p></div>' +
@@ -55,7 +62,11 @@ function select(i, fly = true) {
 function go(i) { select(Math.max(-1, Math.min(DAYS.length - 1, i))); }
 daysEl.addEventListener('click', e => { const b = e.target.closest('button'); b && select(+b.dataset.i); });
 document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
-dayEl.addEventListener('click', e => { const li = e.target.closest('li[data-p]'); if (li && window.FOCUSPIN) window.FOCUSPIN(li.dataset.p); });
+dayEl.addEventListener('click', e => {
+  const li = e.target.closest('li[data-p]'); if (!li) return;
+  dayEl.querySelectorAll('li.on').forEach(n => n.classList.remove('on')); li.classList.add('on');
+  if (li.dataset.s && window.SHOWSEG) window.SHOWSEG(li.dataset.s); else if (window.FOCUSPIN) { window.SHOWSEG && window.SHOWSEG(null); window.FOCUSPIN(li.dataset.p); }
+});
 const h = location.hash.match(/^#day-(\d+)$/);
 select(h ? Math.min(DAYS.length - 1, +h[1]) : (todayIdx >= 0 ? todayIdx : -1), false);
 
@@ -88,6 +99,10 @@ try {
       paint: { 'line-color': '#d7263d', 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 3, 12, 6] } });
     map.addLayer({ id: 'legs-f', type: 'line', source: 'legs', filter: ['==', ['get', 'k'], 'flight'], layout: { 'line-cap': 'round' },
       paint: { 'line-color': '#4b5bd6', 'line-width': 3, 'line-dasharray': [2, 1.5] } });
+    map.addSource('seg', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'seg-casing', type: 'line', source: 'seg', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': 9 } });
+    map.addLayer({ id: 'seg', type: 'line', source: 'seg', layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['match', ['get', 'm'], 'w', '#0a8f6a', '#e07a00'], 'line-width': 5, 'line-dasharray': ['match', ['get', 'm'], 'w', ['literal', [0.1, 1.8]], ['literal', [1, 0]]] } });
     cities.forEach(c => c.addTo(map));
     show(cur, false);
   });
@@ -134,7 +149,19 @@ try {
   }
   map.on('zoom', togglePins);
 
-  window.MAPSHOW = show;
+  window.MAPSHOW = (i, fly) => { setSeg(null); show(i, fly); };
+  function setSeg(key) {
+    const src = map.getSource('seg'); if (!src) return;
+    const g = key && (window.SEGS || {})[key];
+    src.setData({ type: 'FeatureCollection', features: g ? [{ type: 'Feature', properties: { m: g.m }, geometry: { type: 'LineString', coordinates: g.c } }] : [] });
+    return g;
+  }
+  window.SHOWSEG = key => {
+    const g = setSeg(key); if (!g) return;
+    const b = g.c.reduce((bb, p) => bb.extend(p), new maplibregl.LngLatBounds(g.c[0], g.c[0]));
+    const narrow = innerWidth < 860;
+    map.fitBounds(b, { padding: narrow ? 60 : { top: 100, bottom: 80, left: 90, right: 90 }, maxZoom: 17, pitch: threeD ? 50 : 0, duration: RM ? 0 : 1400, essential: true });
+  };
   window.FOCUSPIN = id => map.flyTo({ center: P[id].ll, zoom: 16, pitch: threeD ? 60 : 0, duration: RM ? 0 : 1600, essential: true });
 
   document.getElementById('ov').addEventListener('click', () => select(-1));
