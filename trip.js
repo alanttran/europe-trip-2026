@@ -18,7 +18,7 @@ window.TRIP = {
     eis: { n: 'Iron Bridge (Eiserner Steg)', k: 'sight', ll: [8.6847, 50.1079] },
     zei: { n: 'Zeil shopping street', k: 'sight', ll: [8.6857, 50.1143] },
     nue: { n: 'Nuremberg Christmas market', k: 'market', ll: [11.0775, 49.4540] },
-    stg: { n: 'Stages Hotel Prague', k: 'hotel', ll: [14.4930, 50.1046] },
+    stg: { n: 'Stages Hotel Prague', k: 'hotel', ll: [14.4958, 50.1044] },
     chb: { n: 'Charles Bridge', k: 'sight', ll: [14.4114, 50.0865] },
     ots: { n: 'Old Town Square market', k: 'market', ll: [14.4213, 50.0875] },
     par: { n: 'Pařížská Street', k: 'sight', ll: [14.4190, 50.0905] },
