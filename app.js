@@ -101,8 +101,8 @@ try {
       paint: { 'line-color': '#4b5bd6', 'line-width': 3, 'line-dasharray': [2, 1.5] } });
     map.addSource('seg', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'seg-casing', type: 'line', source: 'seg', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': 9 } });
-    map.addLayer({ id: 'seg', type: 'line', source: 'seg', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': ['match', ['get', 'm'], 'w', '#0a8f6a', '#e07a00'], 'line-width': 5, 'line-dasharray': ['match', ['get', 'm'], 'w', ['literal', [0.1, 1.8]], ['literal', [1, 0]]] } });
+    map.addLayer({ id: 'seg-d', type: 'line', source: 'seg', filter: ['==', ['get', 'm'], 'd'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#e07a00', 'line-width': 5 } });
+    map.addLayer({ id: 'seg-w', type: 'line', source: 'seg', filter: ['==', ['get', 'm'], 'w'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#0a8f6a', 'line-width': 5, 'line-dasharray': [0.1, 1.8] } });
     cities.forEach(c => c.addTo(map));
     show(cur, false);
   });
