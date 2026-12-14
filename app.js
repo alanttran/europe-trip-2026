@@ -1,0 +1,155 @@
+{
+const T = window.TRIP, P = T.places;
+const K = { hotel: '#e3a21a', sight: '#1d6b57', market: '#d7263d', stop: '#4b5bd6' };
+const CITIES = [['Frankfurt', 8.682, 50.11], ['Nuremberg', 11.0775, 49.4539], ['Prague', 14.4213, 50.0875], ['Český Krumlov', 14.3175, 48.8127], ['Vienna', 16.3731, 48.2085]];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pd = s => { const [a, b, c] = s.split('-').map(Number); return new Date(a, b - 1, c); };
+const fmt = s => pd(s).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const DAYS = T.days;
+const todayIdx = DAYS.findIndex(x => pd(x.d).getTime() === today.getTime());
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ll = p => typeof p === 'string' ? P[p].ll : p;
+
+// header countdown
+{
+  const s = pd(T.start), e = pd(T.end), n = Math.round((s - today) / 864e5);
+  const cd = document.getElementById('cd'), cl = document.getElementById('cdl');
+  if (today < s) { cd.textContent = n + (n === 1 ? ' day' : ' days'); cl.textContent = 'until we leave'; }
+  else if (today > e) { cd.textContent = 'Home'; cl.textContent = 'Trip complete'; }
+  else { cd.textContent = 'Day ' + todayIdx; cl.textContent = 'Today: ' + DAYS[todayIdx].c; }
+}
+
+// panel
+const daysEl = document.getElementById('days'), dayEl = document.getElementById('day');
+daysEl.innerHTML = '<button type="button" data-i="-1">Overview<small>All days</small></button>' +
+  DAYS.map((x, i) => '<button type="button" data-i="' + i + '"' + (i === todayIdx ? ' class="today"' : '') + '>' +
+    esc(fmt(x.d).split(', ')[1]) + '<small>' + esc(i === 0 ? 'Depart' : x.c.split(' → ')[0]) + '</small></button>').join('');
+
+function overview() {
+  const legs = [['Dec 16–17', 'f', 'Fly San Diego → Frankfurt', 100], ['Dec 17–19', '', 'Frankfurt · 2 nights', 50], ['Dec 19', 'v', 'Van · Nuremberg stop', 62],
+    ['Dec 19–22', '', 'Prague · 3 nights', 70], ['Dec 22', 'v', 'Van · Český Krumlov stop', 68], ['Dec 22–26', '', 'Vienna · 4 nights', 90], ['Dec 26', 'f', 'Fly home / on to Beijing', 100]];
+  return '<div class="dh"><div><h2>The whole route</h2><p>10 days, 3 cities, 2 van rides, 9 nights</p></div></div><div class="legs">' +
+    legs.map(l => '<div class="leg"><span>' + l[0] + '</span><div class="b ' + l[1] + '" style="width:' + l[3] + '%">' + esc(l[2]) + '</div></div>').join('') +
+    '</div><p class="note">Pins are approximate. Restaurant links open Google Maps. Map © OpenStreetMap contributors, OpenFreeMap; terrain from Mapzen/AWS Terrain Tiles.</p>';
+}
+function dayHTML(i) {
+  const x = DAYS[i];
+  const it = x.it.map(r => '<li' + (r[2] ? ' data-p="' + r[2] + '" style="--k:' + K[P[r[2]].k] + '"' : '') + '><span class="t">' + esc(r[0]) + '</span>' + esc(r[1]) + '</li>').join('');
+  const eat = (x.eat || []).map(e => '<div class="eat"><h3>' + esc(e[0]) + '</h3><ul>' + e[1].map(p =>
+    '<li><a href="' + esc(p[2]) + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>' + (p[1] ? ' <span>· ' + esc(p[1]) + '</span>' : '') + '</li>').join('') + '</ul></div>').join('');
+  return '<div class="dh"><div><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? ' · today' : '') + '</span><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p></div>' +
+    '<div class="nav"><button type="button" id="pv" aria-label="Previous day">‹</button><button type="button" id="nx" aria-label="Next day">›</button></div></div><ol class="tl">' + it + '</ol>' + eat;
+}
+let cur = -2;
+function select(i, fly = true) {
+  cur = i;
+  for (const b of daysEl.children) b.setAttribute('aria-pressed', String(+b.dataset.i === i));
+  const b = daysEl.querySelector('[data-i="' + i + '"]'); b && b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  dayEl.innerHTML = i < 0 ? overview() : dayHTML(i);
+  const pv = document.getElementById('pv'), nx = document.getElementById('nx');
+  pv && pv.addEventListener('click', () => go(i - 1)); nx && nx.addEventListener('click', () => go(i + 1));
+  try { history.replaceState(null, '', i < 0 ? '#overview' : '#day-' + i); } catch (e) {}
+  if (window.MAPSHOW) window.MAPSHOW(i, fly);
+}
+function go(i) { select(Math.max(-1, Math.min(DAYS.length - 1, i))); }
+daysEl.addEventListener('click', e => { const b = e.target.closest('button'); b && select(+b.dataset.i); });
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+dayEl.addEventListener('click', e => { const li = e.target.closest('li[data-p]'); if (li && window.FOCUSPIN) window.FOCUSPIN(li.dataset.p); });
+const h = location.hash.match(/^#day-(\d+)$/);
+select(h ? Math.min(DAYS.length - 1, +h[1]) : (todayIdx >= 0 ? todayIdx : -1), false);
+
+// map
+function arc(a, b, n = 64) {
+  const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const c = [m[0] - (b[1] - a[1]) * .25, m[1] + (b[0] - a[0]) * .25 + d * .15];
+  const out = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; out.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]); }
+  return out;
+}
+function legGeo(id) { const L = T.legs[id], pts = L.path.map(ll); return L.k === 'flight' ? arc(pts[0], pts[1]) : pts; }
+
+try {
+  const map = new maplibregl.Map({
+    container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty',
+    center: [12.6, 49.3], zoom: 5.6, pitch: 45, bearing: -10, maxPitch: 75, attributionControl: { compact: true }
+  });
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+  let threeD = true, rotating = false;
+  const legIds = Object.keys(T.legs);
+
+  map.on('load', () => {
+    map.addSource('dem', { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 14 });
+    const firstSym = map.getStyle().layers.find(l => l.type === 'symbol');
+    map.addLayer({ id: 'hills', type: 'hillshade', source: 'dem', paint: { 'hillshade-exaggeration': .35, 'hillshade-shadow-color': '#0f3b2e' } }, firstSym && firstSym.id);
+    map.setTerrain({ source: 'dem', exaggeration: 1.4 });
+    map.addSource('legs', { type: 'geojson', data: { type: 'FeatureCollection', features: legIds.map(id => ({ type: 'Feature', properties: { id, k: T.legs[id].k }, geometry: { type: 'LineString', coordinates: legGeo(id) } })) } });
+    map.addLayer({ id: 'legs-casing', type: 'line', source: 'legs', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': 7, 'line-opacity': .8 } });
+    map.addLayer({ id: 'legs', type: 'line', source: 'legs', layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['match', ['get', 'k'], 'flight', '#4b5bd6', '#d7263d'], 'line-width': 4, 'line-dasharray': [2, 1.5] } });
+    cities.forEach(c => c.addTo(map));
+    show(cur, false);
+  });
+
+  const mkEl = (cls, html) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'pin ' + cls; e.innerHTML = html; return e; };
+  const cities = CITIES.map(([n, lo, la]) => new maplibregl.Marker({ element: mkEl('city', esc(n)), anchor: 'bottom' }).setLngLat([lo, la]));
+  let pins = [], here = null;
+
+  function show(i, fly) {
+    pins.forEach(p => p.remove()); pins = [];
+    if (here) { here.remove(); here = null; }
+    const x = i < 0 ? null : DAYS[i];
+    const active = x ? x.legs || [] : legIds;
+    if (map.getLayer('legs')) {
+      const op = ['case', ['in', ['get', 'id'], ['literal', active]], 1, .25];
+      map.setPaintProperty('legs', 'line-opacity', op); map.setPaintProperty('legs-casing', 'line-opacity', ['*', op, .8]);
+    }
+    (x ? x.pins : []).forEach(id => {
+      const p = P[id], el = mkEl('', '<b style="background:' + K[p.k] + '"></b>' + esc(p.n));
+      el.addEventListener('click', () => {
+        dayEl.querySelectorAll('li.on').forEach(n => n.classList.remove('on'));
+        const li = dayEl.querySelector('li[data-p="' + id + '"]');
+        if (li) { li.classList.add('on'); li.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }); }
+      });
+      pins.push(new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat(p.ll).addTo(map));
+    });
+    if (x && i === todayIdx) {
+      const hid = [...x.pins].reverse().find(id => P[id].k === 'hotel');
+      if (hid) here = new maplibregl.Marker({ element: mkEl('here', 'You are here'), anchor: 'top', offset: [0, 8] }).setLngLat(P[hid].ll).addTo(map);
+    }
+    let pts;
+    if (!x) pts = legIds.filter(k => T.legs[k].k === 'van').flatMap(legGeo);
+    else if (x.legs && T.legs[x.legs[0]].k === 'van') pts = x.legs.flatMap(legGeo);
+    else pts = x.pins.map(ll);
+    const b = pts.reduce((bb, p) => bb.extend(p), new maplibregl.LngLatBounds(pts[0], pts[0]));
+    const narrow = innerWidth < 860;
+    map.fitBounds(b, { padding: narrow ? 50 : { top: 90, bottom: 60, left: 70, right: 70 }, maxZoom: 15, pitch: threeD ? 55 : 0, bearing: threeD ? -12 : 0, duration: fly && !RM ? 2200 : 0, essential: true });
+    togglePins();
+  }
+  function togglePins() {
+    const z = map.getZoom();
+    cities.forEach(c => { c.getElement().style.display = z > 10.5 ? 'none' : ''; });
+    pins.forEach(p => { p.getElement().style.display = z < 8.5 ? 'none' : ''; });
+  }
+  map.on('zoom', togglePins);
+
+  window.MAPSHOW = show;
+  window.FOCUSPIN = id => map.flyTo({ center: P[id].ll, zoom: 16, pitch: threeD ? 60 : 0, duration: RM ? 0 : 1600, essential: true });
+
+  document.getElementById('ov').addEventListener('click', () => select(-1));
+  document.getElementById('d3').addEventListener('click', e => {
+    threeD = !threeD; e.currentTarget.setAttribute('aria-pressed', String(threeD));
+    map.setTerrain(threeD ? { source: 'dem', exaggeration: 1.4 } : null);
+    map.easeTo({ pitch: threeD ? 55 : 0, bearing: threeD ? -12 : 0, duration: RM ? 0 : 800 });
+  });
+  document.getElementById('rt').addEventListener('click', e => {
+    rotating = !rotating; e.currentTarget.setAttribute('aria-pressed', String(rotating));
+    const spin = () => { if (!rotating) return; map.setBearing(map.getBearing() + .08); requestAnimationFrame(spin); };
+    spin();
+  });
+  map.on('mousedown', () => { if (rotating) document.getElementById('rt').click(); });
+  map.on('touchstart', () => { if (rotating) document.getElementById('rt').click(); });
+  map.on('error', e => console.warn(e && e.error));
+} catch (e) {
+  document.getElementById('err').style.display = 'grid';
+}
+}
