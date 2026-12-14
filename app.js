@@ -33,19 +33,21 @@ function overview() {
     legs.map(l => '<div class="leg"><span>' + l[0] + '</span><div class="b ' + l[1] + '" style="width:' + l[3] + '%">' + esc(l[2]) + '</div></div>').join('') +
     '</div><p class="note">Pins are approximate. Restaurant links open Google Maps. Map © OpenStreetMap contributors, OpenFreeMap; terrain from Mapzen/AWS Terrain Tiles.</p>';
 }
+const dur = m => m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min';
 function dayHTML(i) {
   const x = DAYS[i];
   const S = window.SEGS || {};
-  let prev = x.pins[0];
+  let prev = x.pins[0], ride = 0, walk = 0;
   const it = x.it.map(r => {
     let seg = '';
-    if (r[2]) { const key = prev + '-' + r[2], g = S[key]; if (g) seg = key; prev = r[2]; }
-    const g = seg && S[seg], hop = g ? '<span class="hop">' + (g.m === 'w' ? '🚶 Walk ' : '🚗 Ride ') + (g.min >= 60 ? Math.floor(g.min / 60) + ' h ' + (g.min % 60) + ' min' : g.min + ' min') + ' · ' + g.km + ' km from ' + esc(P[seg.split('-')[0]].n) + '</span>' : '';
+    if (r[2]) { const key = prev + '-' + r[2], g = S[key]; if (g) { seg = key; if (g.m === 'w') walk += g.min; else ride += g.min; } prev = r[2]; }
+    const g = seg && S[seg], hop = g ? '<span class="hop">' + (g.m === 'w' ? '🚶 Walk ' : '🚗 Ride ') + dur(g.min) + ' · ' + g.km + ' km from ' + esc(P[seg.split('-')[0]].n) + '</span>' : '';
     return '<li' + (r[2] ? ' data-p="' + r[2] + '"' + (seg ? ' data-s="' + seg + '"' : '') + ' style="--k:' + K[P[r[2]].k] + '"' : '') + '><span class="t">' + esc(r[0]) + '</span>' + esc(r[1]) + hop + '</li>';
   }).join('');
   const eat = (x.eat || []).map(e => '<div class="eat"><h3>' + esc(e[0]) + '</h3><ul>' + e[1].map(p =>
     '<li><a href="' + esc(p[2]) + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>' + (p[1] ? ' <span>· ' + esc(p[1]) + '</span>' : '') + '</li>').join('') + '</ul></div>').join('');
-  return '<div class="dh"><div><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? ' · today' : '') + '</span><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p></div>' +
+  const est = ride + walk ? '<p class="est">⏱ About ' + dur(ride + walk) + ' getting around' + (ride && walk ? ' (🚗 ' + dur(ride) + ', 🚶 ' + dur(walk) + ')' : ride ? ' by car' : ' on foot') + '</p>' : '';
+  return '<div class="dh"><div><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? ' · today' : '') + '</span><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p>' + est + '</div>' +
     '<div class="nav"><button type="button" id="pv" aria-label="Previous day">‹</button><button type="button" id="nx" aria-label="Next day">›</button></div></div><ol class="tl">' + it + '</ol>' + eat;
 }
 let cur = -2;
