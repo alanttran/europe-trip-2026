@@ -37,13 +37,15 @@ const dur = m => m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) 
 function dayHTML(i) {
   const x = DAYS[i];
   const S = window.SEGS || {};
+  const TR = window.TRIP.transit || {}, HT = window.TRIP.howto || {}, cities = new Set();
   let prev = x.pins[0], ride = 0, walk = 0;
   const it = x.it.map(r => {
     let seg = '';
-    if (r[2]) { const key = prev + '-' + r[2], g = S[key]; if (g) { seg = key; if (g.m === 'w') walk += g.min; else ride += g.min; } prev = r[2]; }
-    const g = seg && S[seg], hop = g ? '<span class="hop">' + (g.m === 'w' ? '🚶 Walk ' : '🚗 Ride ') + dur(g.min) + ' · ' + g.km + ' km from ' + esc(P[seg.split('-')[0]].n) + '</span>' : '';
+    if (r[2]) { const key = prev + '-' + r[2], g = S[key]; if (g) { seg = key; if (TR[key]) cities.add(TR[key].c); if (g.m === 'w') walk += g.min; else ride += g.min; } prev = r[2]; }
+    const g = seg && S[seg], hop = g ? '<span class="hop">' + (g.m === 'w' ? '🚶 Walk ' : '🚗 Ride ') + dur(g.min) + ' · ' + g.km + ' km from ' + esc(P[seg.split('-')[0]].n) + '</span>' + (TR[seg] ? '<span class="hop pt">🚇 Or by transit: ' + esc(TR[seg].t) + '</span>' : '') : '';
     return '<li' + (r[2] ? ' data-p="' + r[2] + '"' + (seg ? ' data-s="' + seg + '"' : '') + ' style="--k:' + K[P[r[2]].k] + '"' : '') + '><span class="t">' + esc(r[0]) + '</span>' + esc(r[1]) + hop + '</li>';
   }).join('');
+  const pt = [...cities].filter(c => HT[c]).map(c => '<div class="eat"><h3>🚇 Public transport in ' + esc(c) + '</h3><p class="pth">' + esc(HT[c]) + '</p></div>').join('');
   const eat = (x.eat || []).map(e => '<div class="eat"><h3>' + esc(e[0]) + '</h3><ul>' + e[1].map(p =>
     '<li><a href="' + esc(p[2]) + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>' + (p[1] ? ' <span>· ' + esc(p[1]) + '</span>' : '') + '</li>').join('') + '</ul></div>').join('');
   const clk = t => { const m = t.match(/(\d+):(\d+) (AM|PM)/); return (m[1] % 12 + (m[3] === 'PM' ? 12 : 0)) * 60 + +m[2]; };
@@ -53,7 +55,7 @@ function dayHTML(i) {
     (move ? '<p class="est sub">⏱ ' + (span ? 'Of that, ' : 'About ') + move + '</p>' : '') +
     (x.tip ? '<p class="tip">💡 ' + esc(x.tip) + '</p>' : '');
   return '<div class="dh"><div><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? ' · today' : '') + '</span><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p>' + est + '</div>' +
-    '<div class="nav"><button type="button" id="pv" aria-label="Previous day">‹</button><button type="button" id="nx" aria-label="Next day">›</button></div></div><ol class="tl">' + it + '</ol>' + eat;
+    '<div class="nav"><button type="button" id="pv" aria-label="Previous day">‹</button><button type="button" id="nx" aria-label="Next day">›</button></div></div><ol class="tl">' + it + '</ol>' + eat + pt;
 }
 let cur = -2;
 function select(i, fly = true) {

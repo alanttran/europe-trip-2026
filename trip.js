@@ -39,6 +39,33 @@ window.TRIP = {
     vie: { n: 'Vienna Airport (VIE)', k: 'stop', ll: [16.5697, 48.1103] }
   },
 
+  // Public transport alternative for each ride, keyed like SEGS ('from-to'). c: city for the how-to box.
+  transit: {
+    'fra-hfr': { c: 'Frankfurt', t: 'S8 or S9 to Hauptbahnhof (about 12 min), then any S3–S6 two stops to Messe and a 5 min walk. About 35 min.' },
+    'hfr-fra': { c: 'Frankfurt', t: '5 min walk to Messe, any S3–S6 two stops to Hauptbahnhof, then S8 or S9 to the airport. About 35 min.' },
+    'fra-rom': { c: 'Frankfurt', t: 'S8 or S9 straight to Hauptwache (about 15 min), then an 8 min walk to the Römer. About 25 min.' },
+    'rom-hfr': { c: 'Frankfurt', t: '8 min walk to Hauptwache, any S3–S6 to Messe (about 6 min), then a 5 min walk. About 25 min.' },
+    'hfr-sta': { c: 'Frankfurt', t: 'S-Bahn from Messe to Hauptbahnhof (3 min), then a 15 min walk over the Holbeinsteg footbridge. About 25 min.' },
+    'zei-hfr': { c: 'Frankfurt', t: 'Any S3–S6 from Hauptwache or Konstablerwache to Messe (about 8 min), then a 5 min walk. About 20 min.' },
+    'stg-chb': { c: 'Prague', t: 'Metro B from Českomoravská (next to the hotel) to Můstek, metro A one stop to Staroměstská, then a 5 min walk. About 30 min.' },
+    'chb-stg': { c: 'Prague', t: '5 min walk to Staroměstská, metro A one stop to Můstek, then metro B to Českomoravská. About 30 min.' },
+    'stg-ots': { c: 'Prague', t: 'Metro B from Českomoravská to Náměstí Republiky (about 10 min), then a 7 min walk. About 20 min.' },
+    'par-stg': { c: 'Prague', t: '5 min walk to Staroměstská, metro A to Můstek, then metro B to Českomoravská. About 25 min.' },
+    'ots-stg': { c: 'Prague', t: '7 min walk to Náměstí Republiky, then metro B to Českomoravská. About 20 min.' },
+    'stg-cas': { c: 'Prague', t: 'Metro B to Můstek, metro A to Malostranská, then tram 22 or 23 up to the Pražský hrad stop. About 40 min.' },
+    'nas-sch': { c: 'Vienna', t: 'U4 from Kettenbrückengasse to Schönbrunn (about 12 min), then a 7 min walk. About 20 min.' },
+    'sch-hil': { c: 'Vienna', t: 'U4 from Schönbrunn to Landstraße (about 17 min), then an 8 min walk. About 30 min. Runs until after midnight.' },
+    'rat-hil': { c: 'Vienna', t: 'Tram 71 from Rathausplatz/Burgtheater to Unteres Belvedere (about 15 min), then a 3 min walk. About 20 min.' },
+    'hil-vie': { c: 'Vienna', t: '8 min walk to Wien Mitte, then the CAT express train, 16 min nonstop. About 30 min.' }
+  },
+
+  // How easy transit is for a visitor, per city. Shown on days that have a transit option.
+  howto: {
+    Frankfurt: 'Easy. Buy tickets in the RMVgo app (in English) or at station machines; they are valid right away, with no stamping. A day ticket costs less than two singles, but the Frankfurt day ticket does not cover the airport. Ask the hotel about the 2-day Frankfurt hotel guest ticket (about €14, airport included, others can ride along). Signs are in German and English.',
+    Prague: 'Very easy and cheap. Metro B stops right by the hotel. Buy in the PID Lítačka app (30 min 36 CZK, 90 min 46 CZK, 24 h 140 CZK) and activate it before boarding, or tap a contactless card on the terminal inside trams. Stamp paper tickets once in the yellow machine. Inspectors fine riders without a valid ticket.',
+    Vienna: 'Very easy. Wien Mitte (U3, U4, CAT) is an 8 min walk and tram 71 stops on Rennweg by the hotel. A single is €3.20 (€3.00 in the WienMobil app); 24 h is €10.20 (€9.70 in the app). Stamp paper tickets in the blue machine at the U-Bahn entrance or on the tram before riding.'
+  },
+
   // van legs follow the stops in order; flights are drawn as arcs
   legs: {
     in: { k: 'flight', path: [[2.0, 51.6], [8.5622, 50.0379]], label: 'From San Diego' },
