@@ -74,9 +74,9 @@ window.TRIP = {
                         ['DEINER', 'Belgian fries and döner', 'https://maps.app.goo.gl/FciPK9An6sDiCxDD6']]]] },
 
     { d: '2026-12-19', t: 'Frankfurt to Prague', c: 'Frankfurt → Nuremberg → Prague', legs: ['fp'], pins: ['hfr', 'nue', 'stg', 'chb'],
-      it: [['10:00 AM', 'Private van from the hotel, about 5 hours of driving.', 'hfr'],
+      it: [['10:00 AM', 'Private van from the hotel: about 2.4 h (229 km) to Nuremberg.', 'hfr'],
            ['~12:30–2:30 PM', 'Nuremberg Christmas market stop (open 10 AM–9 PM).', 'nue'],
-           ['~5:30–6 PM', 'Check in at Stages Hotel, next to O2 Arena.', 'stg'],
+           ['~5:30–6 PM', 'About 3.2 h (302 km) on to Prague, then check in at Stages Hotel.', 'stg'],
            ['Evening', 'Charles Bridge lit up at night, about 20 min by Bolt.', 'chb']],
       eat: [['Lunch', [['Nuremberg market', 'Rostbratwurst (3 in a bun), Lebkuchen', gm('Nürnberger Christkindlesmarkt')]]]] },
 
@@ -95,10 +95,10 @@ window.TRIP = {
                                ['Hua Long Zhai', 'Northern Chinese dumplings', gm('Hua Long Zhai Praha')]]]] },
 
     { d: '2026-12-22', t: 'Prague to Vienna via Český Krumlov', c: 'Prague → Český Krumlov → Vienna', legs: ['pv'], pins: ['stg', 'ckc', 'cks', 'hil'],
-      it: [['9:00 AM', 'Private van pickup at the hotel.', 'stg'],
+      it: [['9:00 AM', 'Private van pickup: about 2.2 h (177 km) to Český Krumlov.', 'stg'],
            ['~11:30 AM', 'Český Krumlov. Castle museum and tower are closed Dec 21–31; walk the courtyards and old town.', 'ckc'],
            ['12:30–1:30 PM', 'Lunch by the river, then the Christmas market on the square.', 'cks'],
-           ['1:30 PM', 'Leave for Vienna, about 3 hours.'],
+           ['1:30 PM', 'Leave for Vienna, about 3 h (207 km).'],
            ['~4:30–5 PM', 'Check in at HiLight Suites.', 'hil']],
       eat: [['Dinner after check-in', [['Gasthaus Pöschl', 'Schnitzel and Tafelspitz', gm('Gasthaus Pöschl Wien')],
                                        ['Pfudl', 'Cozy home-style Beisl', gm('Gasthaus Pfudl Wien')],

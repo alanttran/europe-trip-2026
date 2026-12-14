@@ -27,8 +27,8 @@ daysEl.innerHTML = '<button type="button" data-i="-1">Overview<small>All days</s
     esc(fmt(x.d).split(', ')[1]) + '<small>' + esc(i === 0 ? 'Depart' : x.c.split(' → ')[0]) + '</small></button>').join('');
 
 function overview() {
-  const legs = [['Dec 16–17', 'f', 'Fly San Diego → Frankfurt', 100], ['Dec 17–19', '', 'Frankfurt · 2 nights', 50], ['Dec 19', 'v', 'Van · Nuremberg stop', 62],
-    ['Dec 19–22', '', 'Prague · 3 nights', 70], ['Dec 22', 'v', 'Van · Český Krumlov stop', 68], ['Dec 22–26', '', 'Vienna · 4 nights', 90], ['Dec 26', 'f', 'Fly home / on to Beijing', 100]];
+  const legs = [['Dec 16–17', 'f', 'Fly San Diego → Frankfurt', 100], ['Dec 17–19', '', 'Frankfurt · 2 nights', 50], ['Dec 19', 'v', 'Van · 531 km via Nuremberg', 66],
+    ['Dec 19–22', '', 'Prague · 3 nights', 70], ['Dec 22', 'v', 'Van · 383 km via Český Krumlov', 72], ['Dec 22–26', '', 'Vienna · 4 nights', 90], ['Dec 26', 'f', 'Fly home / on to Beijing', 100]];
   return '<div class="dh"><div><h2>The whole route</h2><p>10 days, 3 cities, 2 van rides, 9 nights</p></div></div><div class="legs">' +
     legs.map(l => '<div class="leg"><span>' + l[0] + '</span><div class="b ' + l[1] + '" style="width:' + l[3] + '%">' + esc(l[2]) + '</div></div>').join('') +
     '</div><p class="note">Pins are approximate. Restaurant links open Google Maps. Map © OpenStreetMap contributors, OpenFreeMap; terrain from Mapzen/AWS Terrain Tiles.</p>';
@@ -66,7 +66,7 @@ function arc(a, b, n = 64) {
   const out = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; out.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]); }
   return out;
 }
-function legGeo(id) { const L = T.legs[id], pts = L.path.map(ll); return L.k === 'flight' ? arc(pts[0], pts[1]) : pts; }
+function legGeo(id) { const L = T.legs[id], pts = L.path.map(ll); if (L.k === 'flight') return arc(pts[0], pts[1]); return (window.ROUTES && window.ROUTES[id]) || pts; }
 
 try {
   const map = new maplibregl.Map({
@@ -84,8 +84,10 @@ try {
     map.setTerrain({ source: 'dem', exaggeration: 1.4 });
     map.addSource('legs', { type: 'geojson', data: { type: 'FeatureCollection', features: legIds.map(id => ({ type: 'Feature', properties: { id, k: T.legs[id].k }, geometry: { type: 'LineString', coordinates: legGeo(id) } })) } });
     map.addLayer({ id: 'legs-casing', type: 'line', source: 'legs', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': 7, 'line-opacity': .8 } });
-    map.addLayer({ id: 'legs', type: 'line', source: 'legs', layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': ['match', ['get', 'k'], 'flight', '#4b5bd6', '#d7263d'], 'line-width': 4, 'line-dasharray': [2, 1.5] } });
+    map.addLayer({ id: 'legs', type: 'line', source: 'legs', filter: ['==', ['get', 'k'], 'van'], layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': '#d7263d', 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 3, 12, 6] } });
+    map.addLayer({ id: 'legs-f', type: 'line', source: 'legs', filter: ['==', ['get', 'k'], 'flight'], layout: { 'line-cap': 'round' },
+      paint: { 'line-color': '#4b5bd6', 'line-width': 3, 'line-dasharray': [2, 1.5] } });
     cities.forEach(c => c.addTo(map));
     show(cur, false);
   });
@@ -101,7 +103,7 @@ try {
     const active = x ? x.legs || [] : legIds;
     if (map.getLayer('legs')) {
       const op = ['case', ['in', ['get', 'id'], ['literal', active]], 1, .25];
-      map.setPaintProperty('legs', 'line-opacity', op); map.setPaintProperty('legs-casing', 'line-opacity', ['*', op, .8]);
+      map.setPaintProperty('legs', 'line-opacity', op); map.setPaintProperty('legs-f', 'line-opacity', op); map.setPaintProperty('legs-casing', 'line-opacity', ['*', op, .8]);
     }
     (x ? x.pins : []).forEach(id => {
       const p = P[id], el = mkEl('', '<b style="background:' + K[p.k] + '"></b>' + esc(p.n));
