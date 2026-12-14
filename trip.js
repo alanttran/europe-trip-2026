@@ -12,7 +12,7 @@ window.TRIP = {
   // kind: hotel | sight | market | stop
   places: {
     fra: { n: 'Frankfurt Airport (FRA)', k: 'stop', ll: [8.5622, 50.0379] },
-    hfr: { n: 'Hampton by Hilton City Centre Messe', k: 'hotel', ll: [8.6478, 50.1068] },
+    hfr: { n: 'Hampton by Hilton City Centre Messe', k: 'hotel', ll: [8.6470, 50.1097] },
     rom: { n: 'Römerberg Christmas market', k: 'market', ll: [8.6821, 50.1105] },
     sta: { n: 'Städel Museum', k: 'sight', ll: [8.6741, 50.1029] },
     eis: { n: 'Iron Bridge (Eiserner Steg)', k: 'sight', ll: [8.6847, 50.1079] },
@@ -26,7 +26,7 @@ window.TRIP = {
     gol: { n: 'Golden Lane', k: 'sight', ll: [14.4037, 50.0921] },
     ckc: { n: 'Český Krumlov Castle', k: 'sight', ll: [14.3175, 48.8127] },
     cks: { n: 'Český Krumlov Christmas market', k: 'market', ll: [14.3152, 48.8106] },
-    hil: { n: 'HiLight Suites', k: 'hotel', ll: [16.3801, 48.2015] },
+    hil: { n: 'HiLight Suites', k: 'hotel', ll: [16.3803, 48.2014] },
     nas: { n: 'Naschmarkt', k: 'sight', ll: [16.3625, 48.1985] },
     sch: { n: 'Schönbrunn Palace', k: 'sight', ll: [16.3122, 48.1849] },
     fre: { n: 'Freyung market', k: 'market', ll: [16.3650, 48.2116] },
