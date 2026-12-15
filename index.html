@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#9bd5f7">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%239bd5f7%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2730%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2741%27 cy=%2751%27 r=%274%27 fill=%27%232a4a7a%27/%3E%3Ccircle cx=%2759%27 cy=%2751%27 r=%274%27 fill=%27%232a4a7a%27/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="img/c13.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Central Europe winter trip</title>
 <meta name="description" content="A 3D map of a ten-day winter trip through Frankfurt, Nuremberg, Prague, Český Krumlov and Vienna, day by day.">
@@ -23,8 +23,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 header{position:relative;background:linear-gradient(180deg,var(--h1),var(--h2));color:var(--hink);padding:clamp(16px,2.6vw,28px) max(4vw,16px) clamp(30px,4vw,44px)}
-header .row{padding-right:84px;position:relative;z-index:1}
-.hero{position:absolute;right:max(4vw,16px);top:12px;width:76px;height:auto}
+header .row{padding-right:108px;position:relative;z-index:1}
+.hero{position:absolute;right:max(4vw,12px);top:14px;width:104px;height:auto}
 .cloud{position:absolute;opacity:.55;fill:#fff}
 .c1{width:90px;right:34%;top:10px}.c2{width:60px;left:48%;bottom:30px}
 .wave{position:absolute;left:0;bottom:-1px;width:100%;height:22px;display:block}
@@ -47,14 +47,14 @@ main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);max-wi
 .pin .n{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;margin-right:0}
 .pin.short{padding:2px}.pin.short .nm{display:none}
 #ex{display:none}
-.cn{width:1.6em;height:1.6em;vertical-align:-.45em;flex:none}.cn.sm{width:1.35em;height:1.35em;vertical-align:-.3em}
-.pin.here{padding-left:3px}.pin.here .cn{width:24px;height:24px;background:#fff;border-radius:50%}
-.fly{width:54px;height:54px;filter:drop-shadow(0 3px 4px #0003);animation:bob 2.4s ease-in-out infinite}
+.cn{height:1.8em;width:auto;vertical-align:-.5em;flex:none}.cn.sm{height:1.7em;vertical-align:-.5em}
+.pin.here{padding-left:4px}.pin.here .cn{height:26px;width:auto;background:#fff;border-radius:13px;vertical-align:middle}
+.fly{width:84px;height:auto;filter:drop-shadow(0 3px 4px #0003);animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-5px)}}
-.nowc{position:absolute;right:8px;bottom:6px;width:36px;height:36px}
-.tl li.now{padding-right:50px}
-.hi{display:flex;align-items:center;gap:10px}.hi .cn{width:64px;height:64px}
-.foot{display:flex;flex-direction:column;align-items:center;gap:4px;margin:30px 0 0;color:var(--mut);font-weight:700;font-size:14px}.foot .cn{width:84px;height:84px}
+.nowc{position:absolute;right:6px;bottom:4px;width:58px;height:auto}
+.tl li.now{padding-right:68px}
+.hi{display:flex;align-items:center;gap:10px}.hi .cn{height:auto;width:96px}
+.foot{display:flex;flex-direction:column;align-items:center;gap:4px;margin:30px 0 0;color:var(--mut);font-weight:700;font-size:14px}.foot .cn{width:120px;height:auto}
 .maplibregl-ctrl-attrib{font-size:11px}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#mapw{height:var(--mh);z-index:4}.mapui{left:8px;top:8px;gap:6px}.mapui button{min-height:40px;padding:0 12px;font-size:14px}#ex{display:inline-flex}.days{top:var(--mh)!important}#day{scroll-margin-top:calc(var(--mh) + 76px)}.tl li{scroll-margin-top:calc(var(--mh) + 84px)}}
 
@@ -119,30 +119,11 @@ ol.tl{list-style:none;margin:14px 0 0;padding:0;border-left:2px solid var(--line
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="cl" viewBox="0 0 100 60"><path d="M22 52a16 16 0 0 1-1-32 22 22 0 0 1 42-4 18 18 0 0 1 17 36z"/></symbol>
-<symbol id="fl" viewBox="0 0 100 100">
-<g fill="#bcd9f0" stroke="#bcd9f0" stroke-width="5"><circle cx="27" cy="62" r="18"/><circle cx="50" cy="45" r="25"/><circle cx="74" cy="62" r="18"/><ellipse cx="50" cy="67" rx="32" ry="20"/></g>
-<g fill="#fff"><circle cx="27" cy="62" r="18"/><circle cx="50" cy="45" r="25"/><circle cx="74" cy="62" r="18"/><ellipse cx="50" cy="67" rx="32" ry="20"/></g>
-<path d="M50 21v-8" stroke="#bcd9f0" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="11" r="4.5" fill="#ff9ec0"/>
-<circle cx="41" cy="55" r="3.6" fill="#2a4a7a"/><circle cx="59" cy="55" r="3.6" fill="#2a4a7a"/><circle cx="42.2" cy="53.8" r="1.2" fill="#fff"/><circle cx="60.2" cy="53.8" r="1.2" fill="#fff"/>
-<ellipse cx="32" cy="63" rx="6" ry="3.6" fill="#ffb6cf"/><ellipse cx="68" cy="63" rx="6" ry="3.6" fill="#ffb6cf"/>
-<path d="M46 63q4 4 8 0" fill="none" stroke="#2a4a7a" stroke-width="2" stroke-linecap="round"/>
-<path d="M28 76q22 12 44 0" fill="none" stroke="#ff9ec0" stroke-width="7" stroke-linecap="round"/><path d="M64 79l4 12" stroke="#ff9ec0" stroke-width="7" stroke-linecap="round"/>
-</symbol>
-<symbol id="flz" viewBox="0 0 100 100">
-<g fill="#bcd9f0" stroke="#bcd9f0" stroke-width="5"><circle cx="27" cy="62" r="18"/><circle cx="50" cy="45" r="25"/><circle cx="74" cy="62" r="18"/><ellipse cx="50" cy="67" rx="32" ry="20"/></g>
-<g fill="#fff"><circle cx="27" cy="62" r="18"/><circle cx="50" cy="45" r="25"/><circle cx="74" cy="62" r="18"/><ellipse cx="50" cy="67" rx="32" ry="20"/></g>
-<path d="M50 21v-8" stroke="#bcd9f0" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="11" r="4.5" fill="#ff9ec0"/>
-<path d="M36 56q5-5 10 0M54 56q5-5 10 0" fill="none" stroke="#2a4a7a" stroke-width="2.6" stroke-linecap="round"/>
-<ellipse cx="32" cy="63" rx="6" ry="3.6" fill="#ffb6cf"/><ellipse cx="68" cy="63" rx="6" ry="3.6" fill="#ffb6cf"/>
-<path d="M47 65q3 2.5 6 0" fill="none" stroke="#2a4a7a" stroke-width="2" stroke-linecap="round"/>
-<path d="M28 76q22 12 44 0" fill="none" stroke="#ff9ec0" stroke-width="7" stroke-linecap="round"/>
-<path d="M78 24h9l-9 10h9" fill="none" stroke="#6aa9de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-</symbol>
 </defs></svg>
 <header>
   <svg class="cloud c1" viewBox="0 0 100 60" aria-hidden="true"><use href="#cl"/></svg>
   <svg class="cloud c2" viewBox="0 0 100 60" aria-hidden="true"><use href="#cl"/></svg>
-  <svg class="hero" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl"/></svg>
+  <img class="hero" src="img/c07.svg" alt="" width="110" height="66">
   <div class="row">
     <div>
       <h1>Central Europe winter trip</h1>
@@ -165,12 +146,12 @@ ol.tl{list-style:none;margin:14px 0 0;padding:0;border-left:2px solid var(--line
   <section id="panel" aria-label="Day by day plan">
     <div class="days" id="days" role="toolbar" aria-label="Choose a day"></div>
     <div id="day"></div>
-    <div class="foot"><svg class="cn" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl"/></svg><span>Have a fluffy, safe trip!</span></div>
+    <div class="foot"><img class="cn" src="img/c08.svg" alt="" width="120" height="72"><span>Have a fluffy, safe trip!</span></div>
   </section>
 </main>
-<script src="trip.js?v=6"></script>
-<script src="routes.js?v=6"></script>
+<script src="trip.js?v=7"></script>
+<script src="routes.js?v=7"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

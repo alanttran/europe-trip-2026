@@ -24,3 +24,6 @@ npx serve .
 ## Privacy
 This repo and site are public. Keep booking numbers, phone numbers, full names,
 visa or passport details and private to-dos out of every file.
+
+## Artwork
+The mascot poses in `img/` are clipart bought by the site owner from Cute Dreamy Store (free commercial license, not for resale as images). Do not reuse them elsewhere.

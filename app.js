@@ -58,7 +58,7 @@ daysEl.innerHTML = '<button type="button" data-i="-1">Overview<small>All days</s
 function overview() {
   const legs = [['Dec 16–17', 'f', 'Fly San Diego → Frankfurt', 100], ['Dec 17–19', '', 'Frankfurt · 2 nights', 50], ['Dec 19', 'v', 'Van · 531 km via Nuremberg', 66],
     ['Dec 19–22', '', 'Prague · 3 nights', 70], ['Dec 22', 'v', 'Van · 383 km via Český Krumlov', 72], ['Dec 22–26', '', 'Vienna · 4 nights', 90], ['Dec 26', 'f', 'Fly home / on to Beijing', 100]];
-  return '<div class="dh hi"><svg class="cn" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl"/></svg><div><h2>The whole route</h2><p>10 days, 3 cities, 2 van rides, 9 nights</p></div></div><div class="legs">' +
+  return '<div class="dh hi"><img class="cn" src="img/c06.svg" alt="" width="96" height="57"><div><h2>The whole route</h2><p>10 days, 3 cities, 2 van rides, 9 nights</p></div></div><div class="legs">' +
     legs.map(l => '<div class="leg"><span>' + l[0] + '</span><div class="b ' + l[1] + '" style="width:' + l[3] + '%">' + esc(l[2]) + '</div></div>').join('') +
     '</div><p class="note">Pins are approximate. Restaurant links open Google Maps. Map © OpenStreetMap contributors, OpenFreeMap; terrain from Mapzen/AWS Terrain Tiles.</p>';
 }
@@ -78,7 +78,7 @@ function dayHTML(i) {
     const sf = r[2] && P[r[2]].safe && !seenSafe.has(r[2]) && (P[r[2]].k !== 'hotel' || ri === lastP) ? (seenSafe.add(r[2]), '<span class="hop sf">' + ic('shield') + esc(P[r[2]].safe) + '</span>') : '';
     const first = r[2] && !seenNum.has(r[2]); if (r[2]) seenNum.add(r[2]);
     const mp = r[2] ? '<a class="mp" href="https://www.google.com/maps/search/?api=1&query=' + P[r[2]].ll[1] + ',' + P[r[2]].ll[0] + '" target="_blank" rel="noopener" aria-label="Open ' + esc(P[r[2]].n) + ' in Maps">' + ic('pin') + '</a>' : '';
-    return '<li' + (r[2] ? ' data-p="' + r[2] + '"' + (seg ? ' data-s="' + seg + '"' : '') + ' style="--k:' + K[P[r[2]].k] + '"' : '') + '>' + (r[2] ? '<span class="num" aria-hidden="true">' + NUM[r[2]] + '</span>' : '') + mp + '<span class="t">' + esc(r[0]) + '</span>' + (/^Bedtime|^Sleep on/.test(r[1]) ? '<svg class="cn sm" viewBox="0 0 100 100" aria-hidden="true"><use href="#flz"/></svg> ' : '') + esc(r[1]) + hop + sf + '</li>';
+    return '<li' + (r[2] ? ' data-p="' + r[2] + '"' + (seg ? ' data-s="' + seg + '"' : '') + ' style="--k:' + K[P[r[2]].k] + '"' : '') + '>' + (r[2] ? '<span class="num" aria-hidden="true">' + NUM[r[2]] + '</span>' : '') + mp + '<span class="t">' + esc(r[0]) + '</span>' + (/^Bedtime|^Sleep on/.test(r[1]) ? '<img class="cn sm" src="img/c21.svg" alt="" height="20"> ' : '') + esc(r[1]) + hop + sf + '</li>';
   }).join('');
   const pt = [...cities].filter(c => HT[c]).map(c => '<details class="eat"><summary>' + ic('train') + 'Public transport in ' + esc(c) + '</summary><p class="pth">' + esc(HT[c]) + '</p></details>').join('');
   const eat = (x.eat || []).map(e => '<details class="eat"><summary>' + esc(e[0]) + '</summary><ul>' + e[1].map(p =>
@@ -144,7 +144,7 @@ function tick() {
   let a = -1, b = -1;
   curMins.forEach((m, k) => { if (m == null) return; if (m <= n) a = k; else if (b < 0) b = k; });
   lis.forEach((l, k) => { if (a >= 0 && k < a) l.classList.add('past'); });
-  if (a >= 0 && lis[a]) { lis[a].classList.add('now'); lis[a].insertAdjacentHTML('beforeend', '<svg class="nowc" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl"/></svg>'); }
+  if (a >= 0 && lis[a]) { lis[a].classList.add('now'); lis[a].insertAdjacentHTML('beforeend', '<img class="nowc" src="img/c12.svg" alt="">'); }
   if (b >= 0 && lis[b]) lis[b].classList.add('next');
   return lis[a >= 0 ? a : b] || null;
 }
@@ -234,7 +234,7 @@ try {
     }
     const NUMS = x ? stopNums(x) : {};
     active.filter(k => T.legs[k].k === 'flight').forEach(k => {
-      const g = legGeo(k), el = document.createElement('div'); el.className = 'fly'; el.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#fl"/></svg>';
+      const g = legGeo(k), el = document.createElement('div'); el.className = 'fly'; el.innerHTML = '<img src="img/c01.svg" alt="" style="width:100%;display:block">';
       flyers.push(new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(g[Math.floor(g.length / 2)]).addTo(map));
     });
     (x ? x.pins : []).forEach(id => {
@@ -248,7 +248,7 @@ try {
     });
     if (x && i === todayIdx) {
       const hid = [...x.pins].reverse().find(id => P[id].k === 'hotel');
-      if (hid) here = new maplibregl.Marker({ element: mkEl('here', '<svg class="cn" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl"/></svg>You are here'), anchor: 'top', offset: [0, 8] }).setLngLat(P[hid].ll).addTo(map);
+      if (hid) here = new maplibregl.Marker({ element: mkEl('here', '<img class="cn" src="img/c13.svg" alt="" height="26">You are here'), anchor: 'top', offset: [0, 8] }).setLngLat(P[hid].ll).addTo(map);
     }
     let pts;
     if (!x) pts = legIds.filter(k => T.legs[k].k === 'van' && !T.legs[k].alt).flatMap(legGeo);
