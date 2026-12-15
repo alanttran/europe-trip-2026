@@ -39,16 +39,18 @@ function dayHTML(i) {
   const S = window.SEGS || {};
   const TR = window.TRIP.transit || {}, HT = window.TRIP.howto || {}, cities = new Set();
   let prev = x.pins[0], ride = 0, walk = 0;
-  const it = x.it.map(r => {
+  const seenSafe = new Set();
+  const it = x.it.map((r, ri) => {
     let seg = '';
     if (r[2]) { const key = prev + '-' + r[2], g = S[key]; if (g) { seg = key; if (TR[key]) cities.add(TR[key].c); if (g.m === 'w') walk += g.min; else ride += g.min; } prev = r[2]; }
     const g = seg && S[seg], hop = g ? '<span class="hop">' + (g.m === 'w' ? '🚶 Walk ' : '🚗 Ride ') + dur(g.min) + ' · ' + g.km + ' km from ' + esc(P[seg.split('-')[0]].n) + '</span>' + (TR[seg] ? '<span class="hop pt">🚇 Or by transit: ' + esc(TR[seg].t) + '</span>' : '') : '';
-    return '<li' + (r[2] ? ' data-p="' + r[2] + '"' + (seg ? ' data-s="' + seg + '"' : '') + ' style="--k:' + K[P[r[2]].k] + '"' : '') + '><span class="t">' + esc(r[0]) + '</span>' + esc(r[1]) + hop + '</li>';
+    const sf = r[2] && P[r[2]].safe && !seenSafe.has(r[2]) && (P[r[2]].k !== 'hotel' || ri === x.it.length - 1) ? (seenSafe.add(r[2]), '<span class="hop sf">🛡 ' + esc(P[r[2]].safe) + '</span>') : '';
+    return '<li' + (r[2] ? ' data-p="' + r[2] + '"' + (seg ? ' data-s="' + seg + '"' : '') + ' style="--k:' + K[P[r[2]].k] + '"' : '') + '><span class="t">' + esc(r[0]) + '</span>' + esc(r[1]) + hop + sf + '</li>';
   }).join('');
   const pt = [...cities].filter(c => HT[c]).map(c => '<div class="eat"><h3>🚇 Public transport in ' + esc(c) + '</h3><p class="pth">' + esc(HT[c]) + '</p></div>').join('');
   const eat = (x.eat || []).map(e => '<div class="eat"><h3>' + esc(e[0]) + '</h3><ul>' + e[1].map(p =>
     '<li><a href="' + esc(p[2]) + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>' + (p[1] ? ' <span>· ' + esc(p[1]) + '</span>' : '') + '</li>').join('') + '</ul></div>').join('');
-  const safe = x.safe ? '<div class="eat"><h3>🛡 Safety</h3><ul>' + x.safe.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>' : '';
+  const safe = x.safe ? '<div class="eat"><h3>🛡 Safety today</h3><ul>' + x.safe.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>' : '';
   const clk = t => { const m = t.match(/(\d+):(\d+) (AM|PM)/); return (m[1] % 12 + (m[3] === 'PM' ? 12 : 0)) * 60 + +m[2]; };
   const span = x.go ? clk(x.go[1]) - clk(x.go[0]) : 0;
   const move = ride + walk ? dur(ride + walk) + ' getting around' + (ride && walk ? ' (🚗 ' + dur(ride) + ', 🚶 ' + dur(walk) + ')' : ride ? ' by car' : ' on foot') : '';
