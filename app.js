@@ -1,6 +1,6 @@
 {
 const T = window.TRIP, P = T.places;
-const K = { hotel: '#e3a21a', sight: '#1d6b57', market: '#d7263d', stop: '#4b5bd6' };
+const K = { hotel: '#e3a21a', sight: '#1d6b57', market: '#d7263d', stop: '#4b5bd6', area: '#8a5cc2' };
 const CITIES = [['Frankfurt', 8.682, 50.11], ['Nuremberg', 11.0775, 49.4539], ['Prague', 14.4213, 50.0875], ['Český Krumlov', 14.3175, 48.8127], ['Vienna', 16.3731, 48.2085], ['Brno', 16.6068, 49.1951, 'alt']];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pd = s => { const [a, b, c] = s.split('-').map(Number); return new Date(a, b - 1, c); };
