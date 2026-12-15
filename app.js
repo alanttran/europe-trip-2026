@@ -62,6 +62,7 @@ function overview() {
     legs.map(l => '<div class="leg"><span>' + l[0] + '</span><div class="b ' + l[1] + '" style="width:' + l[3] + '%">' + esc(l[2]) + '</div></div>').join('') +
     '</div><p class="note">Pins are approximate. Restaurant links open Google Maps. Map © OpenStreetMap contributors, OpenFreeMap; terrain from Mapzen/AWS Terrain Tiles.</p>';
 }
+const POSE = [['02', 'Have a smooth flight!'], ['03', 'Welcome to Frankfurt!'], ['04', 'Great art day!'], ['05', 'Prague, here we come!'], ['09', 'Old Town magic!'], ['10', 'Castle day done!'], ['11', 'Hello, Vienna!'], ['14', 'Palace day done!'], ['16', 'Merry Christmas Eve!'], ['17', 'Merry Christmas!'], ['18', 'Safe flight home!']];
 const dur = m => m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min';
 function dayHTML(i) {
   const x = D(i);
@@ -93,7 +94,7 @@ function dayHTML(i) {
   const sw = DAYS[i].alts ? '<div class="plans" role="group" aria-label="Plan for this day">' + opts.map(([k, l, n]) =>
       '<button type="button" data-alt="' + k + '" aria-pressed="' + (pk === k) + '">' + esc(l) + '</button>').join('') + '</div>' + ((opts.find(o => o[0] === pk) || [])[2] ? '<p class="pn">' + esc(opts.find(o => o[0] === pk)[2]) + '</p>' : '') : '';
   return '<div class="dh"><div class="dr"><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? ' · today' : '') + '</span>' +
-    '<div class="nav"><button type="button" id="pv" aria-label="Previous day">‹</button><button type="button" id="nx" aria-label="Next day">›</button></div></div><div><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p>' + sw + est + '<div id="wx">' + wxHTML(i) + '</div></div></div><ol class="tl">' + it + '</ol>' + eat + safe + pt;
+    '<div class="nav"><button type="button" id="pv" aria-label="Previous day">‹</button><button type="button" id="nx" aria-label="Next day">›</button></div></div><div><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p>' + sw + est + '<div id="wx">' + wxHTML(i) + '</div></div></div><ol class="tl">' + it + '</ol>' + (POSE[i] ? '<div class="dayend"><img src="img/c' + POSE[i][0] + '.svg" alt="" loading="lazy"><span>' + POSE[i][1] + '</span></div>' : '') + eat + safe + pt;
 }
 // live weather (Open-Meteo, no key). Refreshes every 30 min and when the tab comes back.
 let WX = null, WXT = 0, WXERR = false;
@@ -105,7 +106,7 @@ function wxHTML(i) {
   if (i === 0) return '';
   const cs = x.c.split(' → ').map(n => CITIES.find(c => c[0] === n)).filter(Boolean);
   if (!cs.length) return '';
-  if (!WX) return '<p class="wx">' + (WXERR ? 'Weather is unavailable right now.' : 'Loading the forecast…') + '</p>';
+  if (!WX) return '<p class="wxl"><img src="img/c15.svg" alt="">' + (WXERR ? 'Weather is unavailable right now.' : 'Loading the forecast…') + '</p>';
   const rows = cs.map(c => {
     const w = WX[c[0]], d = w && w.d[x.d];
     if (!d) return '<span class="chip">' + esc(c[0]) + ': forecast not out yet</span>';
