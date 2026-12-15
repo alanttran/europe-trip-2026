@@ -23,9 +23,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 header{position:relative;background:linear-gradient(180deg,var(--h1),var(--h2));color:var(--hink);padding:clamp(16px,2.6vw,28px) max(4vw,16px) clamp(30px,4vw,44px)}
-header .row{padding-right:84px}
+header .row{padding-right:84px;position:relative;z-index:1}
 .hero{position:absolute;right:max(4vw,16px);top:12px;width:76px;height:auto}
-.cloud{position:absolute;opacity:.85;fill:#fff}
+.cloud{position:absolute;opacity:.55;fill:#fff}
 .c1{width:90px;right:34%;top:10px}.c2{width:60px;left:48%;bottom:30px}
 .wave{position:absolute;left:0;bottom:-1px;width:100%;height:22px;display:block}
 header .row{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end;justify-content:space-between;max-width:1500px;margin:0 auto}
@@ -168,9 +168,9 @@ ol.tl{list-style:none;margin:14px 0 0;padding:0;border-left:2px solid var(--line
     <div class="foot"><svg class="cn" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl"/></svg><span>Have a fluffy, safe trip!</span></div>
   </section>
 </main>
-<script src="trip.js?v=5"></script>
-<script src="routes.js?v=5"></script>
+<script src="trip.js?v=6"></script>
+<script src="routes.js?v=6"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
