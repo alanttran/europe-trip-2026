@@ -50,10 +50,10 @@ main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);max-wi
 .days button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}
 .days button[aria-pressed=true] small{color:#cfe0d8}
 .days button.today{box-shadow:inset 0 -4px 0 var(--red)}
-.dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin:10px 0 6px}
+.dh{display:block;margin:6px 0 6px}.dr{display:flex;justify-content:space-between;align-items:center}.dr .t{font-size:15px}
 .dh h2{font-size:clamp(26px,3vw,34px)}
 .dh p{margin:6px 0 0;color:var(--mut)}
-.dh .est{margin:6px 0 0;font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;gap:2px 12px}.dh .est span{display:inline-flex;align-items:center;gap:5px}
+.dh .est{margin:6px 0 0;font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;gap:2px 12px}.dh .est>span{display:block}
 .wxr{display:flex;gap:6px;overflow-x:auto;margin:8px 0 0;padding:0 0 2px;scrollbar-width:none}
 .chip{flex:none;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13px;line-height:1.25;white-space:nowrap}
 .chip b{font-weight:800}.chip small{color:var(--mut);font-size:12px}
@@ -67,7 +67,7 @@ main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);max-wi
 .tip summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:flex-start}.tip summary::-webkit-details-marker{display:none}.tip .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.tip[open] .tx{white-space:normal}.tip .i{margin-top:.28em}
 .dh .t{font-weight:800;font-size:14px;color:var(--mut)}
 .nav{display:flex;gap:6px;flex:none}
-.nav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px}
+.nav button{width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px}
 ol.tl{list-style:none;margin:14px 0 0;padding:0;border-left:2px solid var(--line)}
 .tl li{position:relative;padding:4px 8px 14px 18px;border-radius:8px;cursor:default}
 .tl li[data-p]{cursor:pointer}
@@ -126,9 +126,9 @@ ol.tl{list-style:none;margin:14px 0 0;padding:0;border-left:2px solid var(--line
     <div id="day"></div>
   </section>
 </main>
-<script src="trip.js"></script>
-<script src="routes.js"></script>
+<script src="trip.js?v=2"></script>
+<script src="routes.js?v=2"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

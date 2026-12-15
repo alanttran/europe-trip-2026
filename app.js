@@ -92,8 +92,8 @@ function dayHTML(i) {
   const opts = DAYS[i].alts ? [[-1, DAYS[i].mainLabel || 'Main', DAYS[i].mainNote]].concat(DAYS[i].alts.map((a, k) => [k, a.label, a.note])) : [], pk = PLAN[i] == null ? -1 : PLAN[i];
   const sw = DAYS[i].alts ? '<div class="plans" role="group" aria-label="Plan for this day">' + opts.map(([k, l, n]) =>
       '<button type="button" data-alt="' + k + '" aria-pressed="' + (pk === k) + '">' + esc(l) + '</button>').join('') + '</div>' + ((opts.find(o => o[0] === pk) || [])[2] ? '<p class="pn">' + esc(opts.find(o => o[0] === pk)[2]) + '</p>' : '') : '';
-  return '<div class="dh"><div><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? ' · today' : '') + '</span><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p>' + sw + est + '<div id="wx">' + wxHTML(i) + '</div></div>' +
-    '<div class="nav"><button type="button" id="pv" aria-label="Previous day">‹</button><button type="button" id="nx" aria-label="Next day">›</button></div></div><ol class="tl">' + it + '</ol>' + eat + safe + pt;
+  return '<div class="dh"><div class="dr"><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? ' · today' : '') + '</span>' +
+    '<div class="nav"><button type="button" id="pv" aria-label="Previous day">‹</button><button type="button" id="nx" aria-label="Next day">›</button></div></div><div><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p>' + sw + est + '<div id="wx">' + wxHTML(i) + '</div></div></div><ol class="tl">' + it + '</ol>' + eat + safe + pt;
 }
 // live weather (Open-Meteo, no key). Refreshes every 30 min and when the tab comes back.
 let WX = null, WXT = 0, WXERR = false;
