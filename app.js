@@ -54,9 +54,48 @@ function dayHTML(i) {
   const est = (span ? '<p class="est">🕘 ' + esc(x.go[0]) + ' – ' + esc(x.go[1]) + ' · about ' + dur(Math.round(span / 15) * 15) + ' out</p>' : '') +
     (move ? '<p class="est sub">⏱ ' + (span ? 'Of that, ' : 'About ') + move + '</p>' : '') +
     (x.tip ? '<p class="tip">💡 ' + esc(x.tip) + '</p>' : '');
-  return '<div class="dh"><div><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? ' · today' : '') + '</span><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p>' + est + '</div>' +
+  return '<div class="dh"><div><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? ' · today' : '') + '</span><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p>' + est + '<div id="wx">' + wxHTML(i) + '</div></div>' +
     '<div class="nav"><button type="button" id="pv" aria-label="Previous day">‹</button><button type="button" id="nx" aria-label="Next day">›</button></div></div><ol class="tl">' + it + '</ol>' + eat + pt;
 }
+// live weather (Open-Meteo, no key). Refreshes every 30 min and when the tab comes back.
+let WX = null, WXT = 0, WXERR = false;
+const WMO = c => c === 0 ? ['☀️', 'Clear'] : c === 1 ? ['🌤️', 'Mostly clear'] : c === 2 ? ['⛅', 'Partly cloudy'] : c === 3 ? ['☁️', 'Overcast'] :
+  c <= 48 ? ['🌫️', 'Fog'] : c <= 57 ? ['🌦️', 'Drizzle'] : c <= 67 ? ['🌧️', 'Rain'] : c <= 77 ? ['🌨️', 'Snow'] : c <= 82 ? ['🌦️', 'Showers'] : c <= 86 ? ['🌨️', 'Snow showers'] : ['⛈️', 'Thunderstorms'];
+const F = c => Math.round(c * 9 / 5 + 32), R = Math.round;
+function wxHTML(i) {
+  const x = DAYS[i];
+  if (i === 0) return '';
+  const cs = x.c.split(' → ').map(n => CITIES.find(c => c[0] === n)).filter(Boolean);
+  if (!cs.length) return '';
+  if (!WX) return '<p class="wx">' + (WXERR ? 'Weather is unavailable right now.' : 'Loading the forecast…') + '</p>';
+  const rows = cs.map(c => {
+    const w = WX[c[0]], d = w && w.d[x.d];
+    if (!d) return '<li>' + esc(c[0]) + ': forecast not out yet (about 2 weeks ahead)</li>';
+    const [ic, tx] = WMO(d.c), now = i === todayIdx && w.now ? ' · now ' + R(w.now.temperature_2m) + '°C / ' + F(w.now.temperature_2m) + '°F' : '';
+    return '<li><span class="ic" aria-hidden="true">' + ic + '</span><b>' + esc(c[0]) + '</b> ' + tx + ' · ' + R(d.hi) + '° / ' + R(d.lo) + '°C (' + F(d.hi) + '° / ' + F(d.lo) + '°F)' +
+      (d.p != null ? ' · 💧 ' + d.p + '%' : '') + (d.s > 0 ? ' · ❄️ ' + (Math.round(d.s * 10) / 10) + ' cm' : '') + now + '</li>';
+  }).join('');
+  return '<ul class="wx">' + rows + '</ul><p class="wxs">Live forecast from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, updated ' +
+    new Date(WXT).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '</p>';
+}
+function paintWx() { const el = document.getElementById('wx'); if (el && cur >= 0) el.innerHTML = wxHTML(cur); }
+function loadWx() {
+  const q = 'latitude=' + CITIES.map(c => c[2]).join(',') + '&longitude=' + CITIES.map(c => c[1]).join(',') +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum&current=temperature_2m,weather_code&timezone=auto&forecast_days=16&past_days=3';
+  fetch('https://api.open-meteo.com/v1/forecast?' + q).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(a => {
+    const o = {};
+    [].concat(a).forEach((r, j) => {
+      const D = r.daily, d = {};
+      D.time.forEach((t, k) => { d[t] = { c: D.weather_code[k], hi: D.temperature_2m_max[k], lo: D.temperature_2m_min[k], p: D.precipitation_probability_max[k], s: D.snowfall_sum[k] }; });
+      o[CITIES[j][0]] = { d, now: r.current };
+    });
+    WX = o; WXT = Date.now(); WXERR = false; paintWx();
+  }).catch(() => { WXERR = !WX; paintWx(); });
+}
+loadWx();
+setInterval(loadWx, 30 * 6e4);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - WXT > 15 * 6e4) loadWx(); });
+
 let cur = -2;
 function select(i, fly = true) {
   cur = i;
