@@ -9,10 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1813);--ink:light-dark(#10211b,#e6eee9);--mut:light-dark(#4d5f58,#9fb2a9);--line:light-dark(#dde5e1,#21352d);--card:light-dark(#f3f6f4,#12241d);--spruce:#0f3b2e;--red:#d7263d}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1813);--ink:light-dark(#10211b,#e6eee9);--mut:light-dark(#4d5f58,#9fb2a9);--line:light-dark(#dde5e1,#21352d);--card:light-dark(#f3f6f4,#12241d);--spruce:#0f3b2e;--red:#d7263d;--mh:clamp(230px,36dvh,340px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+body.mx{--mh:64dvh}
+.i{width:1.1em;height:1.1em;vertical-align:-.17em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 h1,h2{line-height:1.05;margin:0;font-weight:800}
 a{color:inherit}button{font:inherit;color:inherit}
 button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -29,17 +31,20 @@ main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);max-wi
 #mapw{position:sticky;top:0;height:100vh;height:100dvh;background:#dfe7e3}
 #map{position:absolute;inset:0}
 .mapui{position:absolute;left:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;z-index:2}
-.mapui button{min-height:44px;padding:0 14px;border-radius:12px;border:0;background:#10211bee;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #0003}
+.mapui button{min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;border-radius:12px;border:0;background:#10211bee;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #0003}
 .mapui button[aria-pressed=true]{background:var(--red)}
 .pin{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;background:#fff;color:#10211b;font:600 13px Manrope,system-ui,sans-serif;box-shadow:0 2px 10px #0004;border:0;cursor:pointer;white-space:nowrap}
 .pin b{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px #0002}
 .pin.city{background:#10211b;color:#fff;font-size:15px;font-weight:800;padding:5px 12px;cursor:default}
 .pin.here{background:var(--red);color:#fff}
+.pin .n{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;margin-right:0}
+.pin.short{padding:2px}.pin.short .nm{display:none}
+#ex{display:none}
 .maplibregl-ctrl-attrib{font-size:11px}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#mapw{position:relative;height:58vh;min-height:340px}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#mapw{height:var(--mh);z-index:4}.mapui{left:8px;top:8px;gap:6px}.mapui button{min-height:40px;padding:0 12px;font-size:14px}#ex{display:inline-flex}.days{top:var(--mh)!important}#day{scroll-margin-top:calc(var(--mh) + 76px)}.tl li{scroll-margin-top:calc(var(--mh) + 84px)}}
 
 #panel{padding:18px max(3vw,16px) 40px;border-left:1px solid var(--line)}
-.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 10px;position:sticky;top:0;z-index:3;background:var(--bg);scrollbar-width:none}
 .days button{scroll-snap-align:start;flex:none;min-height:56px;min-width:64px;padding:6px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;line-height:1.2}
 .days button small{display:block;font-size:13px;color:var(--mut)}
 .days button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}
@@ -48,17 +53,18 @@ main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);max-wi
 .dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin:10px 0 6px}
 .dh h2{font-size:clamp(26px,3vw,34px)}
 .dh p{margin:6px 0 0;color:var(--mut)}
-.dh .est{margin-top:4px;font-size:14px;font-weight:600}
-.dh .est.sub{margin-top:2px;font-weight:400}
-.dh ul.wx{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px;font-size:14px}
-.dh ul.wx .ic{margin-right:4px}
+.dh .est{margin:6px 0 0;font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;gap:2px 12px}.dh .est span{display:inline-flex;align-items:center;gap:5px}
+.wxr{display:flex;gap:6px;overflow-x:auto;margin:8px 0 0;padding:0 0 2px;scrollbar-width:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13px;line-height:1.25;white-space:nowrap}
+.chip b{font-weight:800}.chip small{color:var(--mut);font-size:12px}
 .dh p.wx{margin-top:8px;font-size:14px}
-.dh .wxs{margin-top:2px;font-size:12px}
-.plans{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.plans>span{font-size:14px;color:var(--mut);font-weight:700}
-.plans button{min-height:44px;padding:4px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;line-height:1.2;font-weight:700}
-.plans button small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
-.plans button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}.plans button[aria-pressed=true] small{color:#cfe0d8}
-.dh .tip{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.dh .wxs{margin-top:4px;font-size:13px;color:var(--mut)}
+.plans{display:flex;gap:4px;margin-top:8px;padding:3px;border-radius:14px;background:var(--card);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.plans button{flex:1 0 auto;min-height:40px;padding:4px 12px;border-radius:11px;border:0;background:transparent;cursor:pointer;line-height:1.2;font-weight:700;font-size:14px;white-space:nowrap}
+.plans button[aria-pressed=true]{background:var(--spruce);color:#fff}
+.pn{margin:4px 0 0;font-size:13px;color:var(--mut)}
+.dh .tip{margin-top:8px;padding:6px 10px;border-radius:8px;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.tip summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:flex-start}.tip summary::-webkit-details-marker{display:none}.tip .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.tip[open] .tx{white-space:normal}.tip .i{margin-top:.28em}
 .dh .t{font-weight:800;font-size:14px;color:var(--mut)}
 .nav{display:flex;gap:6px;flex:none}
 .nav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px}
@@ -66,16 +72,26 @@ ol.tl{list-style:none;margin:14px 0 0;padding:0;border-left:2px solid var(--line
 .tl li{position:relative;padding:4px 8px 14px 18px;border-radius:8px;cursor:default}
 .tl li[data-p]{cursor:pointer}
 .tl li::before{content:"";position:absolute;left:-7px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--k,var(--mut));border:2px solid var(--bg)}
+.tl li[data-p]::before{display:none}
+.tl .num{position:absolute;left:-13px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--k);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg)}
 .tl .t{font-weight:800;font-size:14px;color:var(--mut);display:block}
-.tl .hop{display:block;margin-top:4px;font-size:13px;color:var(--mut)}
+.tl .hop{display:block;margin-top:4px;font-size:14px;color:color-mix(in srgb,var(--ink) 72%,var(--bg))}
+.tl .hop .i{margin-right:4px}
+.tl .mp{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:-6px -6px -6px 4px;float:right;border-radius:10px;color:var(--mut)}
 .tl li.on{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.tl li.past{opacity:.55}
+.tl li.now{background:color-mix(in srgb,var(--red) 12%,transparent);box-shadow:inset 3px 0 0 var(--red)}
+.tl li.now .t::after,.tl li.next .t::after{font-size:11px;letter-spacing:.06em;margin-left:8px;padding:1px 6px;border-radius:6px;color:#fff;background:var(--red)}
+.tl li.now .t::after{content:"NOW"}
+.tl li.next .t::after{content:"NEXT";background:var(--spruce)}
+.tl details.pt{margin-top:2px}.tl details.pt summary{cursor:pointer;color:var(--mut);font-size:14px;list-style:none}.tl details.pt summary::-webkit-details-marker{display:none}.tl details.pt p{margin:2px 0 0;font-size:14px}
 .eat{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--card)}
-.eat h3{margin:0 0 4px;font-size:14px;color:var(--mut)}
+.eat summary,.eat h3{margin:0;font-size:14px;color:var(--mut);font-weight:800;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;min-height:28px}.eat summary::-webkit-details-marker{display:none}.eat summary::after{content:"›";margin-left:auto;font-size:20px;transition:transform .15s}.eat[open] summary::after{transform:rotate(90deg)}.eat ul,.eat .pth{margin-top:6px!important}
 .eat ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
 .eat a{font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
 .eat span{color:var(--mut);font-size:14px}
+.eat .i{flex:none}
 .eat .pth{margin:0;font-size:14px;line-height:1.45}
-.tl .hop.pt{margin-top:2px}
 .tl .hop.sf{margin-top:2px;color:#b45309}
 .legs{display:grid;gap:8px;margin:14px 0}
 .leg{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
@@ -101,7 +117,7 @@ ol.tl{list-style:none;margin:14px 0 0;padding:0;border-left:2px solid var(--line
     <div class="mapui">
       <button id="ov" type="button">Whole route</button>
       <button id="d3" type="button" aria-pressed="true">3D</button>
-      <button id="rt" type="button" aria-pressed="false">Rotate</button>
+      <button id="ex" type="button" aria-pressed="false" aria-label="Make the map bigger"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Bigger</span></button>
     </div>
     <div id="err">The map couldn't load here. The day-by-day plan still works.</div>
   </div>
