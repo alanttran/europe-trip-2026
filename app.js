@@ -48,6 +48,7 @@ function dayHTML(i) {
   const pt = [...cities].filter(c => HT[c]).map(c => '<div class="eat"><h3>🚇 Public transport in ' + esc(c) + '</h3><p class="pth">' + esc(HT[c]) + '</p></div>').join('');
   const eat = (x.eat || []).map(e => '<div class="eat"><h3>' + esc(e[0]) + '</h3><ul>' + e[1].map(p =>
     '<li><a href="' + esc(p[2]) + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>' + (p[1] ? ' <span>· ' + esc(p[1]) + '</span>' : '') + '</li>').join('') + '</ul></div>').join('');
+  const safe = x.safe ? '<div class="eat"><h3>🛡 Safety</h3><ul>' + x.safe.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>' : '';
   const clk = t => { const m = t.match(/(\d+):(\d+) (AM|PM)/); return (m[1] % 12 + (m[3] === 'PM' ? 12 : 0)) * 60 + +m[2]; };
   const span = x.go ? clk(x.go[1]) - clk(x.go[0]) : 0;
   const move = ride + walk ? dur(ride + walk) + ' getting around' + (ride && walk ? ' (🚗 ' + dur(ride) + ', 🚶 ' + dur(walk) + ')' : ride ? ' by car' : ' on foot') : '';
@@ -55,7 +56,7 @@ function dayHTML(i) {
     (move ? '<p class="est sub">⏱ ' + (span ? 'Of that, ' : 'About ') + move + '</p>' : '') +
     (x.tip ? '<p class="tip">💡 ' + esc(x.tip) + '</p>' : '');
   return '<div class="dh"><div><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? ' · today' : '') + '</span><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p>' + est + '<div id="wx">' + wxHTML(i) + '</div></div>' +
-    '<div class="nav"><button type="button" id="pv" aria-label="Previous day">‹</button><button type="button" id="nx" aria-label="Next day">›</button></div></div><ol class="tl">' + it + '</ol>' + eat + pt;
+    '<div class="nav"><button type="button" id="pv" aria-label="Previous day">‹</button><button type="button" id="nx" aria-label="Next day">›</button></div></div><ol class="tl">' + it + '</ol>' + eat + safe + pt;
 }
 // live weather (Open-Meteo, no key). Refreshes every 30 min and when the tab comes back.
 let WX = null, WXT = 0, WXERR = false;
