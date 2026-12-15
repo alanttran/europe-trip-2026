@@ -254,7 +254,7 @@ try {
     const b = pts.reduce((bb, p) => bb.extend(p), new maplibregl.LngLatBounds(pts[0], pts[0]));
     const narrow = narrowQ.matches;
     // overview: low pitch, north up, so the whole route (Vienna included) fits the viewport
-    map.fitBounds(b, { padding: narrow ? { top: 56, bottom: 28, left: 28, right: 28 } : { top: 90, bottom: 60, left: 70, right: 70 }, maxZoom: 15, pitch: threeD ? (x ? 55 : 25) : 0, bearing: threeD && x ? -12 : 0, duration: fly && !RM ? 2200 : 0, essential: true });
+    map.fitBounds(b, { padding: narrow ? { top: 60, bottom: 30, left: 64, right: 64 } : { top: 90, bottom: 60, left: 70, right: 70 }, maxZoom: 15, pitch: threeD ? (x ? 55 : 25) : 0, bearing: threeD && x ? -12 : 0, duration: fly && !RM ? 2200 : 0, essential: true });
     togglePins();
   }
   function togglePins() {
