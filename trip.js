@@ -80,7 +80,7 @@ window.TRIP = {
       it: [['10:00 AM', 'Leave the house.'], ['12:45 PM', 'San Diego → Denver → Frankfurt, overnight.', 'fra']] },
 
     { d: '2026-12-17', t: 'Welcome to Frankfurt', c: 'Frankfurt', pins: ['fra', 'hfr', 'rom'],
-      go: ['11:30 AM', '8:45 PM'], tip: 'Jet-lag day. Nap between lunch and 3:45 PM so you can enjoy the market after dark (sunset is about 4:25 PM).',
+      go: ['11:30 AM', '8:45 PM'], tip: 'Jet-lag day. Nap between lunch and 3:45 PM so you can enjoy the market after dark (sunset is about 4:25 PM). Safety: watch bags in the Römerberg crowd, and at night stay on the S-Bahn rather than walking the streets around Hauptbahnhof.',
       it: [['11:30 AM', 'Land at FRA, Uber to the hotel (about 25 min).', 'hfr'],
            ['12:30–1:30 PM', 'Drop bags, then a light lunch in the city center.'],
            ['1:30–3:45 PM', 'Check in, rest and freshen up.'],
@@ -94,7 +94,7 @@ window.TRIP = {
             ['Dinner', [['Römerberg market stalls', 'Bratwurst, Glühwein, potato pancakes', gm('Römerberg Weihnachtsmarkt Frankfurt')]]]] },
 
     { d: '2026-12-18', t: 'Art and local vibes', c: 'Frankfurt', pins: ['hfr', 'sta', 'eis', 'zei'],
-      go: ['9:45 AM', '8:15 PM'], tip: 'Easy pace. Leave at 9:45 AM to be at the Städel when it opens at 10.',
+      go: ['9:45 AM', '8:15 PM'], tip: 'Easy pace. Leave at 9:45 AM to be at the Städel when it opens at 10. Safety: pickpockets work Zeil and Hauptwache; skip the station district (Niddastraße, Taunusstraße) after dark.',
       it: [['10 AM–12:30 PM', 'Städel Museum, about 10 min by Uber. Tickets online the night before.', 'sta'],
            ['12:45–2 PM', 'Lunch south of the river, in Sachsenhausen.'],
            ['2–5:30 PM', 'Cross the Iron Bridge, then winter shopping on Zeil.', 'zei'],
@@ -108,7 +108,7 @@ window.TRIP = {
             ['Nearby (suggestion)', [['Kleinmarkthalle', 'Covered food hall by Zeil; check hours', gm('Kleinmarkthalle Hasengasse 5 Frankfurt')]]]] },
 
     { d: '2026-12-19', t: 'Frankfurt to Prague', c: 'Frankfurt → Nuremberg → Prague', legs: ['fp'], pins: ['hfr', 'nue', 'stg', 'chb'],
-      go: ['10:00 AM', '9:30 PM'], tip: 'Long day, about 5½ h in the van. Pack the night before and eat breakfast by 9:15 AM. If the van can come at 9 AM instead, you get an extra hour in Nuremberg.',
+      go: ['10:00 AM', '9:30 PM'], tip: 'Long day, about 5½ h in the van. Pack the night before and eat breakfast by 9:15 AM. If the van can come at 9 AM instead, you get an extra hour in Nuremberg. Safety: Charles Bridge is a pickpocket spot. Use Bolt, not street taxis, and never change money with someone on the street.',
       it: [['10:00 AM', 'Private van from the hotel: about 2.4 h (229 km) to Nuremberg.', 'hfr'],
            ['~12:30–2:30 PM', 'Nuremberg Christmas market stop (open 10 AM–9 PM).', 'nue'],
            ['~5:45 PM', 'About 3.2 h (302 km) on to Prague, then check in at Stages Hotel.', 'stg'],
@@ -119,7 +119,7 @@ window.TRIP = {
             ['Dinner ideas (suggestion)', [['U Modré kachničky', 'Czech duck, Malá Strana; book', gm('U Modré kachničky Nebovidská 6 Praha')], ['Lokál U Bílé kuželky', 'Czech pub by the bridge, kitchen until 9:45 PM', gm('Lokál U Bílé kuželky Míšeňská 12 Praha')], ['Noi', 'Thai, Malá Strana', gm('Noi Újezd 19 Praha')]]]] },
 
     { d: '2026-12-20', t: 'The fairy-tale Old Town', c: 'Prague', pins: ['stg', 'ots', 'par'],
-      go: ['9:30 AM', '8:45 PM'], tip: 'Easy day. The square is quietest before 10 AM; the clock puts on its show every hour on the hour.',
+      go: ['9:30 AM', '8:45 PM'], tip: 'Easy day. The square is quietest before 10 AM; the clock puts on its show every hour on the hour. Safety: hold your bag when the crowd gathers for the clock. Pay by card in CZK, skip exchange booths, and check bills for extras.',
       it: [['10 AM–12:30 PM', 'Old Town Square and the Astronomical Clock.', 'ots'],
            ['12:30–1:30 PM', 'Lunch in the Old Town.'],
            ['1:30–4 PM', 'Pařížská Street, and a trdelník from a street stall.', 'par'],
@@ -131,7 +131,7 @@ window.TRIP = {
             ['Nearby (suggestion)', [['Old Town Hall tower', 'View over the market, next to the clock', gm('Old Town Hall Tower Prague')], ['Wenceslas Square market', '5 min walk, open 10 AM–10 PM', gm('Wenceslas Square Christmas market Prague')]]]] },
 
     { d: '2026-12-21', t: 'Prague Castle district', c: 'Prague', pins: ['stg', 'cas', 'gol', 'ots'],
-      go: ['8:45 AM', '7:45 PM'], tip: 'Start early. Leave by 8:45 AM to reach the castle at its 9 AM opening, before the tour groups. The cathedral closes at 4 PM.',
+      go: ['8:45 AM', '7:45 PM'], tip: 'Start early. Leave by 8:45 AM to reach the castle at its 9 AM opening, before the tour groups. The cathedral closes at 4 PM. Safety: trams 22 and 23 to the castle are known for pickpockets.',
       it: [['9–11:30 AM', 'Uber up to Prague Castle and St. Vitus Cathedral.', 'cas'],
            ['11:30 AM–12:30 PM', 'Golden Lane.', 'gol'],
            ['12:30–2 PM', 'Walk down to Malá Strana for lunch and coffee.'],
@@ -157,7 +157,7 @@ window.TRIP = {
             ['Lunch ideas in Krumlov (suggestion)', [['Krčma v Šatlavské', 'Grill in a medieval cellar', gm('Krčma v Šatlavské Český Krumlov')], ['Hospoda Na Louži', 'Small Czech pub', gm('Hospoda Na Louži Český Krumlov')]]]] },
 
     { d: '2026-12-23', t: 'Imperial Vienna', c: 'Vienna', pins: ['hil', 'nas', 'sch', 'fre', 'amh', 'spi'],
-      go: ['10:00 AM', '10:30 PM'], tip: 'Long, late day: the concert ends around 10 PM. Sleep in and leave the hotel around 10 AM.',
+      go: ['10:00 AM', '10:30 PM'], tip: 'Long, late day: the concert ends around 10 PM. Sleep in and leave the hotel around 10 AM. Safety: Vienna is very safe; just keep bags zipped at the markets.',
       it: [['10:30 AM–1:30 PM', 'Naschmarkt and lunch. Last day for the Freyung, Am Hof and Spittelberg markets.', 'nas'],
            ['2–5 PM', 'Schönbrunn Palace (open until 5 PM) and its Christmas market.', 'sch'],
            ['6:30–10 PM', 'Dinner at 6:30, concert in the Orangery at 8:30.', 'sch'],
@@ -167,7 +167,7 @@ window.TRIP = {
             ['Nearby (suggestion)', [['Karlsplatz Christmas market', '5 min walk from Naschmarkt, opens at noon', gm('Art Advent Karlsplatz Wien')], ['Schönbrunn Christmas market', 'In front of the palace, open until 9 PM', gm('Weihnachtsmarkt Schloss Schönbrunn')]]]] },
 
     { d: '2026-12-24', t: 'Christmas Eve', c: 'Vienna', pins: ['hil', 'ste', 'sac'],
-      go: ['9:30 AM', '9:00 PM'], tip: 'Shops close around 1 PM, so shop in the morning. Book Christmas Eve dinner ahead.',
+      go: ['9:30 AM', '9:00 PM'], tip: 'Shops close around 1 PM, so shop in the morning. Book Christmas Eve dinner ahead. Safety: police warn about pickpockets around Stephansplatz and the markets.',
       it: [['10–11 AM', "St. Stephen's Cathedral.", 'ste'],
            ['11 AM–1 PM', 'Last-minute shopping on Graben and Kärntner Straße.'],
            ['1–2:30 PM', 'Sacher Torte at Café Sacher.', 'sac'],
