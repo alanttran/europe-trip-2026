@@ -1,7 +1,7 @@
 {
 const T = window.TRIP, P = T.places;
 const K = { hotel: '#e3a21a', sight: '#1d6b57', market: '#d7263d', stop: '#4b5bd6' };
-const CITIES = [['Frankfurt', 8.682, 50.11], ['Nuremberg', 11.0775, 49.4539], ['Prague', 14.4213, 50.0875], ['Český Krumlov', 14.3175, 48.8127], ['Vienna', 16.3731, 48.2085]];
+const CITIES = [['Frankfurt', 8.682, 50.11], ['Nuremberg', 11.0775, 49.4539], ['Prague', 14.4213, 50.0875], ['Český Krumlov', 14.3175, 48.8127], ['Vienna', 16.3731, 48.2085], ['Brno', 16.6068, 49.1951, 'alt']];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pd = s => { const [a, b, c] = s.split('-').map(Number); return new Date(a, b - 1, c); };
 const fmt = s => pd(s).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
@@ -10,6 +10,9 @@ const DAYS = T.days;
 const todayIdx = DAYS.findIndex(x => pd(x.d).getTime() === today.getTime());
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ll = p => typeof p === 'string' ? P[p].ll : p;
+// Alternate plans: a day can list alts; PLAN[i] is the chosen alt index (-1 = main plan).
+const PLAN = {};
+const D = i => { const x = DAYS[i], k = PLAN[i]; if (!x || !x.alts || k == null || k < 0) return x; return Object.assign({}, x, x.alts[k]); };
 
 // header countdown
 {
@@ -35,7 +38,7 @@ function overview() {
 }
 const dur = m => m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min';
 function dayHTML(i) {
-  const x = DAYS[i];
+  const x = D(i);
   const S = window.SEGS || {};
   const TR = window.TRIP.transit || {}, HT = window.TRIP.howto || {}, cities = new Set();
   let prev = x.pins[0], ride = 0, walk = 0;
@@ -57,7 +60,10 @@ function dayHTML(i) {
   const est = (span ? '<p class="est">🕘 ' + esc(x.go[0]) + ' – ' + esc(x.go[1]) + ' · about ' + dur(Math.round(span / 15) * 15) + ' out</p>' : '') +
     (move ? '<p class="est sub">⏱ ' + (span ? 'Of that, ' : 'About ') + move + '</p>' : '') +
     (x.tip ? '<p class="tip">💡 ' + esc(x.tip) + '</p>' : '');
-  return '<div class="dh"><div><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? ' · today' : '') + '</span><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p>' + est + '<div id="wx">' + wxHTML(i) + '</div></div>' +
+  const sw = DAYS[i].alts ? '<div class="plans" role="group" aria-label="Plan for this day"><span>Plan:</span>' +
+    [[-1, DAYS[i].mainLabel || 'Main', DAYS[i].mainNote]].concat(DAYS[i].alts.map((a, k) => [k, a.label + ' (option)', a.note])).map(([k, l, n]) =>
+      '<button type="button" data-alt="' + k + '" aria-pressed="' + ((PLAN[i] == null ? -1 : PLAN[i]) === k) + '"' + (n ? ' title="' + esc(n) + '"' : '') + '>' + esc(l) + (n ? '<small>' + esc(n) + '</small>' : '') + '</button>').join('') + '</div>' : '';
+  return '<div class="dh"><div><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? ' · today' : '') + '</span><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p>' + sw + est + '<div id="wx">' + wxHTML(i) + '</div></div>' +
     '<div class="nav"><button type="button" id="pv" aria-label="Previous day">‹</button><button type="button" id="nx" aria-label="Next day">›</button></div></div><ol class="tl">' + it + '</ol>' + eat + safe + pt;
 }
 // live weather (Open-Meteo, no key). Refreshes every 30 min and when the tab comes back.
@@ -66,7 +72,7 @@ const WMO = c => c === 0 ? ['☀️', 'Clear'] : c === 1 ? ['🌤️', 'Mostly c
   c <= 48 ? ['🌫️', 'Fog'] : c <= 57 ? ['🌦️', 'Drizzle'] : c <= 67 ? ['🌧️', 'Rain'] : c <= 77 ? ['🌨️', 'Snow'] : c <= 82 ? ['🌦️', 'Showers'] : c <= 86 ? ['🌨️', 'Snow showers'] : ['⛈️', 'Thunderstorms'];
 const F = c => Math.round(c * 9 / 5 + 32), R = Math.round;
 function wxHTML(i) {
-  const x = DAYS[i];
+  const x = D(i);
   if (i === 0) return '';
   const cs = x.c.split(' → ').map(n => CITIES.find(c => c[0] === n)).filter(Boolean);
   if (!cs.length) return '';
@@ -105,15 +111,20 @@ function select(i, fly = true) {
   for (const b of daysEl.children) b.setAttribute('aria-pressed', String(+b.dataset.i === i));
   const b = daysEl.querySelector('[data-i="' + i + '"]'); b && b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   dayEl.innerHTML = i < 0 ? overview() : dayHTML(i);
-  const pv = document.getElementById('pv'), nx = document.getElementById('nx');
-  pv && pv.addEventListener('click', () => go(i - 1)); nx && nx.addEventListener('click', () => go(i + 1));
+  wire(i);
   try { history.replaceState(null, '', i < 0 ? '#overview' : '#day-' + i); } catch (e) {}
   if (window.MAPSHOW) window.MAPSHOW(i, fly);
+}
+function wire(i) {
+  const pv = document.getElementById('pv'), nx = document.getElementById('nx');
+  pv && pv.addEventListener('click', () => go(i - 1)); nx && nx.addEventListener('click', () => go(i + 1));
 }
 function go(i) { select(Math.max(-1, Math.min(DAYS.length - 1, i))); }
 daysEl.addEventListener('click', e => { const b = e.target.closest('button'); b && select(+b.dataset.i); });
 document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
 dayEl.addEventListener('click', e => {
+  const pb = e.target.closest('button[data-alt]');
+  if (pb) { PLAN[cur] = +pb.dataset.alt; dayEl.innerHTML = dayHTML(cur); wire(cur); if (window.MAPSHOW) window.MAPSHOW(cur, true); return; }
   const li = e.target.closest('li[data-p]'); if (!li) return;
   dayEl.querySelectorAll('li.on').forEach(n => n.classList.remove('on')); li.classList.add('on');
   if (li.dataset.s && window.SHOWSEG) window.SHOWSEG(li.dataset.s); else if (window.FOCUSPIN) { window.SHOWSEG && window.SHOWSEG(null); window.FOCUSPIN(li.dataset.p); }
@@ -144,7 +155,7 @@ try {
     const firstSym = map.getStyle().layers.find(l => l.type === 'symbol');
     map.addLayer({ id: 'hills', type: 'hillshade', source: 'dem', paint: { 'hillshade-exaggeration': .35, 'hillshade-shadow-color': '#0f3b2e' } }, firstSym && firstSym.id);
     map.setTerrain({ source: 'dem', exaggeration: 1.4 });
-    map.addSource('legs', { type: 'geojson', data: { type: 'FeatureCollection', features: legIds.map(id => ({ type: 'Feature', properties: { id, k: T.legs[id].k }, geometry: { type: 'LineString', coordinates: legGeo(id) } })) } });
+    map.addSource('legs', { type: 'geojson', data: { type: 'FeatureCollection', features: legIds.map(id => ({ type: 'Feature', properties: { id, k: T.legs[id].k, alt: !!T.legs[id].alt }, geometry: { type: 'LineString', coordinates: legGeo(id) } })) } });
     map.addLayer({ id: 'legs-casing', type: 'line', source: 'legs', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': 7, 'line-opacity': .8 } });
     map.addLayer({ id: 'legs', type: 'line', source: 'legs', filter: ['==', ['get', 'k'], 'van'], layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': '#d7263d', 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 3, 12, 6] } });
@@ -159,16 +170,16 @@ try {
   });
 
   const mkEl = (cls, html) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'pin ' + cls; e.innerHTML = html; return e; };
-  const cities = CITIES.map(([n, lo, la]) => new maplibregl.Marker({ element: mkEl('city', esc(n)), anchor: 'bottom' }).setLngLat([lo, la]));
+  const cities = CITIES.filter(c => !c[3]).map(([n, lo, la]) => new maplibregl.Marker({ element: mkEl('city', esc(n)), anchor: 'bottom' }).setLngLat([lo, la]));
   let pins = [], here = null;
 
   function show(i, fly) {
     pins.forEach(p => p.remove()); pins = [];
     if (here) { here.remove(); here = null; }
-    const x = i < 0 ? null : DAYS[i];
-    const active = x ? x.legs || [] : legIds;
+    const x = i < 0 ? null : D(i);
+    const active = x ? x.legs || [] : legIds.filter(k => !T.legs[k].alt);
     if (map.getLayer('legs')) {
-      const op = ['case', ['in', ['get', 'id'], ['literal', active]], 1, .25];
+      const op = ['case', ['in', ['get', 'id'], ['literal', active]], 1, ['get', 'alt'], 0, .25];
       map.setPaintProperty('legs', 'line-opacity', op); map.setPaintProperty('legs-f', 'line-opacity', op); map.setPaintProperty('legs-casing', 'line-opacity', ['*', op, .8]);
     }
     (x ? x.pins : []).forEach(id => {
@@ -185,7 +196,7 @@ try {
       if (hid) here = new maplibregl.Marker({ element: mkEl('here', 'You are here'), anchor: 'top', offset: [0, 8] }).setLngLat(P[hid].ll).addTo(map);
     }
     let pts;
-    if (!x) pts = legIds.filter(k => T.legs[k].k === 'van').flatMap(legGeo);
+    if (!x) pts = legIds.filter(k => T.legs[k].k === 'van' && !T.legs[k].alt).flatMap(legGeo);
     else if (x.legs && T.legs[x.legs[0]].k === 'van') pts = x.legs.flatMap(legGeo);
     else pts = x.pins.map(ll);
     const b = pts.reduce((bb, p) => bb.extend(p), new maplibregl.LngLatBounds(pts[0], pts[0]));

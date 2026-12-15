@@ -54,6 +54,10 @@ main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);max-wi
 .dh ul.wx .ic{margin-right:4px}
 .dh p.wx{margin-top:8px;font-size:14px}
 .dh .wxs{margin-top:2px;font-size:12px}
+.plans{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.plans>span{font-size:14px;color:var(--mut);font-weight:700}
+.plans button{min-height:44px;padding:4px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;line-height:1.2;font-weight:700}
+.plans button small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.plans button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}.plans button[aria-pressed=true] small{color:#cfe0d8}
 .dh .tip{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--red) 8%,transparent)}
 .dh .t{font-weight:800;font-size:14px;color:var(--mut)}
 .nav{display:flex;gap:6px;flex:none}
