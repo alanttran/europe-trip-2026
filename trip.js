@@ -80,7 +80,7 @@ window.TRIP = {
       it: [['10:00 AM', 'Leave the house.'], ['12:45 PM', 'San Diego → Denver → Frankfurt, overnight.', 'fra']] },
 
     { d: '2026-12-17', t: 'Welcome to Frankfurt', c: 'Frankfurt', pins: ['fra', 'hfr', 'rom'],
-      go: ['11:30 AM', '8:45 PM'], tip: 'Jet-lag day. Nap between lunch and 3:45 PM so you can enjoy the market after dark (sunset is about 4:25 PM). Safety: watch bags in the Römerberg crowd, and at night stay on the S-Bahn rather than walking the streets around Hauptbahnhof.',
+      go: ['11:30 AM', '8:45 PM'], tip: 'Jet-lag day. Nap between lunch and 3:45 PM so you can enjoy the market after dark (sunset is about 4:25 PM). Safety: watch bags in the Römerberg crowd, and at night stay on the S-Bahn rather than walking the streets around Hauptbahnhof. Emergency in Germany: 112 (police 110); doctor on call 116117.',
       it: [['11:30 AM', 'Land at FRA, Uber to the hotel (about 25 min).', 'hfr'],
            ['12:30–1:30 PM', 'Drop bags, then a light lunch in the city center.'],
            ['1:30–3:45 PM', 'Check in, rest and freshen up.'],
@@ -108,7 +108,7 @@ window.TRIP = {
             ['Nearby (suggestion)', [['Kleinmarkthalle', 'Covered food hall by Zeil; check hours', gm('Kleinmarkthalle Hasengasse 5 Frankfurt')]]]] },
 
     { d: '2026-12-19', t: 'Frankfurt to Prague', c: 'Frankfurt → Nuremberg → Prague', legs: ['fp'], pins: ['hfr', 'nue', 'stg', 'chb'],
-      go: ['10:00 AM', '9:30 PM'], tip: 'Long day, about 5½ h in the van. Pack the night before and eat breakfast by 9:15 AM. If the van can come at 9 AM instead, you get an extra hour in Nuremberg. Safety: Charles Bridge is a pickpocket spot. Use Bolt, not street taxis, and never change money with someone on the street.',
+      go: ['10:00 AM', '9:30 PM'], tip: 'Long day, about 5½ h in the van. Pack the night before and eat breakfast by 9:15 AM. If the van can come at 9 AM instead, you get an extra hour in Nuremberg. Safety: Charles Bridge is a pickpocket spot. Use Bolt, not street taxis, and never change money with someone on the street. Emergency in Czechia: 112 (police 158, ambulance 155). Prague police station for tourists, open 24 h with English: Jungmannovo náměstí 9 by Můstek metro.',
       it: [['10:00 AM', 'Private van from the hotel: about 2.4 h (229 km) to Nuremberg.', 'hfr'],
            ['~12:30–2:30 PM', 'Nuremberg Christmas market stop (open 10 AM–9 PM).', 'nue'],
            ['~5:45 PM', 'About 3.2 h (302 km) on to Prague, then check in at Stages Hotel.', 'stg'],
@@ -144,7 +144,7 @@ window.TRIP = {
             ['Nearby (suggestion)', [['Náměstí Republiky market', 'On the Metro B ride home, until Dec 24', gm('Vánoční trhy náměstí Republiky Praha')]]]] },
 
     { d: '2026-12-22', t: 'Prague to Vienna via Český Krumlov', c: 'Prague → Český Krumlov → Vienna', legs: ['pv'], pins: ['stg', 'ckc', 'cks', 'hil'],
-      go: ['9:00 AM', '8:30 PM'], tip: 'Long day, about 5 h in the van. Check out and eat breakfast before the 9 AM pickup. Keep lunch in Krumlov to an hour so you reach Vienna around 4:30 PM.',
+      go: ['9:00 AM', '8:30 PM'], tip: 'Long day, about 5 h in the van. Check out and eat breakfast before the 9 AM pickup. Keep lunch in Krumlov to an hour so you reach Vienna around 4:30 PM. Emergency in Austria: 112 (police 133, ambulance 144); health advice line 1450.',
       it: [['9:00 AM', 'Private van pickup: about 2.2 h (177 km) to Český Krumlov.', 'stg'],
            ['~11:30 AM', 'Český Krumlov. Castle museum and tower are closed Dec 21–31; walk the courtyards and old town.', 'ckc'],
            ['12:30–1:30 PM', 'Lunch by the river, then the Christmas market on the square.', 'cks'],
