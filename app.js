@@ -43,12 +43,13 @@ function dayHTML(i) {
   const TR = window.TRIP.transit || {}, HT = window.TRIP.howto || {}, cities = new Set();
   let prev = x.pins[0], ride = 0, walk = 0;
   const seenSafe = new Set();
+  const lastP = x.it.reduce((a, r, k) => r[2] ? k : a, -1);
   const it = x.it.map((r, ri) => {
     let seg = '';
     if (r[2]) { const key = prev + '-' + r[2], g = S[key]; if (g) { seg = key; if (TR[key]) cities.add(TR[key].c); if (g.m === 'w') walk += g.min; else ride += g.min; } prev = r[2]; }
     const g = seg && S[seg], hop = g ? '<span class="hop">' + (g.m === 'w' ? '🚶 Walk ' : '🚗 Ride ') + dur(g.min) + ' · ' + g.km + ' km from ' + esc(P[seg.split('-')[0]].n) + '</span>' + (TR[seg] ? '<span class="hop pt">🚇 Or by transit: ' + esc(TR[seg].t) + '</span>' : '') : '';
-    const sf = r[2] && P[r[2]].safe && !seenSafe.has(r[2]) && (P[r[2]].k !== 'hotel' || ri === x.it.length - 1) ? (seenSafe.add(r[2]), '<span class="hop sf">🛡 ' + esc(P[r[2]].safe) + '</span>') : '';
-    return '<li' + (r[2] ? ' data-p="' + r[2] + '"' + (seg ? ' data-s="' + seg + '"' : '') + ' style="--k:' + K[P[r[2]].k] + '"' : '') + '><span class="t">' + esc(r[0]) + '</span>' + esc(r[1]) + hop + sf + '</li>';
+    const sf = r[2] && P[r[2]].safe && !seenSafe.has(r[2]) && (P[r[2]].k !== 'hotel' || ri === lastP) ? (seenSafe.add(r[2]), '<span class="hop sf">🛡 ' + esc(P[r[2]].safe) + '</span>') : '';
+    return '<li' + (r[2] ? ' data-p="' + r[2] + '"' + (seg ? ' data-s="' + seg + '"' : '') + ' style="--k:' + K[P[r[2]].k] + '"' : '') + '><span class="t">' + esc(r[0]) + '</span>' + (/^Bedtime|^Sleep on/.test(r[1]) ? '🌙 ' : '') + esc(r[1]) + hop + sf + '</li>';
   }).join('');
   const pt = [...cities].filter(c => HT[c]).map(c => '<div class="eat"><h3>🚇 Public transport in ' + esc(c) + '</h3><p class="pth">' + esc(HT[c]) + '</p></div>').join('');
   const eat = (x.eat || []).map(e => '<div class="eat"><h3>' + esc(e[0]) + '</h3><ul>' + e[1].map(p =>
