@@ -4,7 +4,15 @@ const K = { hotel: '#e8962a', sight: '#2a8fc4', market: '#d6457c', stop: '#6b6bd
 const CITIES = [['Frankfurt', 8.682, 50.11], ['Nuremberg', 11.0775, 49.4539], ['Prague', 14.4213, 50.0875], ['Český Krumlov', 14.3175, 48.8127], ['Vienna', 16.3731, 48.2085], ['Brno', 16.6068, 49.1951, 'alt']];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pd = s => { const [a, b, c] = s.split('-').map(Number); return new Date(a, b - 1, c); };
-const fmt = s => pd(s).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+// language: 'en' or 'zh' (Mandarin). Text strings are looked up in window.ZH (trip text) and window.ZH_UI (interface).
+const ZHM = window.ZH || {}, ZU = window.ZH_UI || {};
+let LANG = 'en'; try { LANG = localStorage.getItem('lang') === 'zh' ? 'zh' : 'en'; } catch (e) {}
+const zh = () => LANG === 'zh';
+const zt = s => s.replace(/(\d{1,2}(?::\d{2})?)\s?AM/g, '上午$1').replace(/(\d{1,2}(?::\d{2})?)\s?PM/g, '下午$1');
+const tr = s => zh() ? zt(ZHM[s] || s) : s;
+const U = s => zh() ? (ZU[s] || s) : s;
+const fmt = s => pd(s).toLocaleDateString(zh() ? 'zh-CN' : 'en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+const dtab = s => { const d = pd(s); return zh() ? (d.getMonth() + 1) + '月' + d.getDate() + '日' : fmt(s).split(', ')[1]; };
 const today = new Date(); today.setHours(0, 0, 0, 0);
 const DAYS = T.days;
 const IC = {
@@ -41,29 +49,46 @@ const PLAN = {};
 const D = i => { const x = DAYS[i], k = PLAN[i]; if (!x || !x.alts || k == null || k < 0) return x; return Object.assign({}, x, x.alts[k]); };
 
 // header countdown
-{
+function countdown() {
   const s = pd(T.start), e = pd(T.end), n = Math.round((s - today) / 864e5);
   const cd = document.getElementById('cd'), cl = document.getElementById('cdl');
-  if (today < s) { cd.textContent = n + (n === 1 ? ' day' : ' days'); cl.textContent = 'until we leave'; }
-  else if (today > e) { cd.textContent = 'Home'; cl.textContent = 'Trip complete'; }
-  else { cd.textContent = 'Day ' + todayIdx; cl.textContent = 'Today: ' + DAYS[todayIdx].c; }
+  if (today < s) { cd.textContent = zh() ? n + '天' : n + (n === 1 ? ' day' : ' days'); cl.textContent = U('until we leave'); }
+  else if (today > e) { cd.textContent = U('Home'); cl.textContent = U('Trip complete'); }
+  else { cd.textContent = zh() ? '第' + todayIdx + '天' : 'Day ' + todayIdx; cl.textContent = U('Today: ') + tr(DAYS[todayIdx].c); }
 }
 
 // panel
 const daysEl = document.getElementById('days'), dayEl = document.getElementById('day');
-daysEl.innerHTML = '<button type="button" data-i="-1">Overview<small>All days</small></button>' +
-  DAYS.map((x, i) => '<button type="button" data-i="' + i + '"' + (i === todayIdx ? ' class="today"' : '') + '>' +
-    esc(fmt(x.d).split(', ')[1]) + '<small>' + esc(i === 0 ? 'Depart' : x.c.split(' → ')[0]) + '</small></button>').join('');
+function tabs() {
+  daysEl.innerHTML = '<button type="button" data-i="-1">' + U('Overview') + '<small>' + U('All days') + '</small></button>' +
+    DAYS.map((x, i) => '<button type="button" data-i="' + i + '"' + (i === todayIdx ? ' class="today"' : '') + '>' +
+      esc(dtab(x.d)) + '<small>' + esc(i === 0 ? U('Depart') : tr(x.c.split(' → ')[0])) + '</small></button>').join('');
+}
+tabs();
+function applyStatic() {
+  document.documentElement.lang = zh() ? 'zh-Hans' : 'en';
+  document.title = U('Central Europe winter trip');
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = U(el.dataset.t); });
+  const lb = document.getElementById('lang'); if (lb) lb.textContent = zh() ? 'English' : '中文';
+  const ex = document.getElementById('ex'); if (ex) ex.querySelector('span').textContent = U(document.body.classList.contains('mx') ? 'Smaller' : 'Bigger');
+}
+function setLang(l) {
+  LANG = l; try { localStorage.setItem('lang', l); } catch (e) {}
+  applyStatic(); countdown(); tabs(); select(cur, false); window.CITYLABELS && window.CITYLABELS();
+}
+document.getElementById('lang').addEventListener('click', () => setLang(zh() ? 'en' : 'zh'));
+countdown(); applyStatic();
 
 function overview() {
   const legs = [['Dec 16–17', 'f', 'Fly San Diego → Frankfurt', 100], ['Dec 17–19', '', 'Frankfurt · 2 nights', 50], ['Dec 19', 'v', 'Van · 531 km via Nuremberg', 66],
-    ['Dec 19–22', '', 'Prague · 3 nights', 70], ['Dec 22', 'v', 'Van · 383 km via Český Krumlov', 72], ['Dec 22–26', '', 'Vienna · 4 nights', 90], ['Dec 26', 'f', 'Fly home / on to Beijing', 100]];
-  return '<div class="dh hi"><img class="cn" src="img/c06.svg" alt="" width="96" height="57"><div><h2>The whole route</h2><p>10 days, 3 cities, 2 van rides, 9 nights</p></div></div><div class="legs">' +
+    ['Dec 19–22', '', 'Prague · 3 nights', 70], ['Dec 22', 'v', 'Van · 383 km via Český Krumlov', 72], ['Dec 22–26', '', 'Vienna · 4 nights', 90], ['Dec 26', 'f', 'Fly home / on to Beijing', 100]].map(l => [U(l[0]), l[1], U(l[2]), l[3]]);
+  return '<div class="dh hi"><img class="cn" src="img/c06.svg" alt="" width="96" height="57"><div><h2>' + U('The whole route') + '</h2><p>' + U('10 days, 3 cities, 2 van rides, 9 nights') + '</p></div></div><div class="legs">' +
     legs.map(l => '<div class="leg"><span>' + l[0] + '</span><div class="b ' + l[1] + '" style="width:' + l[3] + '%">' + esc(l[2]) + '</div></div>').join('') +
-    '</div><p class="note">Pins are approximate. Restaurant links open Google Maps. Map © OpenStreetMap contributors, OpenFreeMap; terrain from Mapzen/AWS Terrain Tiles.</p>';
+    '</div><p class="note">' + U('Pins are approximate. Restaurant links open Google Maps. Map © OpenStreetMap contributors, OpenFreeMap; terrain from Mapzen/AWS Terrain Tiles.') + '</p>';
 }
 const POSE = [['02', 'Have a smooth flight!'], ['03', 'Welcome to Frankfurt!'], ['04', 'Great art day!'], ['05', 'Prague, here we come!'], ['09', 'Old Town magic!'], ['10', 'Castle day done!'], ['11', 'Hello, Vienna!'], ['14', 'Palace day done!'], ['16', 'Merry Christmas Eve!'], ['17', 'Merry Christmas!'], ['18', 'Safe flight home!']];
-const dur = m => m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min';
+const dur = m => zh() ? (m >= 60 ? Math.floor(m / 60) + '小时' + (m % 60 ? (m % 60) + '分钟' : '') : m + '分钟') : (m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min');
+const pn = id => tr(P[id].n);
 function dayHTML(i) {
   const x = D(i);
   const S = window.SEGS || {};
@@ -75,26 +100,26 @@ function dayHTML(i) {
   const it = x.it.map((r, ri) => {
     let seg = '';
     if (r[2]) { const key = prev + '-' + r[2], g = S[key]; if (g) { seg = key; if (TR[key]) cities.add(TR[key].c); if (g.m === 'w') walk += g.min; else ride += g.min; } prev = r[2]; }
-    const g = seg && S[seg], hop = g ? '<span class="hop">' + ic(g.m === 'w' ? 'walk' : 'car') + (g.m === 'w' ? 'Walk ' : 'Ride ') + dur(g.min) + ' · ' + g.km + ' km from ' + esc(P[seg.split('-')[0]].n) + '</span>' + (TR[seg] ? '<details class="pt"><summary>' + ic('train') + 'Transit option</summary><p>' + esc(TR[seg].t) + '</p></details>' : '') : '';
-    const sf = r[2] && P[r[2]].safe && !seenSafe.has(r[2]) && (P[r[2]].k !== 'hotel' || ri === lastP) ? (seenSafe.add(r[2]), '<span class="hop sf">' + ic('shield') + esc(P[r[2]].safe) + '</span>') : '';
+    const g = seg && S[seg], hop = g ? '<span class="hop">' + ic(g.m === 'w' ? 'walk' : 'car') + (zh() ? (g.m === 'w' ? '步行' : '乘车') + dur(g.min) + ' · ' + g.km + '公里 · 从' + esc(pn(seg.split('-')[0])) + '出发' : (g.m === 'w' ? 'Walk ' : 'Ride ') + dur(g.min) + ' · ' + g.km + ' km from ' + esc(P[seg.split('-')[0]].n)) + '</span>' + (TR[seg] ? '<details class="pt"><summary>' + ic('train') + U('Transit option') + '</summary><p>' + esc(tr(TR[seg].t)) + '</p></details>' : '') : '';
+    const sf = r[2] && P[r[2]].safe && !seenSafe.has(r[2]) && (P[r[2]].k !== 'hotel' || ri === lastP) ? (seenSafe.add(r[2]), '<span class="hop sf">' + ic('shield') + esc(tr(P[r[2]].safe)) + '</span>') : '';
     const first = r[2] && !seenNum.has(r[2]); if (r[2]) seenNum.add(r[2]);
-    const mp = r[2] ? '<a class="mp" href="https://www.google.com/maps/search/?api=1&query=' + P[r[2]].ll[1] + ',' + P[r[2]].ll[0] + '" target="_blank" rel="noopener" aria-label="Open ' + esc(P[r[2]].n) + ' in Maps">' + ic('pin') + '</a>' : '';
-    return '<li' + (r[2] ? ' data-p="' + r[2] + '"' + (seg ? ' data-s="' + seg + '"' : '') + ' style="--k:' + K[P[r[2]].k] + '"' : '') + '>' + (r[2] ? '<span class="num" aria-hidden="true">' + NUM[r[2]] + '</span>' : '') + mp + '<span class="t">' + esc(r[0]) + '</span>' + (/^Bedtime|^Sleep on/.test(r[1]) ? '<img class="cn sm" src="img/c21.svg" alt="" height="20"> ' : '') + esc(r[1]) + hop + sf + '</li>';
+    const mp = r[2] ? '<a class="mp" href="https://www.google.com/maps/search/?api=1&query=' + P[r[2]].ll[1] + ',' + P[r[2]].ll[0] + '" target="_blank" rel="noopener" aria-label="' + esc(zh() ? '在地图中打开' + pn(r[2]) : 'Open ' + P[r[2]].n + ' in Maps') + '">' + ic('pin') + '</a>' : '';
+    return '<li' + (r[2] ? ' data-p="' + r[2] + '"' + (seg ? ' data-s="' + seg + '"' : '') + ' style="--k:' + K[P[r[2]].k] + '"' : '') + '>' + (r[2] ? '<span class="num" aria-hidden="true">' + NUM[r[2]] + '</span>' : '') + mp + '<span class="t">' + esc(tr(r[0])) + '</span>' + (/^Bedtime|^Sleep on/.test(r[1]) ? '<img class="cn sm" src="img/c21.svg" alt="" height="20"> ' : '') + esc(tr(r[1])) + hop + sf + '</li>';
   }).join('');
-  const pt = [...cities].filter(c => HT[c]).map(c => '<details class="eat"><summary>' + ic('train') + 'Public transport in ' + esc(c) + '</summary><p class="pth">' + esc(HT[c]) + '</p></details>').join('');
-  const eat = (x.eat || []).map(e => '<details class="eat"><summary>' + esc(e[0]) + '</summary><ul>' + e[1].map(p =>
-    '<li><a href="' + esc(p[2]) + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a>' + (p[1] ? ' <span>· ' + esc(p[1]) + '</span>' : '') + '</li>').join('') + '</ul></details>').join('');
-  const safe = x.safe ? '<details class="eat"' + (i === 0 || x.c.includes(' → ') ? ' open' : '') + '><summary>' + ic('shield') + 'Safety today</summary><ul>' + x.safe.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></details>' : '';
+  const pt = [...cities].filter(c => HT[c]).map(c => '<details class="eat"><summary>' + ic('train') + (zh() ? esc(tr(c)) + '公共交通' : 'Public transport in ' + esc(c)) + '</summary><p class="pth">' + esc(tr(HT[c])) + '</p></details>').join('');
+  const eat = (x.eat || []).map(e => '<details class="eat"><summary>' + esc(tr(e[0])) + '</summary><ul>' + e[1].map(p =>
+    '<li><a href="' + esc(p[2]) + '" target="_blank" rel="noopener">' + esc(tr(p[0])) + '</a>' + (p[1] ? ' <span>· ' + esc(tr(p[1])) + '</span>' : '') + '</li>').join('') + '</ul></details>').join('');
+  const safe = x.safe ? '<details class="eat"' + (i === 0 || x.c.includes(' → ') ? ' open' : '') + '><summary>' + ic('shield') + U('Safety today') + '</summary><ul>' + x.safe.map(t => '<li>' + esc(tr(t)) + '</li>').join('') + '</ul></details>' : '';
   const clk = t => { const m = t.match(/(\d+):(\d+) (AM|PM)/); return (m[1] % 12 + (m[3] === 'PM' ? 12 : 0)) * 60 + +m[2]; };
   const span = x.go ? clk(x.go[1]) - clk(x.go[0]) : 0;
-  const move = ride + walk ? dur(ride + walk) + ' moving' + (ride && walk ? ' (' + ic('car') + dur(ride) + ' ' + ic('walk') + dur(walk) + ')' : '') : '';
-  const est = (span || move ? '<p class="est">' + (span ? '<span>' + ic('clock') + esc(x.go[0]) + ' – ' + esc(x.go[1]) + ' · ' + dur(Math.round(span / 15) * 15) + ' out</span>' : '') + (move ? '<span>' + ic('timer') + move + '</span>' : '') + '</p>' : '') +
-    (x.tip ? '<details class="tip"><summary>' + ic('bulb') + '<span class="tx">' + esc(x.tip) + '</span></summary></details>' : '');
+  const move = ride + walk ? dur(ride + walk) + U(' moving') + (ride && walk ? ' (' + ic('car') + dur(ride) + ' ' + ic('walk') + dur(walk) + ')' : '') : '';
+  const est = (span || move ? '<p class="est">' + (span ? '<span>' + ic('clock') + esc(tr(x.go[0])) + ' – ' + esc(tr(x.go[1])) + ' · ' + dur(Math.round(span / 15) * 15) + U(' out') + '</span>' : '') + (move ? '<span>' + ic('timer') + move + '</span>' : '') + '</p>' : '') +
+    (x.tip ? '<details class="tip"><summary>' + ic('bulb') + '<span class="tx">' + esc(tr(x.tip)) + '</span></summary></details>' : '');
   const opts = DAYS[i].alts ? [[-1, DAYS[i].mainLabel || 'Main', DAYS[i].mainNote]].concat(DAYS[i].alts.map((a, k) => [k, a.label, a.note])) : [], pk = PLAN[i] == null ? -1 : PLAN[i];
   const sw = DAYS[i].alts ? '<div class="plans" role="group" aria-label="Plan for this day">' + opts.map(([k, l, n]) =>
-      '<button type="button" data-alt="' + k + '" aria-pressed="' + (pk === k) + '">' + esc(l) + '</button>').join('') + '</div>' + ((opts.find(o => o[0] === pk) || [])[2] ? '<p class="pn">' + esc(opts.find(o => o[0] === pk)[2]) + '</p>' : '') : '';
-  return '<div class="dh"><div class="dr"><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? ' · today' : '') + '</span>' +
-    '<div class="nav"><button type="button" id="pv" aria-label="Previous day">‹</button><button type="button" id="nx" aria-label="Next day">›</button></div></div><div><h2>' + esc(x.t) + '</h2><p>' + esc(x.c) + '</p>' + sw + est + '<div id="wx">' + wxHTML(i) + '</div></div></div><ol class="tl">' + it + '</ol>' + (POSE[i] ? '<div class="dayend"><img src="img/c' + POSE[i][0] + '.svg" alt="" loading="lazy"><span>' + POSE[i][1] + '</span></div>' : '') + eat + safe + pt;
+      '<button type="button" data-alt="' + k + '" aria-pressed="' + (pk === k) + '">' + esc(tr(l)) + '</button>').join('') + '</div>' + ((opts.find(o => o[0] === pk) || [])[2] ? '<p class="pn">' + esc(tr(opts.find(o => o[0] === pk)[2])) + '</p>' : '') : '';
+  return '<div class="dh"><div class="dr"><span class="t">' + esc(fmt(x.d)) + (i === todayIdx ? U(' · today') : '') + '</span>' +
+    '<div class="nav"><button type="button" id="pv" aria-label="' + U('Previous day') + '">‹</button><button type="button" id="nx" aria-label="' + U('Next day') + '">›</button></div></div><div><h2>' + esc(tr(x.t)) + '</h2><p>' + esc(tr(x.c)) + '</p>' + sw + est + '<div id="wx">' + wxHTML(i) + '</div></div></div><ol class="tl">' + it + '</ol>' + (POSE[i] ? '<div class="dayend"><img src="img/c' + POSE[i][0] + '.svg" alt="" loading="lazy"><span>' + U(POSE[i][1]) + '</span></div>' : '') + eat + safe + pt;
 }
 // live weather (Open-Meteo, no key). Refreshes every 30 min and when the tab comes back.
 let WX = null, WXT = 0, WXERR = false;
@@ -106,16 +131,16 @@ function wxHTML(i) {
   if (i === 0) return '';
   const cs = x.c.split(' → ').map(n => CITIES.find(c => c[0] === n)).filter(Boolean);
   if (!cs.length) return '';
-  if (!WX) return '<p class="wxl"><img src="img/c15.svg" alt="">' + (WXERR ? 'Weather is unavailable right now.' : 'Loading the forecast…') + '</p>';
+  if (!WX) return '<p class="wxl"><img src="img/c15.svg" alt="">' + U(WXERR ? 'Weather is unavailable right now.' : 'Loading the forecast…') + '</p>';
   const rows = cs.map(c => {
     const w = WX[c[0]], d = w && w.d[x.d];
-    if (!d) return '<span class="chip">' + esc(c[0]) + ': forecast not out yet</span>';
-    const [wi, tx] = WMO(d.c), now = i === todayIdx && w.now ? ' · now ' + F(w.now.temperature_2m) + '°F' : '';
-    return '<span class="chip" title="' + esc(tx) + '">' + ic(wi) + '<span><b>' + esc(c[0]) + '</b> ' + F(d.hi) + '°/' + F(d.lo) + '°F <small>' + R(d.hi) + '°/' + R(d.lo) + '°C</small>' +
+    if (!d) return '<span class="chip">' + esc(tr(c[0])) + U(': forecast not out yet') + '</span>';
+    const [wi, tx] = WMO(d.c), now = i === todayIdx && w.now ? U(' · now ') + F(w.now.temperature_2m) + '°F' : '';
+    return '<span class="chip" title="' + esc(U(tx)) + '">' + ic(wi) + '<span><b>' + esc(tr(c[0])) + '</b> ' + F(d.hi) + '°/' + F(d.lo) + '°F <small>' + R(d.hi) + '°/' + R(d.lo) + '°C</small>' +
       (d.p != null ? ' ' + ic('drop') + d.p + '%' : '') + (d.s > 0 ? ' ' + ic('snow') + (Math.round(d.s * 10) / 10) + ' cm' : '') + now + '</span></span>';
   }).join('');
-  return '<div class="wxr" role="list">' + rows + '</div><p class="wxs">Live forecast from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, updated ' +
-    new Date(WXT).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '</p>';
+  return '<div class="wxr" role="list">' + rows + '</div><p class="wxs">' + U('Live forecast from ') + '<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>' + U(', updated ') +
+    new Date(WXT).toLocaleTimeString(zh() ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit' }) + '</p>';
 }
 function paintWx() { const el = document.getElementById('wx'); if (el && cur >= 0) el.innerHTML = wxHTML(cur); }
 function loadWx() {
@@ -221,7 +246,8 @@ try {
   });
 
   const mkEl = (cls, html) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'pin ' + cls; e.innerHTML = html; return e; };
-  const cities = CITIES.filter(c => !c[3]).map(([n, lo, la]) => new maplibregl.Marker({ element: mkEl('city', esc(n)), anchor: 'bottom' }).setLngLat([lo, la]));
+  const cities = CITIES.filter(c => !c[3]).map(([n, lo, la]) => new maplibregl.Marker({ element: mkEl('city', esc(tr(n))), anchor: 'bottom' }).setLngLat([lo, la]));
+  window.CITYLABELS = () => CITIES.filter(c => !c[3]).forEach((c, k) => { cities[k].getElement().textContent = tr(c[0]); });
   let pins = [], here = null, flyers = [];
 
   function show(i, fly) {
@@ -239,7 +265,7 @@ try {
       flyers.push(new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(g[Math.floor(g.length / 2)]).addTo(map));
     });
     (x ? x.pins : []).forEach(id => {
-      const p = P[id], el = mkEl('', '<span class="n" style="background:' + K[p.k] + '">' + (NUMS[id] || '') + '</span><span class="nm">' + esc(p.n) + '</span>');
+      const p = P[id], el = mkEl('', '<span class="n" style="background:' + K[p.k] + '">' + (NUMS[id] || '') + '</span><span class="nm">' + esc(tr(p.n)) + '</span>');
       el.addEventListener('click', () => {
         dayEl.querySelectorAll('li.on').forEach(n => n.classList.remove('on'));
         const li = dayEl.querySelector('li[data-p="' + id + '"]');
@@ -249,7 +275,7 @@ try {
     });
     if (x && i === todayIdx) {
       const hid = [...x.pins].reverse().find(id => P[id].k === 'hotel');
-      if (hid) here = new maplibregl.Marker({ element: mkEl('here', '<img class="cn" src="img/c13.svg" alt="" height="26">You are here'), anchor: 'top', offset: [0, 8] }).setLngLat(P[hid].ll).addTo(map);
+      if (hid) here = new maplibregl.Marker({ element: mkEl('here', '<img class="cn" src="img/c13.svg" alt="" height="26">' + U('You are here')), anchor: 'top', offset: [0, 8] }).setLngLat(P[hid].ll).addTo(map);
     }
     let pts;
     if (!x) pts = legIds.filter(k => T.legs[k].k === 'van' && !T.legs[k].alt).flatMap(legGeo);
@@ -292,7 +318,7 @@ try {
   });
   document.getElementById('ex').addEventListener('click', e => {
     const on = document.body.classList.toggle('mx'), b = e.currentTarget;
-    b.setAttribute('aria-pressed', String(on)); b.querySelector('span').textContent = on ? 'Smaller' : 'Bigger';
+    b.setAttribute('aria-pressed', String(on)); b.querySelector('span').textContent = U(on ? 'Smaller' : 'Bigger');
     map.resize(); show(cur, false);
   });
   narrowQ.addEventListener('change', () => { map.resize(); show(cur, false); });

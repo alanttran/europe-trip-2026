@@ -24,6 +24,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 
 header{position:relative;background:linear-gradient(180deg,var(--h1),var(--h2));color:var(--hink);padding:clamp(16px,2.6vw,28px) max(4vw,16px) clamp(30px,4vw,44px)}
 header .row{padding-right:108px;position:relative;z-index:1}
+.lang{position:absolute;right:max(4vw,12px);top:84px;z-index:2;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:#1f5a93;color:#fff;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px #0003}
+:lang(zh-Hans) body,:lang(zh-Hans) button,:lang(zh-Hans) .pin{font-family:Nunito,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif}
+:lang(zh-Hans) .tl li.now .t::after{content:"现在"}:lang(zh-Hans) .tl li.next .t::after{content:"下一站"}
 .hero{position:absolute;right:max(4vw,12px);top:14px;width:104px;height:auto}
 .cloud{position:absolute;opacity:.55;fill:#fff}
 .c1{width:90px;right:34%;top:10px}.c2{width:60px;left:48%;bottom:30px}
@@ -127,10 +130,11 @@ ol.tl{list-style:none;margin:14px 0 0;padding:0;border-left:2px solid var(--line
   <svg class="cloud c1" viewBox="0 0 100 60" aria-hidden="true"><use href="#cl"/></svg>
   <svg class="cloud c2" viewBox="0 0 100 60" aria-hidden="true"><use href="#cl"/></svg>
   <img class="hero" src="img/c07.svg" alt="" width="110" height="66">
+  <button id="lang" class="lang" type="button" aria-label="Switch language">中文</button>
   <div class="row">
     <div>
-      <h1>Central Europe winter trip</h1>
-      <p>Dec 16–26, 2026 · Frankfurt, Nuremberg, Prague, Český Krumlov, Vienna</p>
+      <h1 data-t="Central Europe winter trip">Central Europe winter trip</h1>
+      <p data-t="Dec 16–26, 2026 · Frankfurt, Nuremberg, Prague, Český Krumlov, Vienna">Dec 16–26, 2026 · Frankfurt, Nuremberg, Prague, Český Krumlov, Vienna</p>
     </div>
     <div><span class="big" id="cd">–</span><small id="cdl">&nbsp;</small></div>
   </div>
@@ -141,21 +145,22 @@ ol.tl{list-style:none;margin:14px 0 0;padding:0;border-left:2px solid var(--line
     <img class="ph" src="img/c15.svg" alt="" width="120" height="72">
     <div id="map" role="region" aria-label="3D map of the trip"></div>
     <div class="mapui">
-      <button id="ov" type="button">Whole route</button>
+      <button id="ov" type="button" data-t="Whole route">Whole route</button>
       <button id="d3" type="button" aria-pressed="true">3D</button>
       <button id="ex" type="button" aria-pressed="false" aria-label="Make the map bigger"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Bigger</span></button>
     </div>
-    <div id="err">The map couldn't load here. The day-by-day plan still works.</div>
+    <div id="err" data-t="The map couldn't load here. The day-by-day plan still works.">The map couldn't load here. The day-by-day plan still works.</div>
   </div>
   <section id="panel" aria-label="Day by day plan">
     <div class="days" id="days" role="toolbar" aria-label="Choose a day"></div>
     <div id="day"></div>
-    <div class="foot"><img class="cn" src="img/c08.svg" alt="" width="120" height="72"><span>Have a fluffy, safe trip!</span></div>
+    <div class="foot"><img class="cn" src="img/c08.svg" alt="" width="120" height="72"><span data-t="Have a fluffy, safe trip!">Have a fluffy, safe trip!</span></div>
   </section>
 </main>
-<script src="trip.js?v=8"></script>
-<script src="routes.js?v=8"></script>
+<script src="zh.js?v=9"></script>
+<script src="trip.js?v=9"></script>
+<script src="routes.js?v=9"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
