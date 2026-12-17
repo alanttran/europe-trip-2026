@@ -27,6 +27,7 @@ window.TRIP = {
     hfr: { n: 'Hampton by Hilton City Centre Messe', k: 'hotel', ll: [8.6470, 50.1097], safe: 'Hotel area is fine. At night, avoid walking through the station district (Niddastraße, Taunusstraße, Moselstraße); ride the S-Bahn instead.' },
     rom: { n: 'Römerberg Christmas market', k: 'market', ll: [8.6821, 50.1105], safe: 'Busy market crowd: keep bags zipped and in front.' },
     sta: { n: 'Städel Museum', k: 'sight', ll: [8.6741, 50.1029] },
+    cwk: { n: 'Café Wacker (Schweizer Straße)', k: 'stop', ll: [8.67847, 50.10429] },
     rpb: { n: 'Römer Pils Brunnen', k: 'stop', ll: [8.6823, 50.1136] },
     eur: { n: 'Euro sign (Willy-Brandt-Platz)', k: 'sight', ll: [8.6736, 50.1092] },
     jah: { n: 'jaho kitchen 家和厨房', k: 'stop', ll: [8.6602, 50.1086], safe: 'Station district: take an Uber back to the hotel after dark rather than walking.' },
@@ -126,10 +127,11 @@ window.TRIP = {
                        ['KIOSKIE', 'Specialty coffee', 'https://maps.app.goo.gl/Sv7mBx1KvwcbPSi79']]],
             ['Dinner', [['Römerberg market stalls', 'Bratwurst, Glühwein, potato pancakes', gm('Römerberg Weihnachtsmarkt Frankfurt')]]]] },
 
-    { d: '2026-12-18', t: 'Art and local vibes', c: 'Frankfurt', pins: ['hfr', 'sta', 'eis', 'rom', 'rpb', 'zei', 'eur', 'jah'],
+    { d: '2026-12-18', t: 'Art and local vibes', c: 'Frankfurt', pins: ['hfr', 'sta', 'cwk', 'eis', 'rom', 'rpb', 'zei', 'eur', 'jah'],
       go: ['9:45 AM', '8:15 PM'], tip: 'Easy pace, with lots of sitting. The Städel opens at 10. Sunset is about 4:20 PM, so the Iron Bridge is a daylight stop.',
       safe: ['Emergency: 112, police 110. Doctor on call (non-emergency): 116117.'],
       it: [['7:45 AM', 'Wake up; breakfast at the hotel 8:15–9:15.'], ['9:45 AM', 'Leave the hotel.'], ['10 AM–12:15 PM', 'Städel Museum, about 10 min by Uber. Tickets online the night before.', 'sta'],
+           ['12:15 PM', 'Optional: coffee and cake at Café Wacker, a short walk from the Städel. This pushes the rest of the day back about 30 min.', 'cwk'],
            ['12:20 PM', 'Walk to the Iron Bridge and cross the Main.', 'eis'],
            ['12:35 PM', 'Römerberg: the half-timbered square and the Christmas market.', 'rom'],
            ['1:00–2:15 PM', 'Lunch: pork knuckle at Römer Pils Brunnen.', 'rpb'],
@@ -139,6 +141,7 @@ window.TRIP = {
            ['8:00 PM', 'Back to the hotel.', 'hfr'], ['11:45 PM', 'Bedtime: 8 h before the 7:45 AM wake-up. Pack tonight for the van.']],
       eat: [['Lunch', [['Römer Pils Brunnen', 'Pork knuckle, Töngesgasse 19', gm('Römer Pils Brunnen Töngesgasse 19 Frankfurt')]]],
             ['Dinner', [['jaho kitchen 家和厨房', 'Chinese, Moselstraße 25', gm('jaho kitchen Moselstraße 25 Frankfurt')]]],
+            ['Optional coffee stop', [['Café Wacker', 'Cakes, coffee; Schweizer Straße 18', 'https://maps.app.goo.gl/NJxgfrnzZMRb5SZ28']]],
             ['Dinner backup (suggestion)', [['Bayreuther Brauhaus', 'By Hauptwache', 'https://maps.app.goo.gl/5b1W5bjyY6VBCVGFA']]],
             ['Nearby (suggestion)', [['Kleinmarkthalle', 'Covered food hall by Zeil; check hours', gm('Kleinmarkthalle Hasengasse 5 Frankfurt')]]]] },
 
