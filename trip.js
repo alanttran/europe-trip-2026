@@ -275,6 +275,7 @@ window.TRIP = {
     { d: '2026-12-26', t: 'Departure', c: 'Vienna → home', legs: ['ol', 'ob'], pins: ['hil', 'vie'],
       tip: 'Check out and be ready by 8:45 AM. Aim to be at VIE about 2½ h before the first flight.',
       it: [['6:45 AM', 'Wake up; breakfast 7:15–8:00.'], ['8:30 AM', 'Check out; ready by 8:45.'], ['9:00 AM', 'Leave for VIE by Uber, or the CAT train from Wien Mitte (16 min).', 'hil'],
+           ['9:45 AM', 'Tax-free refund, only for receipts over €75: validate the forms at the DEV kiosks before bag check-in (passport and boarding pass). Carry-on items: DEV counter by the gate after security. Then take the refund at Interchange.', 'vie'],
            ['12:15 PM', 'Flight home to Los Angeles.', 'vie'],
            ['1:00 PM', 'Flight on to Beijing.', 'vie']] }
   ]
