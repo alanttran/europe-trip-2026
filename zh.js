@@ -322,7 +322,7 @@ window.ZH = {
 "Check out and be ready by 8:45 AM. Aim to be at VIE about 2½ h before the first flight.": "退房,8:45 AM前准备好。第一班航班起飞前约2.5小时到达VIE。",
 "Wake up; breakfast 7:15–8:00.": "起床;早餐7:15–8:00。",
 "Check out; ready by 8:45.": "退房;8:45前准备好。",
-"Tax-free refund, only for receipts over €75: validate the forms at the DEV kiosks before bag check-in (passport and boarding pass). Carry-on items: DEV counter by the gate after security. Then take the refund at Interchange.": "退税(仅限单张收据超过€75):办理登机托运前,先在DEV自助机上验证退税单(需护照和登机牌)。随身携带的物品,安检后到登机口旁的DEV柜台验证。之后在Interchange领取退款。",
+"Tax-free refund (receipt minimums: Germany over €50, Czechia over 2,000 CZK, Austria over €75): validate the forms at the DEV kiosks before bag check-in (passport and boarding pass). Carry-on items: DEV counter by the gate after security. Then take the refund at Interchange.": "退税(单张收据最低金额:德国超过€50,捷克超过2,000克朗,奥地利超过€75):办理登机托运前,先在DEV自助机上验证退税单(需护照和登机牌)。随身携带的物品,安检后到登机口旁的DEV柜台验证。之后在Interchange领取退款。",
 "Leave for VIE by Uber, or the CAT train from Wien Mitte (16 min).": "打Uber去VIE,或从Wien Mitte乘CAT机场快线(16分钟)。",
 "Flight home to Los Angeles.": "飞回洛杉矶。",
 "Flight on to Beijing.": "继续飞往北京。"
