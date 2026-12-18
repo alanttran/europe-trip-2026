@@ -121,6 +121,8 @@ window.ZH = {
 "Cakes, coffee; Schweizer Straße 18": "蛋糕、咖啡;Schweizer Straße 18",
 "Wake up; breakfast at the hotel 8:30–9:30 (free buffet, open 6–10 AM).": "起床;8:30–9:30在酒店吃早餐(免费自助早餐,6–10 AM供应)。",
 "Bedtime: 8 h before the 8:00 AM wake-up. For jet lag, try to stay up until at least 9:30 PM.": "就寝:距离8:00 AM起床8小时。为倒时差,尽量至少撑到9:30 PM。",
+"Coffee and cake at Café Wacker.": "在Café Wacker喝咖啡吃蛋糕。",
+"Lunch: pork knuckle at Römer Pils Brunnen, a straight walk from the bridge. Römerberg is on the way if you want a quick look.": "午餐:在Römer Pils Brunnen吃猪肘,从铁桥直接步行过去。想看的话,罗马山广场就在路上。",
 "Walk to the Iron Bridge and cross the Main.": "步行到铁桥,过美因河。",
 "Römerberg: the half-timbered square and the Christmas market.": "罗马山广场:木筋房广场和圣诞市集。",
 "Lunch: pork knuckle at Römer Pils Brunnen.": "午餐:在Römer Pils Brunnen吃猪肘。",
