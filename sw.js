@@ -1,7 +1,9 @@
 // Offline cache: network first, falls back to the last copy seen (page, data, libraries, fonts, map tiles already viewed).
-const C = 'trip-v1';
-self.addEventListener('install', e => { self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
+const C = 'trip-v2';
+// Pre-cache the app shell at install so it opens offline right after "Add to Home Screen".
+const SHELL = ['./', 'manifest.webmanifest', 'img/icon-192.png', 'img/icon-512.png', 'img/apple-touch-icon.png', 'img/favicon.svg'];
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).catch(() => {})); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.hostname === 'api.open-meteo.com') return;
