@@ -106,6 +106,8 @@ function dayHTML(i) {
     const mp = r[2] ? '<a class="mp" href="https://www.google.com/maps/search/?api=1&query=' + P[r[2]].ll[1] + ',' + P[r[2]].ll[0] + '" target="_blank" rel="noopener" aria-label="' + esc(zh() ? '在地图中打开' + pn(r[2]) : 'Open ' + P[r[2]].n + ' in Maps') + '">' + ic('pin') + '</a>' : '';
     return '<li' + (r[2] ? ' data-p="' + r[2] + '"' + (seg ? ' data-s="' + seg + '"' : '') + ' style="--k:' + K[P[r[2]].k] + '"' : '') + '>' + (r[2] ? '<span class="num" aria-hidden="true">' + NUM[r[2]] + '</span>' : '') + mp + '<span class="t">' + esc(tr(r[0])) + '</span>' + (/^Bedtime|^Sleep on/.test(r[1]) ? '<img class="cn sm" src="img/c21.svg" alt="" height="20"> ' : '') + esc(tr(r[1])) + hop + sf + '</li>';
   }).join('');
+  const TF = window.TRIP.taxfree || {};
+  const tf = Object.keys(TF).filter(c => cities.has(c) || String(x.c).includes(c)).map(c => '<details class="eat"><summary>' + ic('bulb') + (zh() ? esc(tr(c)) + '退税门槛' : 'Tax-free minimum in ' + esc(c)) + '</summary><p class="pth">' + esc(tr(TF[c])) + '</p></details>').join('');
   const pt = [...cities].filter(c => HT[c]).map(c => '<details class="eat"><summary>' + ic('train') + (zh() ? esc(tr(c)) + '公共交通' : 'Public transport in ' + esc(c)) + '</summary><p class="pth">' + esc(tr(HT[c])) + '</p></details>').join('');
   const eat = (x.eat || []).map(e => '<details class="eat"><summary>' + esc(tr(e[0])) + '</summary><ul>' + e[1].map(p =>
     '<li><a href="' + esc(p[2]) + '" target="_blank" rel="noopener">' + esc(tr(p[0])) + '</a>' + (p[1] ? ' <span>· ' + esc(tr(p[1])) + '</span>' : '') + '</li>').join('') + '</ul></details>').join('');

@@ -90,6 +90,13 @@ window.TRIP = {
     'hil-vie': { c: 'Vienna', t: '8 min walk to Wien Mitte, then the CAT express train, 16 min nonstop. About 30 min.' }
   },
 
+  // Minimum per receipt for tax-free shopping (VAT refund), per city/country.
+  taxfree: {
+    Frankfurt: 'Each receipt must be over €50 (German customs).',
+    Prague: 'Each receipt must be over 2,000 CZK, about €80.',
+    Vienna: 'Each receipt must be over €75.',
+  },
+
   // How easy transit is for a visitor, per city. Shown on days that have a transit option.
   howto: {
     Frankfurt: 'Easy. Buy tickets in the RMVgo app (in English) or at station machines; they are valid right away, with no stamping. A day ticket costs less than two singles, but the Frankfurt day ticket does not cover the airport. Ask the hotel about the 2-day Frankfurt hotel guest ticket (about €14, airport included, others can ride along). Signs are in German and English.',
