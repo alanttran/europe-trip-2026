@@ -36,6 +36,10 @@ window.TRIP = {
     zei: { n: 'Zeil shopping street', k: 'sight', ll: [8.6857, 50.1143], safe: 'Pickpockets work Zeil and Hauptwache.' },
     nue: { n: 'Nuremberg Christmas market', k: 'market', ll: [11.0775, 49.4540], safe: 'Packed market on a Saturday: keep bags zipped.' },
     stg: { n: 'Stages Hotel Prague', k: 'hotel', ll: [14.4958, 50.1044] },
+    atf: { n: 'ATM: Fio banka (Sokolovská)', k: 'stop', ll: [14.4980, 50.1103] },
+    ats: { n: 'ATM: Česká spořitelna (Pod Pekárnami)', k: 'stop', ll: [14.5039, 50.1117] },
+    atp: { n: 'ATM: Česká spořitelna (Paříkova)', k: 'stop', ll: [14.4980, 50.1109] },
+    atd: { n: 'ATM: Česká spořitelna (Drahobejlova)', k: 'stop', ll: [14.4936, 50.1069] },
     chb: { n: 'Charles Bridge', k: 'sight', ll: [14.4114, 50.0865], safe: 'Pickpocket hotspot, especially in the evening crowd.' },
     ots: { n: 'Old Town Square market', k: 'market', ll: [14.4213, 50.0875], safe: 'Hold your bag when the crowd gathers for the clock on the hour. Ignore anyone offering to change money.' },
     par: { n: 'Pařížská Street', k: 'sight', ll: [14.4190, 50.0905] },
@@ -153,7 +157,7 @@ window.TRIP = {
             ['Optional coffee stop', [['Café Wacker', 'Cakes, coffee; Schweizer Straße 18', 'https://maps.app.goo.gl/NJxgfrnzZMRb5SZ28']]],
             ['Nearby (suggestion)', [['Kleinmarkthalle', 'Covered food hall by Zeil; check hours', gm('Kleinmarkthalle Hasengasse 5 Frankfurt')]]]] },
 
-    { d: '2026-12-19', t: 'Frankfurt to Prague', c: 'Frankfurt → Nuremberg → Prague', legs: ['fp'], pins: ['hfr', 'nue', 'stg', 'chb', 'mst'],
+    { d: '2026-12-19', t: 'Frankfurt to Prague', c: 'Frankfurt → Nuremberg → Prague', legs: ['fp'], pins: ['hfr', 'nue', 'stg', 'chb', 'mst', 'atf', 'ats', 'atp', 'atd'],
       go: ['10:00 AM', '9:30 PM'], tip: 'Long day, about 5½ h in the van. Pack the night before and eat breakfast by 9:30 AM. If the van can come at 9 AM instead, you get an extra hour in Nuremberg.',
       safe: ['Use Bolt, not street taxis. Never change money on the street; pay by card and pick CZK, and check bills for extras.', 'Emergency: 112, police 158, ambulance 155. Police station for tourists (24 h, English): Jungmannovo náměstí 9 by Můstek metro.'],
       it: [['8:30 AM', 'Wake up; quick breakfast 8:45–9:30 (pack the night before).'], ['9:45 AM', 'Check out, bags in the lobby.'], ['10:00 AM', 'Private van from the hotel: about 2.4 h (229 km) to Nuremberg.', 'hfr'],
@@ -166,7 +170,7 @@ window.TRIP = {
             ['Lunch', [['Nuremberg market', 'Rostbratwurst (3 in a bun), Lebkuchen', gm('Nürnberger Christkindlesmarkt')]]],
             ['Dinner ideas (suggestion)', [['U Modré kachničky', 'Czech duck, Malá Strana; book', gm('U Modré kachničky Nebovidská 6 Praha')], ['Lokál U Bílé kuželky', 'Czech pub by the bridge, kitchen until 9:45 PM', gm('Lokál U Bílé kuželky Míšeňská 12 Praha')], ['Noi', 'Thai, Malá Strana', gm('Noi Újezd 19 Praha')]]]] },
 
-    { d: '2026-12-20', t: 'The fairy-tale Old Town', c: 'Prague', pins: ['stg', 'ots', 'olt', 'par', 'old'],
+    { d: '2026-12-20', t: 'The fairy-tale Old Town', c: 'Prague', pins: ['stg', 'ots', 'olt', 'par', 'old', 'atf', 'ats', 'atp', 'atd'],
       go: ['9:30 AM', '8:45 PM'], tip: 'Easy day. The square is quietest before 10 AM; the clock puts on its show every hour on the hour.',
       safe: ['Use Bolt, not street taxis. Never change money on the street; pay by card and pick CZK, and check bills for extras.', 'Emergency: 112, police 158, ambulance 155. Police station for tourists (24 h, English): Jungmannovo náměstí 9 by Můstek metro.'],
       it: [['7:30 AM', 'Wake up; breakfast 8–9.'], ['9:30 AM', 'Leave the hotel (Metro B, about 20 min).'], ['10 AM–12:30 PM', 'Old Town Square and the Astronomical Clock.', 'ots'],
@@ -180,7 +184,7 @@ window.TRIP = {
             ['Dinner ideas (suggestion)', [['Lokál Dlouhá', 'Roast pork and svíčková; book', gm('Lokál Dlouhá 33 Praha')], ['U Medvídků', 'Old brewery tavern', gm('U Medvídků Na Perštýně 7 Praha')]]],
             ['Nearby (suggestion)', [['Old Town Hall tower', 'View over the market, next to the clock', gm('Old Town Hall Tower Prague')], ['Wenceslas Square market', '5 min walk, open 10 AM–10 PM', gm('Wenceslas Square Christmas market Prague')]]]] },
 
-    { d: '2026-12-21', t: 'Prague Castle district', c: 'Prague', pins: ['stg', 'cas', 'gol', 'mst', 'ots'],
+    { d: '2026-12-21', t: 'Prague Castle district', c: 'Prague', pins: ['stg', 'cas', 'gol', 'mst', 'ots', 'atf', 'ats', 'atp', 'atd'],
       go: ['8:45 AM', '7:45 PM'], tip: 'Start early. Leave by 8:45 AM to reach the castle at its 9 AM opening, before the tour groups. The cathedral closes at 4 PM.',
       safe: ['Use Bolt, not street taxis. Never change money on the street; pay by card and pick CZK, and check bills for extras.', 'Emergency: 112, police 158, ambulance 155. Police station for tourists (24 h, English): Jungmannovo náměstí 9 by Můstek metro.'],
       it: [['6:45 AM', 'Wake up; breakfast 7:15–8:15.'], ['8:45 AM', 'Leave the hotel.'], ['9–11:30 AM', 'Uber up to Prague Castle and St. Vitus Cathedral.', 'cas'],
