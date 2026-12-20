@@ -443,6 +443,9 @@ window.ZH_UI = {
 "8 min walk to Můstek, then metro B to Českomoravská. About 25 min.": "步行8分钟到Můstek站,再乘地铁B线到Českomoravská站。约25分钟。",
 "Merry Christmas!": "圣诞快乐!",
 "Safe flight home!": "一路平安回家!",
+"Prague Castle guide for Mom (中文)": "给妈妈的布拉格城堡中文导览",
+"Open the castle guide": "打开城堡导览",
+"Photos and the history of every stop, in Mandarin and English": "每一站的照片和历史,中英文对照",
 "中文": "English",
 "English": "中文"
 };

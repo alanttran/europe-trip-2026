@@ -1,7 +1,7 @@
 // Offline cache: network first, falls back to the last copy seen (page, data, libraries, fonts, map tiles already viewed).
-const C = 'trip-v3';
+const C = 'trip-v4';
 // Pre-cache the app shell at install so it opens offline right after "Add to Home Screen".
-const SHELL = ['./', 'manifest.webmanifest', 'img/icon-192.png', 'img/icon-512.png', 'img/apple-touch-icon.png', 'img/favicon.svg'];
+const SHELL = ['./', 'manifest.webmanifest', 'img/icon-192.png', 'img/icon-512.png', 'img/apple-touch-icon.png', 'img/favicon.svg', 'castle.html', 'img/c07.svg', ...['overview','square','matthias','second','vitus','palace','hall','george','golden','lobkowicz'].map(n => 'img/castle/' + n + '.jpg')];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

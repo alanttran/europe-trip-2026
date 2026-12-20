@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>布拉格城堡中文导览 · Prague Castle guide</title>
+<meta name="description" content="布拉格城堡中文图文导览：每一处建筑的历史。Prague Castle walking guide in Mandarin and English, with photos.">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7fbff,#0f1c33);--ink:light-dark(#1d3a5a,#e8f3ff);--mut:light-dark(#4f6b8a,#a9c0dc);--line:light-dark(#cfe4f5,#27406a);--card:light-dark(#e9f4fd,#172a48);--spruce:#2b78bd;--red:#d6457c;--h1:light-dark(#9bd5f7,#1d3f73);--h2:light-dark(#d8eefc,#142a4f);--hink:light-dark(#17476e,#f1f8ff)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Nunito,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--spruce)}
+header{background:linear-gradient(180deg,var(--h1),var(--h2));color:var(--hink);padding:16px max(5vw,16px) 28px;text-align:center}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+header img{width:92px;height:auto;margin:6px auto 0;display:block}
+h1{margin:6px 0 2px;font-size:clamp(26px,7vw,36px);line-height:1.25}
+header p{margin:0;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:0 max(4vw,14px) 40px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.lang{display:flex;gap:6px;margin-bottom:6px}
+.lang button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:800;color:var(--ink);font-size:18px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:18px 0;overflow:hidden}
+.card .pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 35%;background:var(--line)}
+.card .pic.tall{aspect-ratio:16/11}
+.card .body{padding:14px 16px 18px}
+.num{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;margin-right:8px;font-size:18px}
+h2{margin:0 0 4px;font-size:24px;line-height:1.3}
+.sign{margin:6px 0 10px;padding:8px 10px;border-radius:12px;background:light-dark(#fff,#0f1c33);border:1px dashed var(--spruce);font-size:15px}
+.sign b{color:var(--red)}
+h3{margin:14px 0 4px;font-size:18px;color:var(--spruce)}
+p{margin:6px 0}
+ul{margin:4px 0;padding-left:22px}
+li{margin:4px 0}
+.en{color:var(--mut);font-size:15.5px}
+.zh{font-size:19px}
+body[data-l=zh] .en{display:none}
+body[data-l=en] .zh{display:none}
+body[data-l=both] .en{border-left:3px solid var(--line);padding-left:9px;margin-top:2px}
+body[data-l=en] .en,body[data-l=en] .sign{color:var(--ink);font-size:17px}
+.cap{font-size:12px;color:var(--mut);margin:6px 0 0}
+.cap a{color:inherit}
+.tl{list-style:none;padding:0;border-left:3px solid var(--spruce);margin:8px 0 0 8px}
+.tl li{padding:0 0 10px 14px;position:relative}
+.tl li:before{content:"";position:absolute;left:-9px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--red)}
+.tl b{display:block;color:var(--spruce)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:36%;font-weight:700}
+.alan{border-color:var(--red)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
+</style>
+</head>
+<body data-l="zh">
+<header>
+  <div class="top"><a href="index.html">← <span class="zh">返回行程地图</span><span class="en"> Back to trip map</span></a></div>
+  <img src="img/c07.svg" alt="">
+  <h1><span class="zh">布拉格城堡中文导览</span><span class="en">Prague Castle guide</span></h1>
+  <p><span class="zh">照着编号一站一站走，每一处都有照片和历史故事</span><span class="en">Follow the numbers. Every stop has a photo and its story.</span></p>
+</header>
+<main>
+  <div class="bar">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="zh">中文</button>
+      <button type="button" data-set="both">中文 + English</button>
+      <button type="button" data-set="en">English</button>
+    </div>
+    <nav class="nav" id="nav" aria-label="stops"></nav>
+  </div>
+  <div id="cards"></div>
+  <section class="card"><div class="body">
+    <h2><span class="zh">牌子上常见的字</span><span class="en">Words on signs</span></h2>
+    <p class="zh">捷克语路牌和英文并排出现。认出这些词就不会迷路：</p>
+    <table id="signs"></table>
+    <h2 style="margin-top:18px"><span class="zh">给工作人员看的话</span><span class="en">Show this to staff</span></h2>
+    <p class="zh">指给对方看就可以：</p>
+    <table id="says"></table>
+  </div></section>
+  <section class="card alan"><div class="body">
+    <h2>For Alan (English only)</h2>
+    <ul style="font-size:15.5px">
+      <li>History facts are from general knowledge and common guide sources, not checked line by line against the castle's own site.</li>
+      <li>Winter hours and ticket circuits are NOT verified. Check hrad.cz: which circuit (A or B) covers the Old Royal Palace, St. George's and Golden Lane, and whether Golden Lane is free after the buildings close. The itinerary note says the cathedral closes at 4 PM.</li>
+      <li>Surfaces are cobblestone and the grounds slope. If Mom wants a rest, the castle has cafés near the Third Courtyard and a restroom near the Golden Lane exit; I did not verify the exact spots.</li>
+      <li>Photos are from Wikimedia Commons; credits below. The Old Royal Palace pictures are an exterior photo and an old engraving of Vladislav Hall.</li>
+    </ul>
+  </div></section>
+</main>
+<footer>
+  <p><span id="credits"></span></p>
+</footer>
+<script>
+(function () {
+  // Stop data. z = Chinese, e = English. Photos are in img/castle/.
+  var S = [
+    { id: 'ov', img: 'overview', imgs: 'Prague Castle from the Vltava (Tilman2007, CC BY-SA 4.0)', alt: '从伏尔塔瓦河看布拉格城堡 / Prague Castle from the river',
+      zn: '布拉格城堡总览', cz: 'Pražský hrad', en: 'Prague Castle overview', sign: 'Pražský hrad / Prague Castle',
+      look: ['远看是山坡上一大片建筑，中间最高的黑色尖塔就是圣维特大教堂。', 'On the hill, the tallest dark spires in the middle are St. Vitus Cathedral.'],
+      hist: [
+        ['布拉格城堡不是一座单独的城堡，而是一整片宫殿、教堂、庭院和小巷。它长约570米、宽约130米，被吉尼斯世界纪录认定为世界上最大的古城堡建筑群之一。', 'Prague Castle is not one building but a whole district of palaces, churches, courtyards and lanes. It is about 570 m long and 130 m wide, and is listed by Guinness as one of the largest ancient castle complexes in the world.'],
+        ['公元880年前后，普热米斯尔王朝的博日沃伊大公在这座山丘上建了第一座教堂。此后一千多年，这里是波希米亚国王和神圣罗马帝国皇帝的住所，现在是捷克总统府。', 'Around 880, Prince Bořivoj of the Přemyslid dynasty built the first church on this hill. For over a thousand years it was home to Bohemian kings and Holy Roman Emperors. Today it is the office of the Czech president.'],
+        ['每个时代都加了新的东西，所以罗马式、哥特式、文艺复兴和巴洛克风格的建筑并排站在一起。', 'Every era added something, so Romanesque, Gothic, Renaissance and Baroque buildings stand side by side.']],
+      time: [['约880年', 'c. 880', '博日沃伊大公建起第一座教堂', 'Prince Bořivoj builds the first church'],
+             ['约930年', 'c. 930', '瓦茨拉夫大公（捷克的守护圣人）建圣维特圆形教堂', 'Prince Wenceslas (patron saint of Bohemia) founds the Rotunda of St. Vitus'],
+             ['1344年', '1344', '查理四世时期，哥特式大教堂奠基', 'Foundation of the Gothic cathedral under Charles IV'],
+             ['1583年', '1583', '鲁道夫二世迁都布拉格，城堡成为欧洲艺术与科学中心', 'Rudolf II moves the court to Prague; the castle becomes a hub of art and science'],
+             ['1618年', '1618', '“掷出窗外事件”，三十年战争爆发', 'The Defenestration of Prague sparks the Thirty Years\' War'],
+             ['约1750–1770年', 'c. 1750–70', '玛丽亚·特蕾莎女皇改建，形成今天整齐的外观', 'Empress Maria Theresa rebuilds the castle into its tidy present look'],
+             ['1929年', '1929', '圣维特大教堂终于完工，前后花了近600年', 'St. Vitus Cathedral is finally finished, almost 600 years after it began'],
+             ['1989年', '1989', '天鹅绒革命后，哈维尔总统入主城堡', 'After the Velvet Revolution, President Havel moves in']] },
+    { id: 'sq', img: 'square', imgs: 'Hradčany Square (Matěj Baťha, CC BY-SA 3.0)', alt: '城堡广场 / Hradčany Square',
+      zn: '城堡广场与正门', cz: 'Hradčanské náměstí', en: 'Hradčany Square and the main gate', sign: 'Hradčanské náměstí / Hradčany Square',
+      look: ['城堡正门外的大广场。广场中央有一根高高的圣母柱，正门两侧各有一组“巨人搏斗”的雕像，门口站着穿制服的卫兵。', 'The big square outside the main gate. There is a tall column in the middle, a pair of fighting giants on top of the gate pillars, and uniformed guards at the entrance.'],
+      hist: [
+        ['广场中央的柱子是1726年建的圣母柱，为了感谢圣母让布拉格躲过瘟疫。', 'The column is a Marian plague column from 1726, built in thanks for the end of the plague.'],
+        ['正门上的“搏斗的巨人”雕像最早做于18世纪60年代。因为风吹雨淋，原件后来移到了室内，你看到的是1912年至1914年间的复制品。', 'The “Battling Titans” on the gate were first carved in the 1760s. Weather damaged them, so the originals were taken indoors and the ones you see are copies from 1912–14.'],
+        ['门口的卫兵制服是1989年后专门设计的，由设计过电影服装的设计师完成。每小时换岗，中午12点最隆重，有军乐和旗帜，在第一庭院举行。', 'The guards\' uniforms were designed after 1989 by a film costume designer. The guard changes every hour. Noon is the grand one, with a band and flag, in the First Courtyard.']],
+      see: [['找找看：门两边的巨人雕像、门口站得笔直的卫兵。', 'Look for: the giants on the gate pillars and the very still guards.'], ['可以和卫兵合影，但不要碰他们，也不要挡路。', 'You may take photos with the guards. Do not touch them or block them.']] },
+    { id: 'c1', img: 'matthias', imgs: 'Matthias Gate (Diligent, public domain)', alt: '马蒂亚斯门 / Matthias Gate',
+      zn: '第一庭院与马蒂亚斯门', cz: 'První nádvoří · Matyášova brána', en: 'First Courtyard and Matthias Gate', sign: 'První nádvoří / First Courtyard',
+      look: ['穿过正门后的第一个院子，宽敞整齐，是白色的皇家宫殿立面。院子尽头的灰色石头大门就是马蒂亚斯门。', 'The first courtyard after the main gate, wide and tidy, with a white palace front. The grey stone gate at the far end is the Matthias Gate.'],
+      hist: [
+        ['马蒂亚斯门建于1614年，是皇帝马蒂亚斯的凯旋门，是布拉格最早的巴洛克式风格建筑之一。它原本是城堡外围的独立大门，后来被两侧的宫殿包了进去。', 'The Matthias Gate was built in 1614 as a triumphal arch for Emperor Matthias, one of the earliest Baroque-style works in Prague. It was once a freestanding gate in the outer wall, and the palace wings were later built around it.'],
+        ['第一庭院的白色宫殿立面是18世纪玛丽亚·特蕾莎时期统一改建的，所以看起来特别整齐。', 'The white palace front around the courtyard was unified in the 18th century under Maria Theresa, which is why it looks so orderly.']],
+      see: [['找找看：门上的皇家徽章和石雕。', 'Look for: the coats of arms and carvings on the gate.'], ['入口附近有安检，背包会被检查。', 'There is a security check near the entrance and bags may be checked.']] },
+    { id: 'c2', img: 'second', imgs: 'Second Courtyard (Diligent, public domain)', alt: '第二庭院 / Second Courtyard',
+      zn: '第二庭院', cz: 'Druhé nádvoří', en: 'Second Courtyard', sign: 'Druhé nádvoří / Second Courtyard',
+      look: ['穿过马蒂亚斯门后的院子，一侧有一座巴洛克小礼拜堂，旁边有一口喷泉。', 'The yard past the Matthias Gate. A small Baroque chapel stands at one side, with a fountain beside it.'],
+      hist: [
+        ['喷泉叫科尔喷泉，是1686年的巴洛克作品，院子里还有一口老水井，是同一时期的铁艺作品。', 'This is Kohl\'s Fountain, a Baroque work from 1686. A decorative wrought iron well from the same period stands nearby.'],
+        ['小礼拜堂叫圣十字礼拜堂，18世纪中期建成。以前这里是皇家的厨房、马厩和画廊所在地。鲁道夫二世收藏的大量名画曾经就放在这一带。', 'The small chapel is the Chapel of the Holy Cross, finished in the mid-18th century. This area once held royal kitchens, stables and a picture gallery. Emperor Rudolf II kept much of his art collection around here.'],
+        ['这里是前往第三庭院和大教堂的必经之路，往前走就能看到教堂的高塔。', 'This is the way on to the Third Courtyard and the cathedral. Keep walking and you will see its tall tower.']],
+      see: [['找找看：喷泉、礼拜堂的小圆顶。', 'Look for: the fountain and the chapel\'s small dome.']] },
+    { id: 'vt', img: 'vitus', imgs: 'St. Vitus Cathedral (MathKnight and Zachi Evenor, CC BY 2.5)', alt: '圣维特大教堂 / St. Vitus Cathedral',
+      zn: '第三庭院与圣维特大教堂', cz: 'III. nádvoří · Katedrála svatého Víta', en: 'Third Courtyard and St. Vitus Cathedral', sign: 'Katedrála sv. Víta / St. Vitus Cathedral',
+      look: ['整座城堡最大最高的建筑，黑色的哥特式尖塔直插天空，正面有一个巨大的玫瑰花窗。', 'The biggest and tallest building in the castle. Black Gothic spires, and a huge rose window on the front.'],
+      hist: [
+        ['这里最早只是930年前后瓦茨拉夫大公建的一座小圆形教堂。瓦茨拉夫后来被自己的弟弟杀害，成了捷克的守护圣人。', 'It began around 930 as a small round church built by Prince Wenceslas. He was later murdered by his own brother and became the patron saint of Bohemia.'],
+        ['1344年，查理四世下令在原址建造哥特式大教堂。先后由法国建筑师马蒂亚斯和德国建筑师彼得·帕尔勒主持，但是工程因战争和缺钱多次中断，最后到1929年才完工，前后近600年。所以你会发现前后风格略有不同。', 'In 1344 Charles IV started a Gothic cathedral on the site. The French architect Matthias of Arras, then the German Peter Parler, led the work, but war and lack of money stopped it many times. It was only finished in 1929, almost 600 years later, so the front and back differ slightly in style.'],
+        ['教堂里面有历代波希米亚国王的陵墓，还有圣瓦茨拉夫礼拜堂，墙上镶满宝石和壁画。捷克王室的王冠珠宝就锁在礼拜堂上方的密室里，只有很特别的时候才会展出。', 'Inside are the tombs of Bohemian kings and the St. Wenceslas Chapel, whose walls are set with gemstones and frescoes. The Czech Crown Jewels are locked in a room above it and are shown only on rare occasions.'],
+        ['教堂里有一扇彩色玻璃窗是捷克大画家阿尔丰斯·穆夏（Mucha）1931年设计的，风格是他有名的新艺术风格。', 'One stained-glass window was designed in 1931 by the Czech painter Alfons Mucha, in his famous Art Nouveau style.'],
+        ['在外面南侧有一道“金门”，上面有一幅14世纪的最后审判马赛克。南塔约96.5米高，里面挂着一口名叫“西格蒙德”的大钟，重约13吨。', 'On the south side is the Golden Portal, with a 14th-century mosaic of the Last Judgement. The South Tower is about 96.5 m tall and holds the great bell “Zikmund”, weighing about 13 tonnes.']],
+      see: [['第三庭院里的一根黑色石柱，是1928年建筑师普列兹尼克立的纪念碑。', 'The single tall dark stone pillar in the courtyard is a 1928 monolith by the architect Plečnik.'], ['找找看：穆夏的彩窗、圣瓦茨拉夫礼拜堂、金门。', 'Look for: the Mucha window, the St. Wenceslas Chapel, the Golden Portal.'], ['请不要在教堂内用闪光灯，进去的时候要安静。', 'No flash inside, and keep quiet in the cathedral.']] },
+    { id: 'rp', img: 'palace', imgs: 'Old Royal Palace (Ralf Roletschek, Free Art License)', img2: 'hall', imgs2: 'Vladislav Hall, engraving (Aegidius Sadeler, public domain)', alt: '旧皇宫 / Old Royal Palace', alt2: '弗拉迪斯拉夫大厅 / Vladislav Hall',
+      zn: '旧皇宫与弗拉迪斯拉夫大厅', cz: 'Starý královský palác · Vladislavský sál', en: 'Old Royal Palace and Vladislav Hall', sign: 'Starý královský palác / Old Royal Palace',
+      look: ['在大教堂的东面，白色的老房子，窗户很窄，外面有尖尖的石雕装饰。', 'East of the cathedral, a white old building with narrow windows and pointed stone decoration.'],
+      hist: [
+        ['这里是历代波希米亚国王的住所，最早的部分是12世纪的罗马式地下室，往上是14世纪查理四世时期的哥特式部分。', 'This was the residence of the Bohemian kings. The oldest part is a 12th-century Romanesque cellar, with a 14th-century Gothic part built over it in Charles IV\'s time.'],
+        ['最有名的是弗拉迪斯拉夫大厅，建于1493年至1502年，长约62米，宽约16米，高约13米，天花板是复杂的网状拱顶。它大得连骑士都能骑着马进来比武，所以旁边有一道没有台阶的“骑士楼梯”，是给马走的缓坡。', 'The star is Vladislav Hall, built 1493–1502: about 62 m long, 16 m wide and 13 m high, under a web-like vaulted ceiling. It was so big that knights rode in on horseback for jousting, which is why a wide stepped ramp, the Riders\' Staircase, leads up to it.'],
+        ['1618年，不满的波希米亚贵族在这里的办公室里，把两名皇帝派来的官员和一个秘书从窗户扔了出去。三个人掉进了下面的草堆（粪堆），没有死。这就是“布拉格掷出窗外事件”，它引爆了欧洲的三十年战争。', 'In 1618 angry Bohemian nobles threw two imperial governors and a secretary out of a window of the chancery here. They landed in a heap of rubbish below and survived. This “Defenestration of Prague” set off the Thirty Years\' War across Europe.'],
+        ['现在大厅还用来举行国家的重要仪式，捷克总统选举也曾在这里进行。', 'Today the hall still hosts state ceremonies, and Czech presidential elections have been held here.']],
+      see: [['找找看：大厅的拱顶、骑士楼梯、可以看到掷出窗外事件的那个房间的窗户（里面有说明牌）。', 'Look for: the vaulted ceiling, the Riders\' Staircase, and the room of the 1618 window (with an info plate).'], ['需要有门票。', 'A ticket is needed.']] },
+    { id: 'sg', img: 'george', imgs: 'St. George\'s Basilica (Dennis G. Jarvis, CC BY-SA 2.0)', alt: '圣乔治教堂 / St. George\'s Basilica',
+      zn: '圣乔治教堂', cz: 'Bazilika sv. Jiří', en: 'St. George\'s Basilica', sign: 'Bazilika sv. Jiří / St. George\'s Basilica',
+      look: ['红色的正面，两边是两座淡色的方塔。在大教堂的正对面不远。', 'A red front between two pale square towers. Just across from the cathedral.'],
+      hist: [
+        ['它是布拉格城堡里保存下来最古老的教堂，建于920年前后，由瓦茨拉夫的父亲弗拉蒂斯拉夫一世建造。', 'It is the oldest surviving church in the castle, built around 920 by Vratislaus I, the father of Wenceslas.'],
+        ['973年旁边加了一座修道院，是波希米亚的第一座女修道院。红色的巴洛克式正面是17世纪加的，红色立面里面藏着罗马式的教堂本体，所以教堂里面是很朴素的石头拱门。', 'A convent beside it, the first in Bohemia, was added in 973. The red Baroque front is from the 17th century. Behind it the church itself is Romanesque, so the inside is plain stone arches.'],
+        ['圣露德米拉就葬在教堂里。她是瓦茨拉夫的祖母，被儿媳派人杀害，后来被封为圣人。', 'St. Ludmila is buried here. She was Wenceslas\'s grandmother, killed on the order of her daughter-in-law and later declared a saint.'],
+        ['现在教堂常常举办古典音乐会。旁边的修道院建筑里是国家美术馆的古代艺术展。', 'Today the church often hosts classical concerts. The old convent next door holds a National Gallery exhibition of older art.']],
+      see: [['找找看：红色正面、里面朴素的石头拱门。', 'Look for: the red front and the plain stone arches inside.']] },
+    { id: 'gl', img: 'golden', imgs: 'Golden Lane (Maros Mraz, CC BY-SA 3.0)', alt: '黄金巷 / Golden Lane',
+      zn: '黄金巷与达利博尔塔', cz: 'Zlatá ulička · Daliborka', en: 'Golden Lane and Daliborka Tower', sign: 'Zlatá ulička / Golden Lane',
+      look: ['一条很窄的小巷，两边是彩色的小房子，房子矮到像玩具。', 'A very narrow lane lined with tiny colourful houses, as small as toy houses.'],
+      hist: [
+        ['这些小房子建于16世纪，是顺着城堡城墙的拱洞盖的，最早是给守卫城堡的弓箭手和仆人住的。', 'These little houses were built in the 16th century into the arches of the castle wall for castle guards, marksmen and servants.'],
+        ['“黄金巷”这个名字来自后来住在这里的金匠。有一个流传很广的传说，说是鲁道夫二世雇的炼金术士住在这里炼金，其实这个说法是后来人编的。', 'The name comes from the goldsmiths who later lived here. A popular legend says Rudolf II\'s alchemists made gold here, but that story was added later.'],
+        ['22号蓝色小房子是作家弗兰兹·卡夫卡1916年到1917年的写作小屋，是他的妹妹租的。现在是一家小书店。', 'The blue house at No. 22 was where the writer Franz Kafka wrote in 1916–17, rented by his sister. It is now a small bookshop.'],
+        ['这里一直有人住到上世纪50年代。现在房子里是小展览和纪念品店，二楼还有中世纪盔甲和武器展。', 'People lived here until the 1950s. Now the houses hold small exhibits and gift shops, and the upper floor has a display of medieval armour and weapons.'],
+        ['巷子的尽头是达利博尔塔，以前是监狱。1498年被关进来的骑士达利博尔，据说在牢里学会了拉小提琴，这个故事后来被作曲家斯美塔那写成了歌剧《达利博尔》。', 'At the end is Daliborka Tower, once a prison. The knight Dalibor, locked up in 1498, is said to have learned to play the violin in his cell. The composer Smetana turned the story into the opera “Dalibor”.']],
+      see: [['小巷很窄，人多的时候请慢慢走。', 'The lane is narrow. Go slowly when it is busy.'], ['要进去参观需要门票，请先问清楚（见页面最下面给Alan的说明）。', 'You need a ticket to go in. Check first (see the note for Alan at the bottom).']] },
+    { id: 'lb', img: 'lobkowicz', imgs: 'Lobkowicz Palace (VitVit, CC BY-SA 3.0)', alt: '洛布科维茨宫 / Lobkowicz Palace',
+      zn: '洛布科维茨宫（选看）', cz: 'Lobkowiczký palác', en: 'Lobkowicz Palace (optional)', sign: 'Lobkowiczký palác / Lobkowicz Palace',
+      look: ['靠近城堡东侧出口（Jiřská街），一栋米黄色的大房子，门口有咖啡馆的牌子。', 'A cream-coloured building near the castle\'s east exit (Jiřská street), with a café sign at the door.'],
+      hist: [
+        ['它是16世纪的文艺复兴式宫殿，现在是私人博物馆，属于洛布科维茨家族。', 'A 16th-century Renaissance palace, now a private museum owned by the Lobkowicz family.'],
+        ['共产党在1948年接管国家后，家族的财产被没收；1989年之后又归还给他们。里面展出的有贝多芬等作曲家的乐谱手稿，还有意大利画家卡纳莱托的画。', 'The family\'s property was seized after the communist takeover in 1948 and returned after 1989. On show are original music scores and manuscripts from composers such as Beethoven, and paintings including works by Canaletto.'],
+        ['这是个小的选看项目，累了就不用去。', 'This is an optional stop. Skip it if tired.']],
+      see: [['门票和城堡的票是分开的。', 'Its ticket is separate from the castle ticket.']] }
+  ];
+  var SIGNS = [['Vstup / Entrance', '入口'], ['Východ / Exit', '出口'], ['Pokladna / Tickets', '售票处'], ['WC / Toalety', '洗手间'], ['Zavřeno / Closed', '关门'], ['Otevřeno / Open', '开门'], ['Zákaz focení / No photos', '禁止拍照'], ['Pozor / Caution', '注意'], ['Nádvoří / Courtyard', '庭院'], ['Katedrála / Cathedral', '大教堂']];
+  var SAYS = [['洗手间在哪里？', 'Kde jsou toalety?', 'Where are the toilets?'], ['出口在哪里？', 'Kde je východ?', 'Where is the exit?'], ['这个多少钱？', 'Kolik to stojí?', 'How much is it?'], ['请帮我们拍张照。', 'Vyfotíte nás, prosím?', 'Could you take our photo, please?'], ['谢谢！', 'Děkuji!', 'Thank you!'], ['你好', 'Dobrý den', 'Hello']];
+
+  var cards = document.getElementById('cards'), nav = document.getElementById('nav'), credits = [];
+  var h = '';
+  S.forEach(function (s, n) {
+    nav.insertAdjacentHTML('beforeend', '<a href="#' + s.id + '" aria-label="' + (n ? n : 0) + '">' + (n ? n : '★') + '</a>');
+    credits.push(s.imgs); if (s.imgs2) credits.push(s.imgs2);
+    var tl = '';
+    if (s.time) tl = '<h3><span class="zh">时间线</span><span class="en">Timeline</span></h3><ul class="tl">' + s.time.map(function (t) {
+      return '<li><b><span class="zh">' + t[0] + '</span><span class="en">' + t[1] + '</span></b><span class="zh">' + t[2] + '</span><span class="en">' + t[3] + '</span></li>'; }).join('') + '</ul>';
+    h += '<section class="card" id="' + s.id + '"><img class="pic" loading="lazy" src="img/castle/' + s.img + '.jpg" alt="' + s.alt + '">' +
+      (s.img2 ? '<img class="pic tall" loading="lazy" src="img/castle/' + s.img2 + '.jpg" alt="' + s.alt2 + '">' : '') +
+      '<div class="body"><h2>' + (n ? '<span class="num">' + n + '</span>' : '<span class="num">★</span>') + '<span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></h2>' +
+      '<div class="sign"><span class="zh">牌子上写着：</span><span class="en">The sign says: </span><b>' + s.sign + '</b></div>' +
+      '<h3><span class="zh">怎么认出来</span><span class="en">How to recognise it</span></h3><p class="zh">' + s.look[0] + '</p><p class="en">' + s.look[1] + '</p>' +
+      '<h3><span class="zh">历史故事</span><span class="en">History</span></h3>' +
+      s.hist.map(function (p) { return '<p class="zh">' + p[0] + '</p><p class="en">' + p[1] + '</p>'; }).join('') + tl +
+      (s.see ? '<h3><span class="zh">参观提示</span><span class="en">Tips</span></h3><ul>' + s.see.map(function (p) { return '<li><span class="zh">' + p[0] + '</span><span class="en">' + p[1] + '</span></li>'; }).join('') + '</ul>' : '') +
+      '<p class="cap">' + s.imgs + (s.imgs2 ? ' · ' + s.imgs2 : '') + '</p></div></section>';
+  });
+  cards.innerHTML = h;
+  document.getElementById('signs').innerHTML = SIGNS.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="zh">' + r[1] + '</td></tr>'; }).join('');
+  document.getElementById('says').innerHTML = SAYS.map(function (r) { return '<tr><td class="zh">' + r[0] + '</td><td><b>' + r[1] + '</b><br><span class="en">' + r[2] + '</span></td></tr>'; }).join('');
+  document.getElementById('credits').parentNode.innerHTML = '<span class="zh">照片来自维基共享资源 (Wikimedia Commons)，作者和授权见每张照片下方。</span><span class="en">Photos from Wikimedia Commons. Author and licence are under each photo.</span>';
+
+  var body = document.body, btns = document.querySelectorAll('.lang button');
+  function set(l) {
+    body.dataset.l = l; document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
+    try { localStorage.setItem('castleLang', l); } catch (e) {}
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
+  var l = 'zh'; try { l = localStorage.getItem('castleLang') || 'zh'; } catch (e) {}
+  set(l);
+})();
+</script>
+</body>
+</html>
