@@ -63,6 +63,17 @@ td:first-child{width:36%;font-weight:700}
 .spd button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
 .spd button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}
 .nov{display:none;color:var(--red);font-size:15px;margin:4px 0}
+@media(prefers-reduced-motion:no-preference){.slides{scroll-behavior:smooth}}
+.car{position:relative;background:#000}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:none;width:100%;margin:0;scroll-snap-align:center;background:light-dark(#fff,#0f1c33)}
+.slides img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#111}
+.slides figcaption{padding:8px 14px 10px;font-size:15px;min-height:70px}
+.slides figcaption .cr{display:block;font-size:11.5px;color:var(--mut);margin-top:3px}
+.car button{position:absolute;top:calc((100% - 80px) / 2 - 22px);width:44px;height:44px;border-radius:22px;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:24px;cursor:pointer}
+.car .pv{left:6px}.car .nx{right:6px}
+.car .ct{position:absolute;top:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:10px;padding:2px 9px;font-size:13px}
 #grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .tile{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
 .tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -78,6 +89,7 @@ td:first-child{width:36%;font-weight:700}
 .know{margin:14px 0}
 .know ul{padding-left:20px}
 .card[hidden],#home[hidden],.spd[hidden]{display:none}
+strong{font-weight:800;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
 </style>
 </head>
@@ -105,6 +117,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       <li>城堡的院子和小巷全天开放。要买票的室内景点（旧皇宫、圣乔治教堂、黄金巷）冬天大约是上午9点到下午5点。</li>
       <li>圣维特大教堂周一到周六是上午9点到下午4点，12月有几天会提早关门，请当天确认。进教堂也需要城堡的参观券。</li>
       <li>中午12点，正门有换岗仪式，大约15分钟，不用买票。</li>
+      <li>花园：11月到2月，皇家花园、南花园、鹿沟关闭。冬天只有<b>棱堡花园</b>开放（早上6点到晚上10点）。</li>
       <li>地上是石板路，有坡度，请穿防滑的鞋。累了就随时找地方坐下休息。</li>
       <li>下面点一张照片就能看那个景点的介绍。不知道先去哪一个也没关系。</li>
     </ul>
@@ -112,6 +125,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       <li>The grounds are open all day. Ticketed indoor sights (Old Royal Palace, St. George's, Golden Lane) run about 9 AM to 5 PM in winter.</li>
       <li>St. Vitus Cathedral: Mon–Sat 9 AM–4 PM, shorter on a few December dates, and it needs a castle ticket too.</li>
       <li>Noon guard ceremony at the main gate, about 15 minutes, free.</li>
+      <li>Gardens: the Royal Garden, South Gardens and Stag Moat are closed Nov 1–Feb 28. Only the Garden on the Bastion is open (6 AM–10 PM).</li>
       <li>Cobblestones and slopes; wear shoes with grip.</li>
       <li>Tap any photo below to open that stop.</li>
     </ul>
@@ -156,27 +170,39 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     wpg: ['Wikipedia: St. George\'s Basilica', 'https://en.wikipedia.org/wiki/St._George%27s_Basilica,_Prague'],
     wpm: ['Wikipedia: Matthias Gate', 'https://en.wikipedia.org/wiki/Matthias_Gate'],
     guard: ['Best Prague Guide: Change of guards', 'https://bestpragueguide.com/en/blog/prague-castle-change-of-guards'],
-    lob: ['Lobkowicz Palace (lobkowicz.cz)', 'https://www.lobkowicz.cz/en/']
+    lob: ['Lobkowicz Palace (lobkowicz.cz)', 'https://www.lobkowicz.cz/en/'],
+    pg: ['hrad.cz: Picture Gallery', HR + 'objects-for-visitors/obrazarna-prazskeho-hradu-10455'],
+    tower: ['hrad.cz: Great South Tower', HR + 'objects-for-visitors/velka-jizni-vez-katedraly-sv.-vita-10456'],
+    story: ['hrad.cz: The Story of Prague Castle', HR + 'objects-for-visitors/the-story-of-the-prague-castle-10347'],
+    powder: ['hrad.cz: Powder Tower Mihulka', HR + 'objects-for-visitors/powder-tower-mihulka-10331'],
+    rosen: ['hrad.cz: Rosenberg Palace', HR + 'objects-for-visitors/rozmbersky-palac-10457'],
+    sgeo: ['hrad.cz: St. George\'s Basilica and Convent', HR + 'objects-for-visitors/st.-georges-basilica-and-convent-10333'],
+    gard: ['hrad.cz: Gardens', HR + 'gardens'],
+    gsouth: ['hrad.cz: South Gardens', HR + 'gardens/the-southern-gardens-10256'],
+    groyal: ['hrad.cz: Royal Garden', HR + 'gardens/1.-royal-garden-10253'],
+    gbast: ['hrad.cz: Garden on the Bastion', HR + 'gardens/3.-garden-on-the-bastion-10255'],
+    gstag: ['hrad.cz: Stag Moat', HR + 'gardens/stag-moat-10260']
   };
+  var GAL = {"ov": [["ov_0", "傍晚的布拉格城堡和查理大桥 / The castle and Charles Bridge at dusk", "", "20190817 Widok na Most Karola i Zamek na H (Jakub Hałun, CC BY-SA 4.0)"], ["ov_1", "夜晚的城堡与圣维特大教堂 / The castle and St. Vitus at night", "", "Castle and St Vitus Cathedral Night 2 (253 (Tony Hisgett from Birmingham, UK, CC BY 2.0)"]], "sq": [["sq_0", "正门上“搏斗的巨人”雕像 / The Wrestling Titans on the gate", "", "Ignác Michal Platzer-Wrestling Titans (Pra (Yair Haklai, CC BY-SA 4.0)"], ["sq_1", "巨人雕像特写 / A giant up close", "", "Prager Burghof - Kämpfende Giganten 1 (Wolfgang Sauber, CC BY-SA 3.0)"], ["sq_2", "岗亭 / A sentry box", "", "Prague 1, Czech Republic - panoramio (72) (Ben Bender, CC BY-SA 3.0)"]], "c1": [["c1_0", "第一庭院的换岗仪式 / Changing of the guard in the First Courtyard", "", "CAMBIO DELLA GUARDIA - PRAGA - panoramio (Gregorini Demetrio, CC BY-SA 3.0)"], ["c1_1", "第一庭院，远处是大教堂的尖塔 / The First Courtyard with the cathedral spires", "", "Prag3 (Christoph Heiling, CC BY-SA 3.0)"]], "c2": [["c2_0", "雪中的第二庭院和圣十字礼拜堂 / Second Courtyard and the Chapel of the Holy Cross in snow", "", "20190203 PragueCastle 3351 (46539360905) (Ray Swi-hymn from Sijhih-Taipei, Taiwan, CC BY-SA 2.0)"], ["c2_1", "圣十字礼拜堂 / Chapel of the Holy Cross", "", "Hrad 23 (Ergane, CC BY-SA 3.0)"], ["c2_2", "院子里的铁艺水井 / The wrought-iron well", "", "Hrad 22 (Ergane, CC BY-SA 3.0)"], ["c2_3", "第二庭院，远处是大教堂的塔 / Second Courtyard with the cathedral towers", "", "Hrad - zweiter Burghof - panoramio (Eric Spenle, CC BY 3.0)"]], "pg": [["pg_0", "画廊入口 / Picture Gallery entrance", "", "Obrazárna PH2 (Zákupák, Public domain)"], ["pg_1", "西班牙厅 / The Spanish Hall", "", "Španělský sál Pražského hradu, foto Ivan P (Ivan Pinkava, CC BY-SA 4.0)"], ["pg_2", "西班牙厅的吊灯 / Chandeliers in the Spanish Hall", "", "Prague 2013-09-28 01 (Perituss, CC0)"]], "vt": [["vt_0", "大教堂的中殿 / The nave", "", "2009-04-22 in Prague 12 (Szilas, CC BY 4.0)"], ["vt_1", "圣坛后面的彩窗 / The chancel windows", "", "2009-04-24 in Prague 17 (Szilas, CC BY 4.0)"], ["vt_2", "圣瓦茨拉夫礼拜堂，墙上镶满宝石 / St. Wenceslas Chapel, its walls set with stones", "", "2009-04-24 in Prague 23 (Szilas, CC BY 4.0)"], ["vt_3", "教堂里的彩色玻璃大窗 / A large stained-glass window", "", "20190203 St.Vitus 3451 (46731180004) (Ray Swi-hymn from Sijhih-Taipei, Taiwan, CC BY-SA 2.0)"], ["vt_4", "彩色玻璃投在石柱上的光 / Coloured light on the pillars", "", "Column Colours (32425581) (Hans Vollebregt, CC BY-SA 3.0)"]], "gt": [["gt_0", "从大教堂高处看圣乔治教堂 / St. George's Basilica seen from high on the cathedral", "", "J22 048 Georgsbasilika (Falk2, CC BY-SA 4.0)"], ["gt_1", "从高处看城堡的屋顶 / The castle roofs from above", "", "J22 054 Georgskloster (Falk2, CC BY-SA 4.0)"], ["gt_2", "大教堂里的石阶 / Stone stairs inside the cathedral", "", "Chrám svatého Víta 7923 (Dezidor, CC BY 3.0)"]], "rp": [["rp_0", "旧皇宫里的拱顶大厅 / A vaulted hall in the Old Royal Palace", "", "Antic palau reial al castell de Praga - 20 (Pere López Brosa, CC BY-SA 4.0)"], ["rp_1", "瓦茨拉夫四世柱厅的拱顶 / Vault of Wenceslas IV's columned hall", "", "Klenba Sloupové síně Václava IV. (Starý kr (Skot, CC BY-SA 4.0)"], ["rp_2", "查理厅 / Charles Hall", "", "Karlova síň (Starý královský palác Pražské (Skot, CC BY-SA 4.0)"], ["rp_3", "弗拉迪斯拉夫大厅窗上的年份 / The date on a Vladislav Hall window", "", "Vladislav Hall Window Date (Packare, CC BY-SA 4.0)"]], "sp": [["sp_0", "捷克加冕珠宝的复制品 / A copy of the Bohemian coronation jewels", "", "Kopie korunovačních klenotů, Pražský hrad, (Fry72, CC BY-SA 4.0)"], ["sp_1", "旧皇宫北侧小院 / North courtyard of the Old Royal Palace", "", "Severní dvorek (Kozinzuz, CC BY-SA 4.0)"]], "sg": [["sg_0", "圣乔治教堂的中殿 / The nave", "", "Basílica de San Jorge, Praga, República Ch (Diego Delso, CC BY-SA 4.0)"], ["sg_1", "后殿 / The apse", "", "Apse, St. George's Basilica, Prague 201608 (DXR, CC BY-SA 4.0)"], ["sg_2", "圣约翰·内波穆克礼拜堂的圆顶 / Dome of the Chapel of St. John Nepomuk", "", "Basílica de San Jorge, Praga, República Ch (Diego Delso, CC BY-SA 4.0)"], ["sg_3", "教堂里的壁画 / Frescoes inside the church", "", "Basilika St. Georg Prag 4 (Edelmauswaldgeist, CC BY-SA 4.0)"]], "rb": [["rb_0", "贵族女子学院的圆亭 / The rotunda pavilion of the Institute of Noblewomen", "", "Czech-03811 - Institute of Noblewomen (328 (Dennis G. Jarvis, CC BY-SA 2.0)"], ["rb_1", "罗森贝格宫的房间 / A room in Rosenberg Palace", "", "Palais Rožmberk - Ostkammer 1 (Wolfgang Sauber, CC BY-SA 3.0)"], ["rb_2", "罗森贝格宫里展出的服装 / A costume on show in Rosenberg Palace", "", "Palais Rožmberk - Schlafzimmer Kostüm (Wolfgang Sauber, CC BY-SA 3.0)"]], "gl": [["gl_0", "黄金巷的半木结构小屋 / A half-timbered house", "", "13-03-30-praha-by-RalfR-241 (Ralf Roletschek, FAL)"], ["gl_1", "红色的小房子 / A red house", "", "13-03-30-praha-by-RalfR-232 (Ralf Roletschek, FAL)"], ["gl_2", "蓝色和绿色的小房子 / Blue and green houses", "", "13-03-30-praha-by-RalfR-247 (Ralf Roletschek, FAL)"], ["gl_3", "小屋里的陈设 / Inside one of the little houses", "", "Goldenes Gässchen Prag 6 (Edelmauswaldgeist, CC BY-SA 4.0)"], ["gl_4", "夜里的黄金巷 / Golden Lane at night", "", "2007-08-cesko-364 (Ralf Roletschek (talk), GFDL 1.2)"]], "pt": [["pt_0", "城堡卫队展览的展厅 / A hall of the Castle Guard exhibition", "", "CZE – Mittelböhmen — Prag — Praha 1 — Hrad (Mateus2019, CC BY 3.0 de)"], ["pt_1", "展览里的场景 / A scene in the exhibition", "", "Prague - 2006-08-26 - IMG 1064 (Poudou99, CC BY-SA 4.0)"], ["pt_2", "展览里的场景 / A scene in the exhibition", "", "Prague - 2006-08-26 - IMG 1066 (Poudou99, CC BY-SA 4.0)"]], "lb": [["lb_0", "洛布科维茨宫的院子 / The courtyard", "", "Lobkovic dvůr (VitVit, CC BY-SA 3.0)"], ["lb_1", "宫殿里的音乐会 / A concert in the palace", "", "Lobkovic barokní opera (VitVit, CC BY-SA 3.0)"], ["lb_2", "大厅的天花板 / The ceiling of the grand hall", "", "PalaisLobkowitz Prag Decke Großer Saal (Ricardalovesmonuments, CC BY-SA 4.0)"], ["lb_3", "盔甲和武器 / Armour and weapons", "", "Armor and weaponry, Lobkowicz Palace (2) ( (Richard Mortel from Riyadh, Saudi Arabia, CC BY 2.0)"], ["lb_4", "收藏里的一幅画 / A painting from the collection", "", "Brozik Vaclav 017 (Václav Brožík, Public domain)"]], "gd": [["gd_0", "棱堡花园 / Garden on the Bastion", "", "Praha, zahrada Na baště (2) (Palickap, CC BY-SA 4.0)"], ["gd_1", "皇家花园的球场馆 / The Ball Game Hall in the Royal Garden", "", "Královská zahrada Míčovna (VitVit, CC BY-SA 4.0)"], ["gd_2", "皇家花园 / The Royal Garden", "", "Královská zahrada Pražského hradu2 (Prazak, CC BY 2.5)"], ["gd_3", "南花园 / The South Gardens", "", "Praha, Hradní Jižní zahrady (1) (Jan Polák, CC BY-SA 3.0)"], ["gd_4", "天堂花园 / The Paradise Garden", "", "Pražský hrad, Rajská zahrada- panoramio (2 (srub, CC BY 3.0)"], ["gd_5", "鹿沟隧道 / The tunnel in the Stag Moat", "", "Deer Moat Tunnel, Prague Castle (Harke, CC BY-SA 4.0)"]]};
   var S = [
     { id: 'ov', img: 'overview', imgs: 'Prague Castle from the Vltava (Tilman2007, CC BY-SA 4.0)', alt: '从伏尔塔瓦河看布拉格城堡 / Prague Castle from the river',
       pose: ['08', '欢迎来到布拉格城堡！一站一站慢慢走。', 'Welcome to Prague Castle! Take it one stop at a time.'],
       zn: '布拉格城堡总览', cz: 'Pražský hrad', en: 'Prague Castle overview', sign: 'Pražský hrad / Prague Castle',
       look: ['远看是山坡上一大片建筑，中间最高的黑色尖塔就是圣维特大教堂。', 'On the hill, the tallest dark spires in the middle are St. Vitus Cathedral.'],
       hist: [
-        ['布拉格城堡不是一座单独的城堡，而是一整片宫殿、教堂、庭院和小巷。它长约570米，平均宽约130米，面积将近7万平方米，被吉尼斯世界纪录认定为世界上最大的古城堡。', 'Prague Castle is not one building but a whole district of palaces, churches, courtyards and lanes. It is about 570 m long, on average about 130 m wide and covers nearly 70,000 square metres. Guinness lists it as the largest ancient castle in the world.'],
-        ['大约在公元880年，普热米斯尔王朝的博日沃伊大公建立了这座城堡。最早的城堡有壕沟和土石城墙，第一座砖石建筑是圣母教堂。10世纪上半叶，又建了圣乔治教堂和圣维特教堂。从那时起，这里就是统治者和布拉格主教的住所。', 'Around 880, Prince Bořivoj of the Přemyslid dynasty founded the castle. The early fortress had a moat and a clay-and-stone rampart, and its first walled building was the Church of the Virgin Mary. Churches of St. George and St. Vitus followed in the first half of the 10th century. From then on it was the seat of the ruler and of the Prague bishop.'],
+        ['布拉格城堡不是一座单独的城堡，而是一整片宫殿、教堂、庭院和小巷。它**长约570米**，平均宽约130米，面积将近7万平方米，被吉尼斯世界纪录认定为**世界上最大的古城堡**。', 'Prague Castle is not one building but a whole district of palaces, churches, courtyards and lanes. It is **about 570 m long**, on average about 130 m wide and covers nearly 70,000 square metres. Guinness lists it as **the largest ancient castle in the world**.'],
+        ['**大约在公元880年**，普热米斯尔王朝的**博日沃伊大公**建立了这座城堡。最早的城堡有壕沟和土石城墙，第一座砖石建筑是圣母教堂。10世纪上半叶，又建了圣乔治教堂和圣维特教堂。从那时起，这里就是统治者和布拉格主教的住所。', '**Around 880**, **Prince Bořivoj** of the Přemyslid dynasty founded the castle. The early fortress had a moat and a clay-and-stone rampart, and its first walled building was the Church of the Virgin Mary. Churches of St. George and St. Vitus followed in the first half of the 10th century. From then on it was the seat of the ruler and of the Prague bishop.'],
         ['14世纪中叶，查理四世把这里变成了神圣罗马帝国皇帝的住所：他重建了王宫，加强了城防，还开始建造仿照法国大教堂的哥特式圣维特大教堂。', 'In the mid-14th century Charles IV made it an imperial residence, the seat of the Holy Roman Emperor. He rebuilt the royal palace, strengthened the walls and began the Gothic St. Vitus Cathedral, modelled on French cathedrals.'],
-        ['胡斯战争之后，城堡空置多年，渐渐破败。1483年以后，雅盖隆王朝重新加固城堡，在北面建了火药塔、白塔和达利博尔塔，建筑师本尼迪克特·里德重建王宫，造出了当时欧洲最大的世俗拱顶大厅——弗拉迪斯拉夫大厅。', 'After the Hussite wars the castle stood empty and decayed. From 1483 the Jagiellon kings strengthened it again, adding northern towers including the Powder Tower, the White Tower and Daliborka. The architect Benedikt Ried rebuilt the palace and created Vladislav Hall, then the largest secular vaulted hall in Europe.'],
-        ['16世纪，哈布斯堡王朝把城堡改造成文艺复兴式的宫殿，加建了皇家花园、夏宫和球场馆。16世纪下半叶，鲁道夫二世长住在这里，把它变成辉煌的帝国中心，并建北翼和西班牙厅来存放他的艺术收藏。', 'In the 16th century the Habsburgs remade it as a Renaissance seat and added the Royal Garden, the Summer Palace and the Ball Game Hall. In the second half of the century Rudolf II settled here for good, made it a grand imperial centre and built the north wing with the Spanish Hall for his collections.'],
-        ['1618年的“掷出窗外事件”带来了漫长的战争，城堡被破坏和洗劫。18世纪下半叶最后一次大规模改建，形成了今天整齐的外观。但那时首都已经是维也纳，城堡渐渐冷落，鲁道夫的收藏也被卖掉了。', 'The defenestration of 1618 began a long war, and the castle was damaged and looted. A last major rebuilding in the second half of the 18th century gave it its tidy present look, but by then Vienna was the capital, the castle declined and Rudolf\'s collections were sold off.'],
-        ['1918年捷克斯洛伐克独立后，城堡重新成为国家元首的官邸。1920年起，斯洛文尼亚建筑师普列兹尼克受委托改造城堡。1989年以后，皇家花园、南花园、皇家马厩等地方第一次向公众开放。今天它仍是国家元首的官邸，也保存着捷克王冠珠宝。', 'After Czechoslovakia became independent in 1918 the castle again became the seat of the head of state. From 1920 the Slovene architect Josip Plečnik was commissioned to alter it. Since 1989 areas such as the Royal Garden, the South Gardens and the Imperial Stables have been opened to the public. Today it is still the seat of the head of state and holds the Bohemian Crown Jewels.']],
+        ['胡斯战争之后，城堡空置多年，渐渐破败。**1483年以后**，雅盖隆王朝重新加固城堡，在北面建了火药塔、白塔和达利博尔塔，建筑师本尼迪克特·里德重建王宫，造出了**当时欧洲最大的世俗拱顶大厅**——**弗拉迪斯拉夫大厅**。', 'After the Hussite wars the castle stood empty and decayed. **From 1483** the Jagiellon kings strengthened it again, adding northern towers including the Powder Tower, the White Tower and Daliborka. The architect Benedikt Ried rebuilt the palace and created **Vladislav Hall**, then the **largest secular vaulted hall in Europe**.'],
+        ['16世纪，哈布斯堡王朝把城堡改造成文艺复兴式的宫殿，加建了皇家花园、夏宫和球场馆。**16世纪下半叶，鲁道夫二世长住在这里**，把它变成辉煌的帝国中心，并建北翼和**西班牙厅**来存放他的艺术收藏。', 'In the 16th century the Habsburgs remade it as a Renaissance seat and added the Royal Garden, the Summer Palace and the Ball Game Hall. In the second half of the century **Rudolf II settled here for good**, made it a grand imperial centre and built the north wing with the **Spanish Hall** for his collections.'],
+        ['**1618年的“掷出窗外事件”**带来了漫长的战争，城堡被破坏和洗劫。18世纪下半叶最后一次大规模改建，形成了今天整齐的外观。但那时首都已经是维也纳，城堡渐渐冷落，鲁道夫的收藏也被卖掉了。', '**The defenestration of 1618** began a long war, and the castle was damaged and looted. A last major rebuilding in the second half of the 18th century gave it its tidy present look, but by then Vienna was the capital, the castle declined and Rudolf\'s collections were sold off.'],
+        ['**1918年捷克斯洛伐克独立后**，城堡重新成为国家元首的官邸。1920年起，斯洛文尼亚建筑师普列兹尼克受委托改造城堡。**1989年以后**，皇家花园、南花园、皇家马厩等地方第一次向公众开放。今天它仍是国家元首的官邸，也保存着捷克王冠珠宝。', '**After Czechoslovakia became independent in 1918** the castle again became the seat of the head of state. From 1920 the Slovene architect Josip Plečnik was commissioned to alter it. **Since 1989** areas such as the Royal Garden, the South Gardens and the Imperial Stables have been opened to the public. Today it is still the seat of the head of state and holds the Bohemian Crown Jewels.']],
       time: [['约880年', 'c. 880', '博日沃伊大公建立城堡，建圣母教堂', 'Prince Bořivoj founds the castle and the Church of the Virgin Mary'],
              ['10世纪上半叶', 'first half of the 10th c.', '建圣乔治教堂和圣维特教堂', 'Churches of St. George and St. Vitus founded'],
              ['1344年', '1344', '查理四世时期，哥特式大教堂开始建造', 'Charles IV begins the Gothic cathedral'],
              ['1483年之后', 'after 1483', '雅盖隆王朝加固城堡，建弗拉迪斯拉夫大厅', 'The Jagiellons refortify the castle; Vladislav Hall is built'],
              ['16世纪下半叶', 'late 16th c.', '鲁道夫二世长住城堡，成为欧洲艺术与科学中心', 'Rudolf II lives here; the castle becomes a hub of art and science'],
-             ['1618年', '1618', '“掷出窗外事件”，三十年战争爆发', 'The Defenestration of Prague sparks the Thirty Years\' War'],
+             ['1618年', '1618', '“掷出窗外事件”，三十年战争爆发', 'The **Defenestration of Prague** sparks the Thirty Years\' War'],
              ['18世纪下半叶', 'second half of the 18th c.', '最后一次大规模改建，形成今天整齐的外观', 'The last major rebuilding gives the castle its present look'],
              ['1920年起', 'from 1920', '普列兹尼克改造城堡，成为新国家的元首官邸', 'Plečnik remodels the castle as seat of the new head of state'],
              ['1929年', '1929', '圣维特大教堂举行落成典礼', 'St. Vitus Cathedral is solemnly consecrated as completed'],
@@ -187,14 +213,14 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     { id: 'sq', img: 'square', imgs: 'Hradčany Square (Matěj Baťha, CC BY-SA 3.0)', alt: '城堡广场 / Hradčany Square',
       pose: ['09', '风有点大，把围巾围好再拍照。', 'A bit windy. Wrap your scarf before the photos.'],
       zn: '城堡广场与正门', cz: 'Hradčanské náměstí', en: 'Hradčany Square and the main gate', sign: 'Hradčanské náměstí / Hradčany Square',
-      look: ['城堡正门外的大广场。广场中央有一根高高的圣母柱，正门两侧各有一座“搏斗的巨人”雕像，门口站着穿制服的卫兵。', 'The big square outside the main gate. A tall column stands in the middle, a “fighting giants” statue sits on each side of the gate, and uniformed guards stand at the entrance.'],
+      look: ['城堡正门外的大广场。广场中央有一根高高的圣母柱，正门两侧各有一座**“搏斗的巨人”**雕像，门口站着穿制服的卫兵。', 'The big square outside the main gate. A tall column stands in the middle, a “fighting giants” statue sits on each side of the gate, and uniformed guards stand at the entrance.'],
       hist: [
         ['这个广场叫“城堡广场”，是城堡西面的正式入口。从广场穿过铁门，就进入第一庭院。', 'This is the castle\'s west entrance square. Pass through the iron gates and you are in the First Courtyard.'],
-        ['广场中央的柱子是一根圣母瘟疫纪念柱，这类柱子是欧洲天主教地区在瘟疫结束后为了感谢圣母而建的。', 'The column in the middle is a Marian plague column. Columns like this were built across Catholic Europe in thanks for the end of a plague.'],
-        ['正门两侧的雕像是“搏斗的巨人”（有的资料也叫“泰坦”），是18世纪的作品。因为风吹雨淋，现在看到的多半是复制品，原作为了保护已经移到室内。', 'The statues beside the gate are the “Fighting Giants” (also called the Battling Titans), made in the 18th century. Because of weather damage, the ones you see now are mostly copies, with the originals kept indoors for protection.'],
-        ['城堡卫队的蓝灰色制服是电影《莫扎特传》（Amadeus）的奥斯卡获奖服装设计师泰奥多尔·皮什泰克设计的，1990年天鹅绒革命之后启用，取代了苏联时期的旧制服。冬天的制服配有长长的羊毛大衣。', 'The Castle Guard\'s blue-grey uniforms were designed by Theodor Pištěk, the Oscar-winning costume designer of “Amadeus”. They were introduced in 1990 after the Velvet Revolution, replacing a Soviet-era design. The winter version has a long wool overcoat.'],
-        ['卫兵每小时在正门换岗一次（从上午9点到下午6点），只要不到两分钟。每天中午12点是隆重的换岗仪式，有军乐和换旗，大约15分钟，不用买票。', 'Sentries change every hour on the hour from 9 AM to 6 PM, taking under two minutes. At 12:00 each day there is the big ceremony with a fanfare and flag exchange, about 15 minutes, free.']],
-      fun: [['如果想看中午的仪式，11:50前到正门对面站好位置。', 'For the noon ceremony, be at the gate by about 11:50 to get a spot.'], ['可以和卫兵合影，但不要碰他们，也不要挡路。', 'You may take photos with the guards. Do not touch them or block them.']],
+        ['广场中央的柱子是一根**圣母瘟疫纪念柱**，这类柱子是欧洲天主教地区在瘟疫结束后为了感谢圣母而建的。', 'The column in the middle is a **Marian plague column**. Columns like this were built across Catholic Europe in thanks for the end of a plague.'],
+        ['正门两侧的雕像是“搏斗的巨人”（有的资料也叫“泰坦”），是18世纪的作品。因为风吹雨淋，现在看到的多半是复制品，原作为了保护已经移到室内。', 'The statues beside the gate are the “**Fighting Giants**” (also called the Battling Titans), made in the 18th century. Because of weather damage, the ones you see now are mostly copies, with the originals kept indoors for protection.'],
+        ['城堡卫队的蓝灰色制服是电影《莫扎特传》（Amadeus）的奥斯卡获奖服装设计师**泰奥多尔·皮什泰克**设计的，**1990年天鹅绒革命之后启用**，取代了苏联时期的旧制服。冬天的制服配有长长的羊毛大衣。', 'The Castle Guard\'s blue-grey uniforms were designed by **Theodor Pištěk**, the Oscar-winning costume designer of “Amadeus”. They were **introduced in 1990** after the Velvet Revolution, replacing a Soviet-era design. The winter version has a long wool overcoat.'],
+        ['卫兵**每小时在正门换岗一次**（从上午9点到下午6点），只要不到两分钟。**每天中午12点是隆重的换岗仪式**，有军乐和换旗，大约15分钟，不用买票。', '**Sentries change every hour** on the hour from 9 AM to 6 PM, taking under two minutes. **At 12:00 each day there is the big ceremony** with a fanfare and flag exchange, about 15 minutes, free.']],
+      fun: [['如果想看中午的仪式，**11:50前到正门对面**站好位置。', 'For the noon ceremony, **be at the gate by about 11:50** to get a spot.'], ['可以和卫兵合影，但不要碰他们，也不要挡路。', 'You may take photos with the guards. Do not touch them or block them.']],
       src: ['guard', 'wpc'] },
 
     { id: 'c1', img: 'matthias', imgs: 'Matthias Gate (Diligent, public domain)', alt: '马蒂亚斯门 / Matthias Gate',
@@ -202,7 +228,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       zn: '第一庭院与马蒂亚斯门', cz: 'První nádvoří · Matyášova brána', en: 'First Courtyard and Matthias Gate', sign: 'První nádvoří / First Courtyard',
       look: ['穿过正门后的第一个院子，宽敞整齐，周围是白色的宫殿立面。院子尽头的灰色石头大门就是马蒂亚斯门。', 'The first courtyard after the main gate, wide and tidy, with white palace fronts around it. The grey stone gate at the far end is the Matthias Gate.'],
       hist: [
-        ['马蒂亚斯门位于第一和第二庭院之间。门上的拉丁文铭文写明，它是神圣罗马帝国皇帝、匈牙利和波希米亚国王马蒂亚斯下令在1614年建造的，是凯旋门式的大门。', 'The Matthias Gate stands between the First and Second Courtyards. Its Latin inscription says it was built in 1614 by order of Matthias, Holy Roman Emperor and King of Hungary and Bohemia. It is shaped like a triumphal arch.'],
+        ['马蒂亚斯门位于第一和第二庭院之间。**门上的拉丁文铭文**写明，它是神圣罗马帝国皇帝、匈牙利和波希米亚国王马蒂亚斯下令在**1614年建造的**，是凯旋门式的大门。', 'The Matthias Gate stands between the First and Second Courtyards. Its **Latin inscription** says it was **built in 1614** by order of Matthias, Holy Roman Emperor and King of Hungary and Bohemia. It is shaped like a triumphal arch.'],
         ['门上方有皇家徽章和石雕，穿过它就进入第二庭院。', 'The gate carries royal coats of arms and stone carvings. Pass through it and you are in the Second Courtyard.'],
         ['第一庭院周围整齐的白色宫殿立面是18世纪下半叶最后一次大改建的成果，所以整个院子显得特别统一。', 'The orderly white palace fronts around the First Courtyard come from the last major rebuilding in the second half of the 18th century, which is why the courtyard looks so uniform.']],
       fun: [['入口附近有安检，背包会被检查。', 'There is a security check near the entrance and bags may be checked.']],
@@ -213,84 +239,174 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       zn: '第二庭院', cz: 'Druhé nádvoří', en: 'Second Courtyard', sign: 'Druhé nádvoří / Second Courtyard',
       look: ['穿过马蒂亚斯门后的院子，一侧有一座小礼拜堂，旁边有一口喷泉。', 'The yard past the Matthias Gate. A small chapel stands at one side, with a fountain beside it.'],
       hist: [
-        ['这个院子的北面是鲁道夫二世在16世纪下半叶建的北翼，里面有西班牙厅，是他用来存放艺术收藏的地方。后来这些收藏被卖掉了，今天的城堡画廊在这里重新展出一部分名画。', 'The north side of this yard is the wing Rudolf II built in the second half of the 16th century, with the Spanish Hall, to house his collections. Those collections were later sold off, and the Picture Gallery here shows part of the art today.'],
-        ['院子里的小礼拜堂叫圣十字礼拜堂。1848年，皇帝斐迪南五世退位后选择住在城堡，这座礼拜堂就是那个时候重建的。西班牙厅和鲁道夫画廊也在那时为弗朗茨·约瑟夫一世的加冕礼做了准备，但加冕礼最后没有举行。', 'The small chapel is the Chapel of the Holy Cross. After Ferdinand V abdicated in 1848 he chose to live in the castle, and the chapel was rebuilt then. The Spanish Hall and the Rudolph Gallery were also prepared for the coronation of Franz Joseph I, which never took place.'],
+        ['这个院子的北面是**鲁道夫二世在16世纪下半叶建的北翼**，里面有西班牙厅，是他用来存放艺术收藏的地方。后来这些收藏被卖掉了，今天的城堡画廊在这里重新展出一部分名画。', 'The north side of this yard is the wing Rudolf II built in the second half of the 16th century, with the Spanish Hall, to house his collections. Those collections were later sold off, and the Picture Gallery here shows part of the art today.'],
+        ['院子里的小礼拜堂叫**圣十字礼拜堂**。**1848年**，皇帝斐迪南五世退位后选择住在城堡，这座礼拜堂就是那个时候重建的。西班牙厅和鲁道夫画廊也在那时为弗朗茨·约瑟夫一世的加冕礼做了准备，但加冕礼最后没有举行。', 'The small chapel is the **Chapel of the Holy Cross**. After Ferdinand V abdicated in 1848 he chose to live in the castle, and the chapel was rebuilt then. The Spanish Hall and the Rudolph Gallery were also prepared for the coronation of Franz Joseph I, which never took place.'],
         ['院子中间是一口巴洛克式喷泉。这里是第三庭院和大教堂的必经之路，从院子另一头的通道出去，就能看到大教堂的正面。', 'A Baroque fountain stands in the middle. This yard is the way on to the Third Courtyard: go out by the passage at the far end and you will see the cathedral front.']],
       fun: [['这里离大教堂只有几步路，可以先在院子里看看，再进去。', 'The cathedral is only a few steps on, so look around the yard first and then go in.']],
       src: ['hist', 'wpc'] },
+
+    { id: 'pg', img: 'second', imgs: 'Second Courtyard (Diligent, public domain)', alt: '城堡画廊所在的第二庭院 / The Second Courtyard, entrance to the Picture Gallery',
+      pose: ['04', '喜欢画的话，可以进去看看名画。', 'If you like paintings, go in and see the masterpieces.'],
+      zn: '布拉格城堡画廊', cz: 'Obrazárna Pražského hradu', en: 'Picture Gallery of Prague Castle', sign: 'Obrazárna Pražského hradu / Picture Gallery',
+      look: ['入口在第二庭院里。里面是一间间展厅，挂着欧洲各个时期的油画。', 'The entrance is in the Second Courtyard. Inside are galleries of European oil paintings from many periods.'],
+      hist: [
+        ['画廊的收藏可以追溯到16世纪末：**鲁道夫二世皇帝**在城堡里收集了当时欧洲最大的艺术收藏，但是他那个画廊里的作品，**今天只剩下很少几件**。', 'The gallery\'s roots go back to the late 16th century, when **Emperor Rudolf II** gathered the largest art collection of his time at the castle. **Only a few pieces** from his gallery survive.'],
+        ['现在的常设展览，从城堡约**4000幅**画作里精选了**100多幅**最好的作品。官方提到的画家有**提香、阿亨和鲁本斯**。', 'The permanent display picks **more than 100** of the best works from the castle\'s roughly **4,000** paintings. The official page names **Titian, Aachen and Rubens**.'],
+        ['展品还包括17世纪中期的收藏（有意大利、德国、荷兰、佛兰德等地的大师作品），以及20世纪30年代从“马萨里克基金”买来的捷克巴洛克绘画。', 'The display also includes a mid-17th-century collection (Italian, German, Dutch, Flemish and other masters) and Czech Baroque paintings bought in the 1930s from the Masaryk Fund.']],
+      fun: [['官网写的开放时间：每天，**冬天上午9点到下午4点**。', 'Official hours: daily, **9 AM–4 PM in winter**.'], ['入口在**第二庭院**。', 'The entrance is from the **Second Courtyard**.']],
+      src: ['pg', 'hist'] },
 
     { id: 'vt', img: 'vitus', imgs: 'St. Vitus Cathedral (MathKnight and Zachi Evenor, CC BY 2.5)', alt: '圣维特大教堂 / St. Vitus Cathedral',
       pose: ['11', '哇，好高的塔！抬头看看。', 'Wow, such a tall tower! Look up.'],
       zn: '第三庭院与圣维特大教堂', cz: 'III. nádvoří · Katedrála svatého Víta', en: 'Third Courtyard and St. Vitus Cathedral', sign: 'Katedrála sv. Víta / St. Vitus Cathedral',
       look: ['整座城堡最大最高的建筑，黑色的哥特式尖塔直插天空，正面有巨大的玫瑰花窗。', 'The biggest and tallest building in the castle. Black Gothic spires and a huge rose window on the front.'],
       hist: [
-        ['它是布拉格最大、最重要的教堂。历代捷克国王和王后在这里加冕，这里也安葬着几位守护圣人、国王、贵族和大主教。整座教堂约124米长，60米宽。', 'This is the largest and most important church in Prague. Czech kings and queens were crowned here, and several patron saints, rulers, nobles and archbishops are buried here. The building is about 124 m long and 60 m wide.'],
-        ['大约925年，瓦茨拉夫大公在这里建了一座罗马式的圆形教堂。1060年以后，它被改建成有三个中殿和两座塔的长方形教堂。973年布拉格设立主教区后，这里的地位更加重要。瓦茨拉夫后来被他的弟弟杀害，成了捷克的守护圣人。', 'Around 925 Prince Wenceslas founded a Romanesque rotunda here. After 1060 it was converted into a basilica with three naves and two steeples. It grew in importance after the Prague bishopric was founded in 973. Wenceslas was later murdered by his own brother and became the patron saint of Bohemia.'],
-        ['1344年，查理四世开始建造今天的哥特式大教堂。先后由法国建筑师阿拉斯的马蒂亚斯和德国建筑师彼得·帕尔勒主持，建成了圣坛、环绕圣坛的一圈小礼拜堂、圣瓦茨拉夫礼拜堂、金门和南塔的下半部。', 'In 1344 Charles IV began today\'s Gothic cathedral. The French architect Matthias of Arras, then the German Peter Parler, built the chancel with its ring of chapels, the St. Wenceslas Chapel, the Golden Gate and the lower part of the Great South Tower.'],
-        ['1419年胡斯战争爆发，施工停了下来，教堂后来几百年一直没有完工，正面只是临时封起来。19世纪下半叶，一个爱国的“大教堂建成协会”接手修复，用新哥特式风格把它建完，1929年举行了落成典礼。所以你看到的前半部分比较新，后半部分才是中世纪的原样。', 'In 1419 the Hussite wars stopped the work, and the cathedral stayed unfinished for centuries, its front closed off provisionally. From the second half of the 19th century a patriotic society, the Union for the Completion of the Cathedral, repaired the old part and finished the building in Neo-Gothic style. It was solemnly consecrated in 1929. So the western half you see is newer, and the eastern half is the medieval original.'],
-        ['教堂的西门（正门）是青铜大门，上面的浮雕讲述教堂的历史和圣瓦茨拉夫、圣阿达尔贝特的传说。参观者从西门进去。教堂南面朝向第三庭院的是“金门”，是以前举行仪式用的正式入口，因为门上有一幅金色的《最后的审判》马赛克而得名。', 'The western main doors are bronze, with reliefs of the cathedral\'s history and the legends of St. Wenceslas and St. Adalbert. Visitors enter through the western portal. The Golden Gate, facing the Third Courtyard, was the ceremonial entrance and is named for its golden mosaic of the Last Judgement.'],
-        ['圣坛前面是皇家陵墓，下面是王室墓室。教堂的核心是圣瓦茨拉夫礼拜堂：这里有圣瓦茨拉夫的墓，墙壁镶着宝石，14世纪的《耶稣受难》壁画保存至今。礼拜堂西南角有一扇小门，通向存放捷克加冕珠宝的王冠室，据说那扇门有七把锁。', 'In front of the high altar is the Royal Mausoleum, with the royal crypt below. The heart of the church is the St. Wenceslas Chapel: it holds the saint\'s tomb, its walls are faced with precious stones and its 14th-century Passion paintings survive. A small door in the south-west corner leads to the Crown Chamber, where the Bohemian Coronation Jewels are kept. The door is said to have seven locks.'],
-        ['教堂里还有阿尔丰斯·穆夏设计的彩色玻璃窗，他是捷克新艺术风格的代表画家，窗子在教堂中殿北侧，是20世纪二三十年代的作品。', 'There are also stained-glass windows by Alfons Mucha, the Czech Art Nouveau painter, in the north part of the nave, made in the 1920s–30s.'],
-        ['最高的塔是南塔，约100米高，是彼得·帕尔勒开始建造的，没有完成。16世纪加了文艺复兴式的观景廊，18世纪换成了新的圆顶。冬天塔楼上午10点到下午5点开放。', 'The tallest tower is the Great South Tower, about 100 m, begun by Peter Parler and left unfinished. A Renaissance viewing gallery was added in the 16th century and a new dome in the 18th. In winter the tower is open 10 AM to 5 PM.']],
-      fun: [['第三庭院里那根高高的石柱，是普列兹尼克在改造城堡时竖起来的纪念碑，旁边有圣乔治屠龙的雕像。', 'The tall stone pillar in the Third Courtyard is a monument raised during Plečnik\'s remodelling, and a statue of St. George slaying the dragon stands nearby.'], ['找找看：穆夏的彩窗、圣瓦茨拉夫礼拜堂、金门。', 'Look for: the Mucha window, the St. Wenceslas Chapel, the Golden Gate.'], ['教堂里请安静，不要用闪光灯。', 'Keep quiet inside and no flash.'], ['2023年10月起，教堂的免费区域因施工关闭，进入需要有城堡的参观券。12月有几天开放时间缩短，请当天在官网确认。', 'Since October 2023 the free area has been closed for construction, so entry needs a castle circuit ticket. Hours are limited on some December dates. Check the official site on the day.']],
+        ['它是**布拉格最大、最重要的教堂**。历代捷克国王和王后在这里加冕，这里也安葬着几位守护圣人、国王、贵族和大主教。整座教堂**约124米长，60米宽**。', 'This is the **largest and most important church in Prague**. Czech kings and queens were crowned here, and several patron saints, rulers, nobles and archbishops are buried here. The building is **about 124 m long and 60 m wide**.'],
+        ['**大约925年**，瓦茨拉夫大公在这里建了一座罗马式的圆形教堂。**1060年以后**，它被改建成有三个中殿和两座塔的长方形教堂。**973年布拉格设立主教区**后，这里的地位更加重要。瓦茨拉夫后来被他的弟弟杀害，成了捷克的守护圣人。', '**Around 925** Prince Wenceslas founded a Romanesque rotunda here. **After 1060** it was converted into a basilica with three naves and two steeples. It grew in importance after the Prague **bishopric was founded in 973**. Wenceslas was later murdered by his own brother and became the patron saint of Bohemia.'],
+        ['**1344年，查理四世**开始建造今天的哥特式大教堂。先后由法国建筑师阿拉斯的马蒂亚斯和德国建筑师彼得·帕尔勒主持，建成了圣坛、环绕圣坛的一圈小礼拜堂、圣瓦茨拉夫礼拜堂、**金门**和南塔的下半部。', '**In 1344 Charles IV** began today\'s Gothic cathedral. The French architect Matthias of Arras, then the German Peter Parler, built the chancel with its ring of chapels, the St. Wenceslas Chapel, the **Golden Gate** and the lower part of the Great South Tower.'],
+        ['**1419年胡斯战争爆发**，施工停了下来，教堂后来几百年一直没有完工，正面只是临时封起来。19世纪下半叶，一个爱国的“大教堂建成协会”接手修复，用新哥特式风格把它建完，**1929年举行了落成典礼**。所以你看到的前半部分比较新，后半部分才是中世纪的原样。', '**In 1419 the Hussite wars** stopped the work, and the cathedral stayed unfinished for centuries, its front closed off provisionally. From the second half of the 19th century a patriotic society, the Union for the Completion of the Cathedral, repaired the old part and finished the building in Neo-Gothic style. It was **solemnly consecrated in 1929**. So the western half you see is newer, and the eastern half is the medieval original.'],
+        ['教堂的西门（正门）是**青铜大门**，上面的浮雕讲述教堂的历史和圣瓦茨拉夫、圣阿达尔贝特的传说。参观者从西门进去。教堂南面朝向第三庭院的是“金门”，是以前举行仪式用的正式入口，因为门上有一幅金色的《最后的审判》马赛克而得名。', 'The **western main doors are bronze**, with reliefs of the cathedral\'s history and the legends of St. Wenceslas and St. Adalbert. Visitors enter through the western portal. The Golden Gate, facing the Third Courtyard, was the ceremonial entrance and is named for its golden mosaic of the Last Judgement.'],
+        ['圣坛前面是**皇家陵墓**，下面是王室墓室。教堂的核心是**圣瓦茨拉夫礼拜堂：这里有圣瓦茨拉夫的墓**，墙壁镶着宝石，14世纪的《耶稣受难》壁画保存至今。礼拜堂西南角有一扇小门，通向存放捷克加冕珠宝的王冠室，据说那扇门有**七把锁**。', 'In front of the high altar is the **Royal Mausoleum**, with the royal crypt below. The heart of the church is the **St. Wenceslas Chapel: it holds the saint\'s tomb**, its walls are faced with precious stones and its 14th-century Passion paintings survive. A small door in the south-west corner leads to the Crown Chamber, where the Bohemian Coronation Jewels are kept. The door is said to have **seven locks**.'],
+        ['教堂里还有**阿尔丰斯·穆夏**设计的彩色玻璃窗，他是捷克新艺术风格的代表画家，窗子在教堂中殿北侧，是20世纪二三十年代的作品。', 'There are also stained-glass windows by **Alfons Mucha**, the Czech Art Nouveau painter, in the north part of the nave, made in the 1920s–30s.'],
+        ['最高的塔是**南塔**，**接近100米高**。登塔和“西格蒙德”大钟的介绍，请看下一个景点。', 'The tallest tower is the **Great South Tower**, **nearly 100 m**. For the climb and the Zikmund bell, see the next stop.']],
+      fun: [['第三庭院里那根高高的石柱，是普列兹尼克在改造城堡时竖起来的纪念碑，旁边有圣乔治屠龙的雕像。', 'The tall stone pillar in the Third Courtyard is a monument raised during Plečnik\'s remodelling, and a statue of St. George slaying the dragon stands nearby.'], ['找找看：穆夏的彩窗、圣瓦茨拉夫礼拜堂、金门。', 'Look for: the Mucha window, the St. Wenceslas Chapel, the Golden Gate.'], ['教堂里请安静，不要用闪光灯。', 'Keep quiet inside and no flash.'], ['**2023年10月起**，教堂的免费区域因施工关闭，进入**需要有城堡的参观券**。**12月有几天开放时间缩短**，请当天在官网确认。', '**Since October 2023** the free area has been closed for construction, so entry **needs a castle circuit ticket**. **Hours are limited on some December dates**. Check the official site on the day.']],
       src: ['vitus', 'wpv', 'hours'] },
+
+    { id: 'gt', img: 'vitus', imgs: 'St. Vitus Cathedral (MathKnight and Zachi Evenor, CC BY 2.5)', alt: '圣维特大教堂的南塔 / The Great South Tower of St. Vitus Cathedral',
+      pose: ['14', '往上爬，风景好！', 'Climb up for the view!'],
+      zn: '大教堂南塔与“西格蒙德”大钟', cz: 'Velká jižní věž katedrály sv. Víta', en: 'Great South Tower and the Zikmund bell', sign: 'Velká jižní věž / Great South Tower',
+      look: ['大教堂南侧最高的那座塔，塔顶是绿色的铜顶和一个小观景廊。', 'The tallest tower on the south side of the cathedral, with a green copper dome and a small viewing gallery.'],
+      hist: [
+        ['塔高**接近100米**。建筑师**彼得·帕尔勒**在**14世纪末**开始建造，但是塔始终没有按哥特式风格建完。16世纪加了观景廊和塔顶，18世纪塔顶又换成了现在的**圆顶**。', 'The tower is **nearly 100 m** tall. **Peter Parler** began it at the **end of the 14th century**, but it was never finished in the Gothic style. A viewing gallery and a helmet were added in the 16th century, and in the 18th century the helmet was replaced by the present **dome**.'],
+        ['爬上去要走**287级台阶**。上面能看到布拉格的全景，也能看到教堂的大钟，官方称这是世界上最好的景色之一。', 'The climb is **287 steps**. From the top you see Prague and the cathedral\'s bells, and the official page calls the view one of the best in the world.'],
+        ['塔里的**“西格蒙德”（Zikmund）大钟**是**捷克最大的钟**，重约**15吨**，铸于**1549年**，铸了两次才成功。要**六个人**才能敲响：四个人荡钟，两个人摇钟锤。', 'The bell **Zikmund** is the **largest bell in the country**, weighing about **15 tonnes**, and dates from **1549**. It was cast on the second attempt. **Six ringers** are needed: four swing the bell and two work the clapper.'],
+        ['**2002年6月15日**，圣维特节敲钟时钟锤裂了。传说这是灾难的预兆，当年8月布拉格就发生了严重的水灾。', 'On **15 June 2002**, during the feast of St. Vitus, the clapper cracked. Legend says this foretells disaster, and a severe flood did hit in August of that year.']],
+      fun: [['冬天塔楼开放时间：**上午10点到下午5点**，最后进入**4:30**。', 'Winter hours for the tower: **10 AM–5 PM**, last entry **4:30 PM**.'], ['台阶很多又窄，**不适合行动不便的人**。可以不爬，在下面看塔也很好。', 'The steps are many and narrow, **not for anyone with mobility difficulty**. Looking at the tower from the courtyard is also fine.']],
+      src: ['tower', 'hours'] },
 
     { id: 'rp', img: 'palace', imgs: 'Old Royal Palace (Ralf Roletschek, Free Art License)', img2: 'hall', imgs2: 'Vladislav Hall, engraving (Aegidius Sadeler, public domain)', alt: '旧皇宫 / Old Royal Palace', alt2: '弗拉迪斯拉夫大厅 / Vladislav Hall',
       pose: ['16', '想象一下：骑士骑着马冲进大厅！', 'Imagine knights riding a horse right into the hall!'],
       zn: '旧皇宫与弗拉迪斯拉夫大厅', cz: 'Starý královský palác · Vladislavský sál', en: 'Old Royal Palace and Vladislav Hall', sign: 'Starý královský palác / Old Royal Palace',
       look: ['在大教堂的东面，白色的老房子，窗户很窄，外面有尖尖的石雕装饰。', 'East of the cathedral, a white old building with narrow windows and pointed stone decoration.'],
       hist: [
-        ['这里是历代波希米亚国王的住所。最早的住所大约出现在9、10世纪之交，主要是木头做的。12世纪，索别斯拉夫大公在城墙边建了一座石头的罗马式宫殿，一部分保存在地下，今天可以参观。1185年，旁边的诸圣教堂（All Saints）举行了奉献礼。', 'This was the residence of the Bohemian kings. The first residence appeared around the turn of the 9th and 10th centuries and was mostly wooden. In the 12th century Prince Soběslav built a stone Romanesque palace beside the wall, and parts of it survive underground. All Saints\' Chapel next to it was consecrated in 1185.'],
-        ['14世纪上半叶，查理四世把罗马式宫殿扩建成哥特式宫殿，有拱顶的大厅和北面的一排拱廊。他的儿子瓦茨拉夫四世又加建了两翼。15世纪的大约八十年里，宫殿基本没人使用。', 'In the first half of the 14th century Charles IV enlarged the Romanesque building into a Gothic palace with vaulted halls and an arcade on the north side. His son Wenceslas IV added two wings. In the 15th century the palace stood largely unused for about eighty years.'],
-        ['1483年以后，国王弗拉迪斯拉夫·雅盖隆回到这里，开始了最后一次大规模改建。建筑师本尼迪克特·里德设计了弗拉迪斯拉夫大厅，把晚期哥特式和早期文艺复兴的元素结合在一起。它是当时欧洲最大的世俗拱顶大厅，天花板上是像网一样交织的肋拱。', 'After 1483 King Vladislav Jagiello returned and began the last great rebuilding. The architect Benedikt Ried designed Vladislav Hall, mixing Late Gothic and early Renaissance. It was then the largest secular vaulted hall in Europe, under a ceiling of interlacing ribs.'],
-        ['从16世纪起，大厅用来举行王室典礼、加冕庆典、宴会、骑士比武，甚至还有集市。大厅出口的“骑士楼梯”没有台阶，是一条宽缓的坡道，是为了让骑士能骑着马直接进大厅比武。现在，捷克总统选举也在这里举行。', 'From the 16th century the hall hosted royal ceremonies, coronation festivities, banquets, knights\' tournaments and even markets. The Riders\' Staircase at its exit is a wide ramp with a complex rib vault, built so that knights could ride in on horseback for jousting. Czech presidential elections have been held here.'],
-        ['大厅旁边是邦议会厅，旁边的路易斯翼楼里是捷克办公厅（Bohemian Chancellery）。1618年，两名皇帝派来的总督和一名书记官，被愤怒的新教贵族从办公厅第二个房间的窗户扔了出去，掉进城堡的壕沟。这就是“布拉格掷出窗外事件”，它点燃了捷克等级会议的起义，是三十年战争的第一场冲突。', 'Next to the hall is the Diet Hall, and the Ludwig Wing holds the offices of the Bohemian Chancellery. In 1618 two imperial governors and a scribe were thrown out of a window in the Chancellery\'s second room into the castle ditch. This “Defenestration of Prague” began the uprising of the Czech Estates and was the first conflict of the Thirty Years\' War (1618–1648).'],
-        ['1541年的大火烧毁了邦议会厅和诸圣教堂的大部分，后来重建。18世纪建的特蕾莎翼楼，1993年改成了艺术展厅。大厅南墙有一个观景廊，可以看到城墙下的花园和布拉格城。', 'A fire in 1541 destroyed much of the Diet and All Saints\' Church, which were then rebuilt. The Theresian Wing, built in the 18th century, was turned into an exhibition space in 1993. The hall\'s south wall has an observation gallery overlooking the Garden on the Ramparts and Prague.']],
+        ['这里是历代波希米亚国王的住所。最早的住所大约出现在9、10世纪之交，主要是木头做的。**12世纪，索别斯拉夫大公**在城墙边建了一座石头的罗马式宫殿，一部分保存在地下，今天可以参观。**1185年**，旁边的诸圣教堂（All Saints）举行了奉献礼。', 'This was the residence of the Bohemian kings. The first residence appeared around the turn of the 9th and 10th centuries and was mostly wooden. In the 12th century **Prince Soběslav built a stone Romanesque palace** beside the wall, and parts of it survive underground. All Saints\' Chapel next to it was **consecrated in 1185**.'],
+        ['**14世纪上半叶，查理四世**把罗马式宫殿扩建成哥特式宫殿，有拱顶的大厅和北面的一排拱廊。他的儿子瓦茨拉夫四世又加建了两翼。15世纪的大约八十年里，宫殿基本没人使用。', 'In the first half of the 14th century **Charles IV enlarged the Romanesque building** into a Gothic palace with vaulted halls and an arcade on the north side. His son Wenceslas IV added two wings. In the 15th century the palace stood largely unused for about eighty years.'],
+        ['**1483年以后，国王弗拉迪斯拉夫·雅盖隆**回到这里，开始了最后一次大规模改建。建筑师本尼迪克特·里德设计了弗拉迪斯拉夫大厅，把晚期哥特式和早期文艺复兴的元素结合在一起。它是当时欧洲最大的世俗拱顶大厅，天花板上是像网一样交织的肋拱。', '**After 1483 King Vladislav Jagiello** returned and began the last great rebuilding. The architect Benedikt Ried designed Vladislav Hall, mixing Late Gothic and early Renaissance. It was then the largest secular vaulted hall in Europe, under a ceiling of interlacing ribs.'],
+        ['从16世纪起，大厅用来举行王室典礼、加冕庆典、宴会、骑士比武，甚至还有集市。大厅出口的“**骑士楼梯**”没有台阶，是一条宽缓的坡道，是为了让骑士能骑着马直接进大厅比武。现在，**捷克总统选举**也在这里举行。', 'From the 16th century the hall hosted royal ceremonies, coronation festivities, banquets, knights\' tournaments and even markets. The **Riders\' Staircase** at its exit is a wide ramp with a complex rib vault, built so that knights could ride in on horseback for jousting. Czech **presidential elections** have been held here.'],
+        ['大厅旁边是邦议会厅，旁边的路易斯翼楼里是捷克办公厅（Bohemian Chancellery）。**1618年，两名皇帝派来的总督和一名书记官**，被愤怒的新教贵族从办公厅第二个房间的窗户扔了出去，掉进城堡的壕沟。这就是“**布拉格掷出窗外事件**”，它点燃了捷克等级会议的起义，是**三十年战争的第一场冲突**。', 'Next to the hall is the Diet Hall, and the Ludwig Wing holds the offices of the Bohemian Chancellery. In 1618 **two imperial governors and a scribe** were thrown out of a window in the Chancellery\'s second room into the castle ditch. This “Defenestration of Prague” began the uprising of the Czech Estates and was the **first conflict of the Thirty Years\' War** (1618–1648).'],
+        ['**1541年的大火**烧毁了邦议会厅和诸圣教堂的大部分，后来重建。18世纪建的特蕾莎翼楼，1993年改成了艺术展厅。大厅南墙有一个观景廊，可以看到城墙下的花园和布拉格城。', '**A fire in 1541** destroyed much of the Diet and All Saints\' Church, which were then rebuilt. The Theresian Wing, built in the 18th century, was turned into an exhibition space in 1993. The hall\'s south wall has an observation gallery overlooking the Garden on the Ramparts and Prague.']],
       fun: [['找找看：大厅的拱顶、骑士楼梯、掷出窗外事件的那间办公厅（有说明牌）。', 'Look for: the vaulted ceiling, the Riders\' Staircase and the Chancellery room of the 1618 window (with an info plate).'], ['诸圣教堂只在宗教仪式期间开放。', 'All Saints\' Church is open only during services.'], ['需要城堡的参观券。', 'A castle circuit ticket is needed.']],
       src: ['palace', 'hist'] },
+
+    { id: 'sp', img: 'palace', imgs: 'Old Royal Palace (Ralf Roletschek, Free Art License)', alt: '展览所在的旧皇宫 / The Old Royal Palace, home of the exhibition',
+      pose: ['17', '一千多年的故事，慢慢看。', 'A thousand years of stories. Take your time.'],
+      zn: '“布拉格城堡的故事”展览', cz: 'Příběh Pražského hradu', en: 'The Story of Prague Castle (exhibition)', sign: 'Příběh Pražského hradu / The Story of Prague Castle',
+      look: ['这是旧皇宫里的一个常设展览，在**哥特式的那一层**。从第三庭院或圣乔治广场都可以进。', 'A permanent exhibition inside the Old Royal Palace, on its **Gothic floor**. You can enter from the Third Courtyard or from St. George\'s Square.'],
+      hist: [
+        ['展览讲述城堡**一千多年**的历史，重点是和城堡有关的人：国王、总统、贵族、宫廷人员、艺术家、建筑师、学者，还有工匠和仆人。', 'The exhibition covers **over a thousand years** of the castle\'s history, focusing on the people connected with it: rulers, presidents, aristocrats, courtiers, artists, architects, scholars, craftsmen and servants.'],
+        ['它也介绍城堡作为国家的中心，这里安葬着重要的波希米亚国王和圣人，以及今天仍是**捷克国家元首的官邸**。', 'It also presents the castle as the country\'s main complex, the last resting place of important Bohemian rulers and saints, and today the **official seat of the Czech head of state**.'],
+        ['如果你想把今天看到的建筑串成一条时间线，先看这个展览最合适。', 'If you want a timeline for everything you see today, this exhibition is the best place to start.']],
+      fun: [['官网写的冬天开放时间：**上午9点到下午4点**。', 'Official winter hours: **9 AM–4 PM**.'], ['**12月24日闭馆**。', '**Closed on 24 December.**']],
+      src: ['story', 'palace'] },
 
     { id: 'sg', img: 'george', imgs: 'St. George\'s Basilica (Dennis G. Jarvis, CC BY-SA 2.0)', alt: '圣乔治教堂 / St. George\'s Basilica',
       pose: ['13', '红色的教堂好漂亮！', 'What a pretty red church!'],
       zn: '圣乔治教堂', cz: 'Bazilika sv. Jiří', en: 'St. George\'s Basilica', sign: 'Bazilika sv. Jiří / St. George\'s Basilica',
       look: ['红色的正面，两边是两座淡色的方塔。在大教堂东边不远。', 'A red front between two pale square towers. A short walk east of the cathedral.'],
       hist: [
-        ['这是布拉格城堡里保存下来最古老的教堂之一。它建于920年，由波希米亚的弗拉蒂斯拉夫一世建造，921年他去世后举行了奉献礼。', 'It is among the oldest surviving churches in the castle. It was founded in 920 by Vratislaus I of Bohemia and consecrated in 921, after his death.'],
-        ['973年，旁边建了圣乔治女修道院，是波希米亚的第一座女修道院，属于本笃会，创建者是姆拉达。976年修道院的第一座建筑建成。', 'In 973 the Benedictine Convent of St. George was founded next to it by Mlada, the first convent in Bohemia, and its first building went up in 976.'],
-        ['教堂里面是罗马式的长方形教堂，有三个中殿、两座塔和半圆形的后殿，圣坛下面有三个中殿的地下室。里面用石灰石砌成，朴素而庄重。外面这面红色的巴洛克式正面是17世纪后期加上去的，很可能出自建筑师弗朗切斯科·卡拉蒂之手。', 'Inside it is a Romanesque basilica with three aisles, two towers and an apse, and a three-nave crypt under the chancel. The interior is plain limestone, simple and austere. The red Baroque front was added in the late 17th century, probably by Francesco Caratti.'],
+        ['它是城堡里的**第二座教堂**，由**弗拉蒂斯拉夫一世**约在**920年**创建，只有一小部分原貌留了下来。**973年**旁边建了**本笃会女修道院**，教堂随后扩建、重建。**1142年**一场大火之后重建，才有了今天的**罗马式**面貌。', 'It began as the **second church at the castle**, founded around **920** by **Prince Vratislav I**, and only parts of that building survive. A **Benedictine convent** was founded in **973** and the church was enlarged and rebuilt. After a **fire in 1142** it was rebuilt into its present **Romanesque** form.'],
+        ['**13世纪上半叶**加了**圣露德米拉礼拜堂**和西面的门廊。**早期巴洛克时期**建了现在的**红色正面**，修道院也重建了。**约1700年**，建筑师F.M.卡恩卡又加了巴洛克式的**圣约翰·内波穆克礼拜堂**。', 'In the **first half of the 13th century** the **Chapel of St. Ludmila** and a western portico were added. **Early Baroque work** gave the church its **red front** and rebuilt the convent. Around **1700** the architect F. M. Kanka added the Baroque **Chapel of St. John Nepomuk**.'],
+        ['18世纪末军队占用过修道院。**1887年到1908年**，F.马赫把教堂修复成**罗马式的样子**。教堂里面**朴素而庄严**，主殿里有**普热米斯尔王朝**成员的墓，包括**瓦茨拉夫的父亲弗拉蒂斯拉夫大公**。', 'After troops occupied the convent in the late 18th century, F. Mach restored the church in **1887–1908** aiming for a **Romanesque look**. The interior is **plain and monumental**, and the nave holds tombs of the **Přemyslid dynasty**, including **Prince Vratislav, the father of St. Wenceslas**.'],
         ['两座塔有昵称：北边小的叫“夏娃”，南边大的叫“亚当”。', 'The two towers have nicknames: the smaller north tower is “Eve” and the larger south one is “Adam”.'],
-        ['圣露德米拉安葬在这里。她是瓦茨拉夫的祖母，瓦茨拉夫（后来的圣瓦茨拉夫）把她安葬在这座教堂。教堂里还有普热米斯尔王朝的墓和许多圣人的圣物。', 'St. Ludmila is buried here. She was the grandmother of Wenceslas, who had her laid to rest in this church. The church also holds tombs of the Přemyslid dynasty and relics of many saints.'],
-        ['1962年这里被列为国家文化遗产。今天教堂里常常举办古典音乐会，修道院的建筑里是布拉格国家美术馆的19世纪波希米亚艺术收藏。', 'It was declared a national cultural monument in 1962. Today the church often hosts classical concerts, and the convent buildings house the National Gallery Prague\'s 19th-century Bohemian art collection.']],
+        ['**1969年到1975年**，旁边的修道院被改建，用来展出**国家美术馆**的古代波希米亚艺术；今天这里举办短期展览，教堂里也常有古典音乐会。', 'In **1969–1975** the convent was rebuilt for the **National Gallery\'s** collection of old Bohemian art. Today it hosts short-term exhibitions, and the church often holds classical concerts.']],
       fun: [['找找看：红色正面、两座塔、朴素的石头拱门。', 'Look for: the red front, the two towers and the plain stone arches.'], ['需要城堡的参观券。', 'A castle circuit ticket is needed.']],
-      src: ['wpg', 'hist'] },
+      src: ['sgeo', 'wpg'] },
+
+    { id: 'rb', img: 'george', imgs: 'St. George\'s Basilica (Dennis G. Jarvis, CC BY-SA 2.0)', alt: '圣乔治教堂一带 / The area around St. George\'s',
+      pose: ['15', '这座宫殿有一段很特别的历史。', 'This palace has a special history.'],
+      zn: '罗森贝格宫', cz: 'Rožmberský palác', en: 'Rosenberg Palace', sign: 'Rožmberský palác / Rosenberg Palace',
+      look: ['在城堡的北面，靠近圣乔治教堂一带的一座文艺复兴式宫殿。', 'A Renaissance palace in the north part of the castle, near St. George\'s.'],
+      hist: [
+        ['罗森贝格（捷克语：罗兹姆贝尔克）家族在**1545年到1574年**之间建造了这座**文艺复兴式**宫殿。', 'The Rosenberg (Czech: Rožmberk) family built this **Renaissance** palace between **1545 and 1574**.'],
+        ['**1600年**，它成了**鲁道夫二世皇帝**的财产。', 'In **1600** it became the property of **Emperor Rudolf II**.'],
+        ['宫殿的原貌一直保持到**18世纪**，当时被大幅改建，用来办**贵族女子学院**（Institute of Noblewomen）。', 'It kept its original form until the **18th century**, when it was substantially rebuilt to house the **Institute of Noblewomen**.']],
+      fun: [['官方网站只有简短介绍。具体展览内容和开放时间，请在售票处或官网确认。', 'The official page is brief. Check the ticket office or hrad.cz for what is on show and the hours.']],
+      src: ['rosen'] },
 
     { id: 'gl', img: 'golden', imgs: 'Golden Lane (Maros Mraz, CC BY-SA 3.0)', alt: '黄金巷 / Golden Lane',
       pose: ['19', '小房子像玩具一样，快去看看！', 'The houses look like toys. Go and see!'],
       zn: '黄金巷与达利博尔塔', cz: 'Zlatá ulička · Daliborka', en: 'Golden Lane and Daliborka Tower', sign: 'Zlatá ulička / Golden Lane',
       look: ['一条很窄的小巷，两边是彩色的小房子，矮得像玩具。', 'A very narrow lane lined with tiny colourful houses, as small as toy houses.'],
       hist: [
-        ['这些小房子建于15世纪末，和城堡新的北面城防一起修建。房子里住过城堡的火枪手、一般的家庭，后来还有金匠，所以叫“黄金巷”。第二次世界大战后还一直有人住，最后一批居民1953年才搬走。', 'The little houses were built at the end of the 15th century together with the castle\'s new northern fortifications. They were home to castle marksmen, ordinary families and later goldsmiths, which is where the name “Golden” comes from. People lived here until after World War II, and the last residents left in 1953.'],
+        ['这些小房子建于**15世纪末**，和城堡新的北面城防一起修建。房子里住过城堡的火枪手、一般的家庭，后来还有金匠，所以叫“黄金巷”。第二次世界大战后还一直有人住，**最后一批居民1953年才搬走**。', 'The little houses were built at the **end of the 15th century** together with the castle\'s new northern fortifications. They were home to castle marksmen, ordinary families and later goldsmiths, which is where the name “Golden” comes from. People lived here until after World War II, and the **last residents left in 1953**.'],
         ['有个很流行的传说，说鲁道夫二世雇的炼金术士在这里炼金子，不过这只是传说，真正住在这里的是士兵和工匠。', 'A popular legend says Rudolf II\'s alchemists made gold here. That is only a legend. The people who actually lived here were soldiers and craftsmen.'],
-        ['13号是一位城堡炮手的文艺复兴式住宅，可以看到16世纪的家居。14号是一个二战前家庭的样子，女占卜师玛蒂尔达·普鲁绍娃曾住在这里。12号里，电影历史学家约瑟夫·卡兹达在德国占领期间把捷克电影胶片藏在这里，现在里面用屏幕放映布拉格城堡的老影片。', 'No. 13 is the Renaissance home of a castle gunner and shows a 16th-century dwelling. No. 14 is a model of a pre-war home where the fortune teller and card reader Matylda Průšová lived. In No. 12 the film historian Josef Kazda hid Czech films during the Nazi occupation. Today it has a screen showing early films of Prague Castle.'],
-        ['22号蓝色的小房子，是作家弗兰兹·卡夫卡第一次世界大战期间住过的地方。', 'The blue house at No. 22 is where the writer Franz Kafka lived during the First World War.'],
+        ['**13号**是一位城堡炮手的文艺复兴式住宅，可以看到16世纪的家居。**14号**是一个二战前家庭的样子，女占卜师玛蒂尔达·普鲁绍娃曾住在这里。**12号**里，电影历史学家约瑟夫·卡兹达在德国占领期间把捷克电影胶片藏在这里，现在里面用屏幕放映布拉格城堡的老影片。', '**No. 13** is the Renaissance home of a castle gunner and shows a 16th-century dwelling. **No. 14** is a model of a pre-war home where the fortune teller and card reader Matylda Průšová lived. In **No. 12** the film historian Josef Kazda hid Czech films during the Nazi occupation. Today it has a screen showing early films of Prague Castle.'],
+        ['**22号蓝色的小房子**，是作家**弗兰兹·卡夫卡**第一次世界大战期间住过的地方。', 'The **blue house at No. 22** is where the writer **Franz Kafka** lived during the First World War.'],
         ['小房子外墙的颜色，是20世纪50年代由画家、插画家吉里·特恩卡的设计决定的。房子里有一个展览，介绍小巷500年来的生活。', 'The painted house fronts follow designs by Jiří Trnka from the 1950s. The houses host an exhibition on life in the lane over its 500-year history.'],
-        ['小巷尽头是达利博尔塔，是雅盖隆时期的圆形炮塔，下层从建成起就当监狱用。1498年被关进来的骑士达利博尔是最早也是最有名的囚犯，塔因此得名。故事说他在牢里学会了拉小提琴，后来作曲家斯美塔那把这个故事写成了歌剧《达利博尔》。官方网站说，这座塔目前暂时关闭。', 'At the end is Daliborka Tower, a round cannon tower from the Jagiellonian fortifications whose lower floor served as a prison from the start. The first and most famous prisoner, in 1498, was the knight Dalibor of Kozojedy, who gave the tower its name. The story goes that he learned the violin in his cell, and the composer Smetana later made it into the opera “Dalibor”. The official site says the tower is temporarily closed.']],
+        ['小巷尽头是达利博尔塔，是雅盖隆时期的圆形炮塔，下层从建成起就当监狱用。**1498年被关进来的骑士达利博尔**是最早也是最有名的囚犯，塔因此得名。故事说他在牢里学会了拉小提琴，后来作曲家斯美塔那把这个故事写成了歌剧《达利博尔》。官方网站说，**这座塔目前暂时关闭**。', 'At the end is Daliborka Tower, a round cannon tower from the Jagiellonian fortifications whose lower floor served as a prison from the start. The first and most famous prisoner, in 1498, was the **knight Dalibor of Kozojedy**, who gave the tower its name. The story goes that he learned the violin in his cell, and the composer Smetana later made it into the opera “Dalibor”. The official site says the **tower is temporarily closed**.']],
       fun: [['小巷很窄，人多的时候请慢慢走。', 'The lane is narrow. Go slowly when it is busy.'], ['要进去参观需要城堡的参观券，请先问清楚。', 'Going in needs a castle circuit ticket. Check first.']],
       src: ['golden', 'hours'] },
+
+    { id: 'pt', img: 'golden', imgs: 'Golden Lane (Maros Mraz, CC BY-SA 3.0)', alt: '黄金巷附近 / Near Golden Lane',
+      pose: ['20', '这里有好多卫兵的故事。', 'So many stories about the guards here.'],
+      zn: '火药塔（米胡尔卡）与城堡卫队展', cz: 'Prašná věž Mihulka', en: 'Powder Tower (Mihulka) and the Castle Guard exhibition', sign: 'Prašná věž Mihulka / Powder Tower',
+      look: ['城堡北面的一座圆形石塔，在黄金巷附近。', 'A round stone tower on the north side of the castle, close to Golden Lane.'],
+      hist: [
+        ['它是**1483年之后**雅盖隆王朝加固城堡时在北面建的塔之一，和白塔、达利博尔塔一起。**16世纪**，塔的底层和白塔、达利博尔塔一起，曾经关过犯人。', 'It is one of the northern towers built when the **Jagiellons refortified the castle after 1483**, along with the White Tower and Daliborka. In the **16th century** its lower levels, like those of the other two towers, held prisoners.'],
+        ['今天塔里的**三层**是**城堡卫队**的展览，讲卫队和它前身的历史。', 'Today its **three floors** hold an exhibition on the **Castle Guard** and its predecessors.'],
+        ['时间线：**1918年12月6日**卫队成立；**1929年5月**启用以捷克斯洛伐克军团为样板的制服；**1939年3月15日**德军占领；**1990年1月30日**议会通过法律，恢复卫队1918至1938年的职责。', 'Timeline: the Guard was formed on **6 December 1918**; **historicist uniforms** came in **May 1929**; German occupation began on **15 March 1939**; on **30 January 1990** a law restored its 1918–1938 role.'],
+        ['展品里还有一辆**宝马K75摩托车**，是哈维尔当总统以后给国事访问开道用的。', 'On show is also a **BMW K75 motorcycle** that escorted state visits after Václav Havel became president.']],
+      fun: [['官网没有写开放时间，请在城堡官网或售票处确认。', 'The page gives no opening hours. Check hrad.cz or the ticket office.']],
+      src: ['powder', 'hist'] },
 
     { id: 'lb', img: 'lobkowicz', imgs: 'Lobkowicz Palace (VitVit, CC BY-SA 3.0)', alt: '洛布科维茨宫 / Lobkowicz Palace',
       pose: ['22', '累了就喝杯热饮，歇一歇。', 'Tired? Have a hot drink and rest.'],
       zn: '洛布科维茨宫（选看）', cz: 'Lobkowiczký palác', en: 'Lobkowicz Palace (optional)', sign: 'Lobkowiczký palác / Lobkowicz Palace',
       look: ['靠近城堡东侧出口（Jiřská街），一栋米黄色的大房子，门口有咖啡馆的牌子。', 'A cream-coloured building near the castle\'s east exit (Jiřská street), with a café sign at the door.'],
       hist: [
-        ['这是一座16世纪的宫殿，现在是私人博物馆，展出洛布科维茨家族的收藏。', 'A 16th-century palace that is now a private museum showing the Lobkowicz family collections.'],
-        ['收藏分为绘画、装饰艺术、宗教文物、武器与盔甲、音乐几大类。音乐展厅讲述17世纪到19世纪300多年的欧洲音乐。', 'The collections are grouped into paintings, decorative arts, religious objects, arms and armour, and music. The music galleries follow more than 300 years of European music from the 17th to the 19th century.'],
+        ['这是一座**16世纪的宫殿**，现在是私人博物馆，展出洛布科维茨家族的收藏。', 'A **16th-century palace** that is now a private museum showing the Lobkowicz family collections.'],
+        ['收藏分为**绘画、装饰艺术、宗教文物、武器与盔甲、音乐**几大类。音乐展厅讲述17世纪到19世纪300多年的欧洲音乐。', 'The collections are grouped into **paintings, decorative arts, religious objects, arms and armour, and music**. The music galleries follow more than 300 years of European music from the 17th to the 19th century.'],
         ['宫殿里有一间带景观的咖啡餐厅，可以俯瞰布拉格，也常举办古典音乐会，还有导览。', 'The palace has a café-restaurant with a panoramic view of Prague, hosts classical music concerts and offers guided tours.']],
       fun: [['这是选看项目，累了就不用去。', 'Optional. Skip it if tired.'], ['门票和城堡的参观券是分开的。', 'Its ticket is separate from the castle ticket.']],
-      src: ['lob'] }
+      src: ['lob'] },
+    { id: 'gd', img: 'overview', imgs: 'Prague Castle from the Vltava (Tilman2007, CC BY-SA 4.0)', alt: '城堡和南面的花园 / The castle and the gardens below it',
+      pose: ['23', '花园夏天才开，冬天只能远远看。', 'The gardens open in summer. In winter we only look from afar.'],
+      zn: '城堡花园', cz: 'Zahrady Pražského hradu', en: 'The castle gardens', sign: 'Zahrady / Gardens',
+      look: ['城堡南面山坡下的长条形花园，北面深沟里的鹿沟，西边的棱堡花园，还有再往北的皇家花园。', 'The long terraced gardens on the south slope below the castle, the Stag Moat ravine in the north, the Garden on the Bastion in the west and the Royal Garden further north.'],
+      hist: [
+        ['**12月21日只有棱堡花园开放**（官网：**每天早上6点到晚上10点**）。**皇家花园、南花园、鹿沟**在**11月1日到2月28日**关闭，要等夏季才能进。', 'On **21 December only the Garden on the Bastion is open** (official hours: **6 AM–10 PM daily**). The **Royal Garden, the South Gardens and the Stag Moat** are **closed from 1 November to 28 February**, so they open only in the summer season.'],
+        ['**棱堡花园（Zahrada Na Baště）**：在城堡西边，**20世纪**由斯洛文尼亚建筑师**普列兹尼克**设计，名字来自西北面的中世纪棱堡。从火药桥过来，经过城堡北翼，在上鹿沟的上方。', '**Garden on the Bastion**: on the western edge of the castle, redesigned in the **20th century** by the Slovene architect **Josip Plečnik**. The name recalls the medieval bulwarks on the north-west side. You approach it from the Powder Bridge, past the north wing, above the Upper Stag Moat.'],
+        ['**南花园**：建在城堡南面的旧城防工事上，**将近500米长**。**16世纪50年代**费迪南大公在这里有私人花园，鲁道夫二世又加了浴室和鸟舍。**1920年代**普列兹尼克为第一任总统**马萨里克**重新设计，**2012年**修复成当年的样子。其中有**天堂花园**（花岗岩大碗和约400年的紫杉）、**城墙花园**（有一处能看布拉格的平台）和**哈尔蒂格花园**。', '**South Gardens**: built gradually on former bulwarks below the castle, **nearly 500 m long**. In the **1550s** Archduke Ferdinand had a private garden there and Rudolf II added a bath and an aviary. **Plečnik redesigned them in the 1920s** for President **Masaryk**, and a **2012** renovation restored that look. They include the **Paradise Garden** (a granite bowl and a yew about 400 years old), the **Garden on the Ramparts** (a terrace with a view over Prague) and the **Hartig Garden**.'],
+        ['**皇家花园**：**1534年**由**费迪南一世**建立，是文艺复兴式花园，以珍稀植物闻名。园里有球场馆、皇家夏宫和狮子院。19世纪中叶改成英国式公园。', '**Royal Garden**: founded in **1534** by **Ferdinand I** as a Renaissance garden known for rare and exotic plants. It has the Ball Game Hall, the Royal Summer Palace and the Lion Court, and was remade as an English-style park in the mid-19th century.'],
+        ['**鹿沟（Jelení příkop）**：布拉格城堡北面的一条天然深沟。17世纪这里养鹿，一直养到18世纪；20世纪又建了熊栏。2001年到2007年，建筑师普莱斯科特设计的一条隧道穿过了沟里的土堤。', '**Stag Moat (Jelení příkop)**: a natural ravine north of the castle. Deer were kept here in the 17th century and until the 18th, and a bear pen was added in the 20th century. Between 2001 and 2007 architect J. Pleskot built a tunnel through the embankment.']],
+      fun: [['冬天看花园最方便的办法：从**旧皇宫弗拉迪斯拉夫大厅的南墙观景廊**，或者黄金巷之后的城墙边往下看。', 'In winter the easiest way to see the gardens is from the **observation gallery on the south wall of Vladislav Hall**, or from the wall edges.'], ['夏天从**第三庭院的“公牛楼梯”**可以走进南花园。', 'In the summer season you can enter the South Gardens by the **Bull Staircase** from the Third Courtyard.']],
+      src: ['gard', 'gsouth', 'groyal', 'gbast', 'gstag', 'hours'] }
   ];
+  ['pg', 'rb', 'pt', 'gd'].forEach(function (id) {
+    var st = S.filter(function (x) { return x.id === id; })[0], g = GAL[id].shift();
+    st.img = g[0]; st.imgs = g[3]; st.alt = g[1];
+  });
   var SIGNS = [['Vstup / Entrance', '入口'], ['Východ / Exit', '出口'], ['Pokladna / Tickets', '售票处'], ['WC / Toalety', '洗手间'], ['Zavřeno / Closed', '关门'], ['Otevřeno / Open', '开门'], ['Zákaz focení / No photos', '禁止拍照'], ['Pozor / Caution', '注意'], ['Nádvoří / Courtyard', '庭院'], ['Katedrála / Cathedral', '大教堂']];
   var SAYS = [['洗手间在哪里？', 'Kde jsou toalety?', 'Where are the toilets?'], ['出口在哪里？', 'Kde je východ?', 'Where is the exit?'], ['这个多少钱？', 'Kolik to stojí?', 'How much is it?'], ['请帮我们拍张照。', 'Vyfotíte nás, prosím?', 'Could you take our photo, please?'], ['谢谢！', 'Děkuji!', 'Thank you!'], ['你好', 'Dobrý den', 'Hello']];
 
+  function F(t) { return t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+  function carousel(s) {
+    var sl = [[s.img, s.alt, s.alt, s.imgs]];
+    if (s.img2) sl.push([s.img2, s.alt2, s.alt2, s.imgs2]);
+    (GAL[s.id] || []).forEach(function (g) { sl.push(g); });
+    return '<div class="car" data-n="' + sl.length + '"><div class="slides">' + sl.map(function (g, i) {
+      var cap = g[1].split(' / ');
+      return '<figure><img ' + (i ? 'loading="lazy" ' : '') + 'src="img/castle/' + g[0] + '.jpg" alt="' + g[1] + '"><figcaption><b class="zh">' + cap[0] + '</b><b class="en">' + (cap[1] || cap[0]) + '</b><span class="cr">' + g[3] + '</span></figcaption></figure>'; }).join('') + '</div>' +
+      (sl.length > 1 ? '<button type="button" class="pv" aria-label="previous">‹</button><button type="button" class="nx" aria-label="next">›</button><span class="ct">1 / ' + sl.length + '</span>' : '') + '</div>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.car button'); if (!b) return;
+    var sl = b.parentNode.querySelector('.slides'); sl.scrollBy({ left: (b.className === 'nx' ? 1 : -1) * sl.clientWidth });
+  });
+  document.addEventListener('scroll', function (e) {
+    var sl = e.target; if (!sl.classList || !sl.classList.contains('slides')) return;
+    var ct = sl.parentNode.querySelector('.ct'); if (ct) ct.textContent = (Math.round(sl.scrollLeft / sl.clientWidth) + 1) + ' / ' + sl.parentNode.dataset.n;
+  }, true);
   var cards = document.getElementById('cards'), grid = document.getElementById('grid');
   var h = '', g = '';
   S.forEach(function (s, n) {
@@ -299,16 +415,15 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       return '<li><b><span class="zh">' + t[0] + '</span><span class="en">' + t[1] + '</span></b><span class="zh">' + t[2] + '</span><span class="en">' + t[3] + '</span></li>'; }).join('') + '</ul>';
     g += '<a class="tile" href="#' + s.id + '"><img loading="lazy" src="img/castle/' + s.img + '.jpg" alt=""><span class="tn">' + (n || '★') + '</span><span class="tt"><span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></span></a>';
     h += '<section class="card" id="' + s.id + '" hidden><a class="back" href="#home">← <span class="zh">返回所有景点</span><span class="en">All stops</span></a>' +
-      '<img class="pic" src="img/castle/' + s.img + '.jpg" alt="' + s.alt + '">' +
-      (s.img2 ? '<img class="pic tall" loading="lazy" src="img/castle/' + s.img2 + '.jpg" alt="' + s.alt2 + '">' : '') +
+      carousel(s) +
       '<div class="body"><h2><span class="num">' + (n || '★') + '</span><span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></h2>' +
       '<div class="say zh"><button type="button" data-say="' + n + '" aria-pressed="false">▶ 听讲解</button></div><p class="nov zh">这个手机没有中文语音，请在手机设置里下载中文语音。</p>' +
       '<div class="pose"><img src="img/c' + s.pose[0] + '.svg" alt="" width="84"><p><span class="zh">' + s.pose[1] + '</span><span class="en">' + s.pose[2] + '</span></p></div>' +
       '<div class="sign"><span class="zh">牌子上写着：</span><span class="en">The sign says: </span><b>' + s.sign + '</b></div>' +
-      '<h3><span class="zh">怎么认出来</span><span class="en">How to recognise it</span></h3><p class="zh">' + s.look[0] + '</p><p class="en">' + s.look[1] + '</p>' +
+      '<h3><span class="zh">怎么认出来</span><span class="en">How to recognise it</span></h3><p class="zh">' + F(s.look[0]) + '</p><p class="en">' + F(s.look[1]) + '</p>' +
       '<h3><span class="zh">历史故事</span><span class="en">History</span></h3>' +
-      s.hist.map(function (p) { return '<p class="zh">' + p[0] + '</p><p class="en">' + p[1] + '</p>'; }).join('') + tl +
-      (s.fun ? '<h3><span class="zh">参观提示和小知识</span><span class="en">Tips and extras</span></h3><ul>' + s.fun.map(function (p) { return '<li><span class="zh">' + p[0] + '</span><span class="en">' + p[1] + '</span></li>'; }).join('') + '</ul>' : '') +
+      s.hist.map(function (p) { return '<p class="zh">' + F(p[0]) + '</p><p class="en">' + F(p[1]) + '</p>'; }).join('') + tl +
+      (s.fun ? '<h3><span class="zh">参观提示和小知识</span><span class="en">Tips and extras</span></h3><ul>' + s.fun.map(function (p) { return '<li><span class="zh">' + F(p[0]) + '</span><span class="en">' + F(p[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
       '<p class="cap">' + s.imgs + (s.imgs2 ? ' · ' + s.imgs2 : '') + '</p>' +
       '<p class="cap">Sources: ' + s.src.map(function (k) { return '<a href="' + SRC[k][1] + '" target="_blank" rel="noopener">' + SRC[k][0] + '</a>'; }).join(' · ') + '</p>' +
       '<a class="back bottom" href="#home">← <span class="zh">返回所有景点</span><span class="en">All stops</span></a></div></section>';
@@ -335,7 +450,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     s.hist.forEach(function (p) { t.push(p[0]); });
     if (s.time) s.time.forEach(function (x) { t.push(x[0] + '，' + x[2]); });
     if (s.fun) s.fun.forEach(function (x) { t.push(x[0]); });
-    return t.join('。 ').replace(/。。/g, '。').replace(/\(Mucha\)|（Mucha）/g, '').replace(/[“”]/g, '');
+    return t.join('。 ').replace(/\*\*/g, '').replace(/。。/g, '。').replace(/\(Mucha\)|（Mucha）/g, '').replace(/[“”]/g, '');
   }
   function chunks(txt) { return (txt.match(/[^。！？]+[。！？]?/g) || []).map(function (x) { return x.trim(); }).filter(Boolean); }
   function setBtn(n, on) { var b = document.querySelector('[data-say="' + n + '"]'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '■ 停止' : '▶ 听讲解'; } }
