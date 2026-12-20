@@ -56,6 +56,13 @@ table{width:100%;border-collapse:collapse;font-size:16px}
 td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 td:first-child{width:36%;font-weight:700}
 .alan{border-color:var(--red)}
+.say{display:flex;gap:8px;align-items:center;margin:8px 0}
+.say button{min-height:48px;padding:0 18px;border-radius:24px;border:0;background:var(--spruce);color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer}
+.say button[aria-pressed=true]{background:var(--red)}
+.spd{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:15px}
+.spd button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.spd button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}
+.nov{display:none;color:var(--red);font-size:15px;margin:4px 0}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
 </style>
 </head>
@@ -73,6 +80,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       <button type="button" data-set="both">中文 + English</button>
       <button type="button" data-set="en">English</button>
     </div>
+    <div class="spd zh" id="spd" hidden><span>语速：</span><button type="button" data-r="0.8">慢</button><button type="button" data-r="1">正常</button></div>
     <nav class="nav" id="nav" aria-label="stops"></nav>
   </div>
   <div id="cards"></div>
@@ -200,6 +208,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     h += '<section class="card" id="' + s.id + '"><img class="pic" loading="lazy" src="img/castle/' + s.img + '.jpg" alt="' + s.alt + '">' +
       (s.img2 ? '<img class="pic tall" loading="lazy" src="img/castle/' + s.img2 + '.jpg" alt="' + s.alt2 + '">' : '') +
       '<div class="body"><h2>' + (n ? '<span class="num">' + n + '</span>' : '<span class="num">★</span>') + '<span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></h2>' +
+      '<div class="say zh"><button type="button" data-say="' + n + '" aria-pressed="false">▶ 听讲解</button></div><p class="nov zh">这个手机没有中文语音，请在手机设置里下载中文语音。</p>' +
       '<div class="sign"><span class="zh">牌子上写着：</span><span class="en">The sign says: </span><b>' + s.sign + '</b></div>' +
       '<h3><span class="zh">怎么认出来</span><span class="en">How to recognise it</span></h3><p class="zh">' + s.look[0] + '</p><p class="en">' + s.look[1] + '</p>' +
       '<h3><span class="zh">历史故事</span><span class="en">History</span></h3>' +
@@ -211,6 +220,43 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   document.getElementById('signs').innerHTML = SIGNS.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="zh">' + r[1] + '</td></tr>'; }).join('');
   document.getElementById('says').innerHTML = SAYS.map(function (r) { return '<tr><td class="zh">' + r[0] + '</td><td><b>' + r[1] + '</b><br><span class="en">' + r[2] + '</span></td></tr>'; }).join('');
   document.getElementById('credits').parentNode.innerHTML = '<span class="zh">照片来自维基共享资源 (Wikimedia Commons)，作者和授权见每张照片下方。</span><span class="en">Photos from Wikimedia Commons. Author and licence are under each photo.</span>';
+
+  // Chinese voiceover: the phone's own text-to-speech (no audio files, works offline once a Chinese voice is installed).
+  var TTS = 'speechSynthesis' in window ? window.speechSynthesis : null, rate = 1, cur = -1;
+  function zvoice() { var v = TTS.getVoices(); return v.filter(function (x) { return /^zh[-_]CN|^zh_CN|cmn/i.test(x.lang); })[0] || v.filter(function (x) { return /^zh/i.test(x.lang); })[0]; }
+  function script(s) {
+    var t = [s.zn];
+    t.push(s.look[0]);
+    s.hist.forEach(function (p) { t.push(p[0]); });
+    if (s.time) s.time.forEach(function (x) { t.push(x[0] + '，' + x[2]); });
+    if (s.see) s.see.forEach(function (x) { t.push(x[0]); });
+    return t.join('。 ').replace(/。。/g, '。').replace(/\(Mucha\)|（Mucha）/g, '').replace(/[“”]/g, '');
+  }
+  function chunks(txt) { return (txt.match(/[^。！？]+[。！？]?/g) || []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function setBtn(n, on) { var b = document.querySelector('[data-say="' + n + '"]'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '■ 停止' : '▶ 听讲解'; } }
+  function stop() { if (!TTS) return; TTS.cancel(); if (cur >= 0) setBtn(cur, false); cur = -1; }
+  function play(n) {
+    var v = zvoice();
+    var nov = document.querySelectorAll('.nov');
+    if (!v && TTS.getVoices().length) { nov[n].style.display = 'block'; }
+    var was = cur; stop(); if (was === n) return;
+    cur = n; setBtn(n, true);
+    var parts = chunks(script(S[n])), i = 0;
+    parts.forEach(function (c, k) {
+      var u = new SpeechSynthesisUtterance(c); u.lang = 'zh-CN'; if (v) u.voice = v; u.rate = rate;
+      u.onend = function () { if (k === parts.length - 1 && cur === n) { setBtn(n, false); cur = -1; } };
+      TTS.speak(u);
+    });
+  }
+  if (TTS) {
+    document.getElementById('spd').hidden = false;
+    document.querySelectorAll('[data-say]').forEach(function (b) { b.addEventListener('click', function () { play(+b.dataset.say); }); });
+    var sb = document.querySelectorAll('#spd button');
+    function setRate(r) { rate = r; sb.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.r === r); }); try { localStorage.setItem('castleRate', r); } catch (e) {} }
+    sb.forEach(function (b) { b.addEventListener('click', function () { setRate(+b.dataset.r); if (cur >= 0) { var n = cur; stop(); play(n); } }); });
+    var sr = 1; try { sr = +localStorage.getItem('castleRate') || 1; } catch (e) {} setRate(sr);
+    TTS.getVoices(); window.addEventListener('pagehide', stop);
+  } else { document.querySelectorAll('.say').forEach(function (e) { e.style.display = 'none'; }); }
 
   var body = document.body, btns = document.querySelectorAll('.lang button');
   function set(l) {
