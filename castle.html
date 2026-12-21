@@ -90,12 +90,13 @@ td:first-child{width:36%;font-weight:700}
 .pose img{flex:none;height:auto}
 .pose p{margin:0;font-weight:700}
 .know{margin:14px 0}
-.know ul{padding-left:20px}
-.know summary{cursor:pointer;font-size:1.25em;font-weight:800;list-style:none;padding:6px 0}
-.know summary::-webkit-details-marker{display:none}
-.know summary:before{content:"▸ ";color:var(--spruce)}
-.know details[open] summary:before{content:"▾ "}
-.know .hint{font-size:.6em;font-weight:600;opacity:.7}
+.know ul,details.body ul,details.body ol{padding-left:22px}
+details.body .note{font-size:.85em;opacity:.75}
+details.body>summary{cursor:pointer;font-size:1.25em;font-weight:800;list-style:none;padding:6px 0}
+details.body>summary::-webkit-details-marker{display:none}
+details.body>summary:before{content:"▸ ";color:var(--spruce)}
+details.body[open]>summary:before{content:"▾ "}
+details.body .hint{font-size:.6em;font-weight:600;opacity:.7}
 .card[hidden],#home[hidden],.spd[hidden]{display:none}
 a.jump{color:var(--spruce);font-weight:700;text-decoration:none;border-bottom:2px dotted var(--spruce);cursor:pointer}
 a.jump:after{content:' 📷';font-size:.8em}
@@ -140,6 +141,76 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     </ul>
   </details></section>
   <div id="grid"></div>
+  <section class="card"><details class="body"><summary><span class="zh">城堡大事年表</span><span class="en">Castle timeline</span><span class="hint zh"> 点开 / 收起</span><span class="hint en"> tap to open / close</span></summary>
+    <ul class="zh">
+      <li><b>约880年</b>：普热米斯尔家族的博日沃伊大公创建城堡。</li>
+      <li><b>10世纪上半叶</b>：建了圣乔治教堂和圣维特教堂；城里的圣母教堂是第一座石头建筑。<b>973年</b>布拉格设主教区，圣乔治修道院创立。</li>
+      <li><b>1142年</b>：大火之后，圣乔治教堂重建成今天的罗马式样。<b>12世纪</b>索别斯拉夫大公建石头宫殿。</li>
+      <li><b>14世纪中叶</b>：查理四世把城堡变成皇帝的住所，<b>1344年</b>开始建哥特式大教堂。</li>
+      <li><b>1419年</b>起：胡斯战争，城堡空了几十年，渐渐破败。</li>
+      <li><b>1483年</b>以后：雅盖隆王朝回来，造了火药塔、白塔、达利博尔塔，里德建了弗拉迪斯拉夫大厅。</li>
+      <li><b>16世纪</b>：哈布斯堡家族建了皇家花园、夏宫、球场馆；<b>1541年</b>大火；鲁道夫二世定居城堡，建西班牙厅一带的北翼。</li>
+      <li><b>1618年</b>：掷出窗外事件，三十年战争开始。</li>
+      <li><b>18世纪下半叶</b>：最后一次大改建，成为今天看到的宫殿式外观。</li>
+      <li><b>1848年</b>：斐迪南五世退位后住进城堡。</li>
+      <li><b>1918年</b>：捷克斯洛伐克成立，城堡成为国家元首的官邸。<b>1920年</b>起普列兹尼克负责改造。<b>1929年</b>大教堂奉献。</li>
+      <li><b>1989年</b>以后：很多地方对游客开放。</li>
+    </ul>
+    <ul class="en">
+      <li><b>c. 880</b>: Prince Bořivoj of the Přemyslids founds the castle.</li>
+      <li><b>First half of the 10th c.</b>: St. George's and St. Vitus churches are founded; the Church of the Virgin Mary was the first walled building. <b>973</b>: the Prague bishopric and the St. George's convent.</li>
+      <li><b>1142</b>: after a fire, St. George's is rebuilt in the Romanesque form seen today. <b>12th c.</b>: Prince Soběslav's stone palace.</li>
+      <li><b>Mid-14th c.</b>: Charles IV makes it an imperial residence; the Gothic cathedral begins in <b>1344</b>.</li>
+      <li><b>From 1419</b>: the Hussite wars; the castle stands empty for decades and decays.</li>
+      <li><b>After 1483</b>: the Jagiellons return, building the Powder Tower, White Tower and Daliborka; Ried builds Vladislav Hall.</li>
+      <li><b>16th c.</b>: the Habsburgs add the Royal Garden, Summer Palace and Ball Game Hall; the <b>1541</b> fire; Rudolph II settles here and builds the north wing with the Spanish Hall.</li>
+      <li><b>1618</b>: the Defenestration of Prague begins the Thirty Years' War.</li>
+      <li><b>Second half of the 18th c.</b>: the last great rebuilding gives the castle its palace-like look.</li>
+      <li><b>1848</b>: Emperor Ferdinand V chooses the castle as his home after abdicating.</li>
+      <li><b>1918</b>: the castle becomes the seat of the head of state; <b>1920</b>: Plečnik begins his alterations; <b>1929</b>: the cathedral is consecrated.</li>
+      <li><b>After 1989</b>: many closed areas open to visitors.</li>
+    </ul>
+    <p class="note zh">年份来自布拉格城堡官网的历史介绍和各景点页面。</p><p class="note en">Dates come from the official hrad.cz history and sight pages.</p>
+  </details></section>
+  <section class="card"><details class="body"><summary><span class="zh">重要人物小词典</span><span class="en">Who's who</span><span class="hint zh"> 点开 / 收起</span><span class="hint en"> tap to open / close</span></summary>
+    <ul class="zh">
+      <li><b>博日沃伊</b>：约880年创建城堡的大公。</li>
+      <li><b>瓦茨拉夫（圣瓦茨拉夫）</b>：约925年建了圣维特圆形教堂，后来成为捷克的守护圣人，他的墓在大教堂的圣瓦茨拉夫礼拜堂。</li>
+      <li><b>查理四世</b>：14世纪的皇帝和波希米亚国王，把城堡改建成皇宫，1344年开始建大教堂。</li>
+      <li><b>彼得·帕尔勒</b>：德国建筑师，大教堂的主建筑师之一，建了圣坛、圣瓦茨拉夫礼拜堂、金门和南塔的下部；也建了诸圣教堂。</li>
+      <li><b>弗拉迪斯拉夫·雅盖隆 / 本尼迪克特·里德</b>：国王和他的建筑师，建了弗拉迪斯拉夫大厅和路德维希翼楼。</li>
+      <li><b>鲁道夫二世</b>：16世纪下半叶定居城堡的皇帝，北翼（今天的西班牙厅）是为他的收藏建的。</li>
+      <li><b>普列兹尼克</b>：斯洛文尼亚建筑师，1920年起改造城堡，设计了棱堡花园等。</li>
+    </ul>
+    <ul class="en">
+      <li><b>Bořivoj</b>: the prince who founded the castle around 880.</li>
+      <li><b>Wenceslas (St. Wenceslas)</b>: founded the Romanesque rotunda of St. Vitus around 925; later the patron saint of Bohemia. His tomb is in St. Wenceslas Chapel.</li>
+      <li><b>Charles IV</b>: 14th-century emperor and king of Bohemia; made the castle an imperial residence and began the cathedral in 1344.</li>
+      <li><b>Peter Parler</b>: German architect, a chief builder of the cathedral (chancel, St. Wenceslas Chapel, Golden Gate, lower South Tower) and of All Saints' Church.</li>
+      <li><b>Vladislav Jagiello / Benedikt Ried</b>: the king and his architect who built Vladislav Hall and the Ludvig Wing.</li>
+      <li><b>Rudolph II</b>: emperor who settled at the castle in the later 16th century; the north wing with today's Spanish Hall housed his collections.</li>
+      <li><b>Plečnik</b>: Slovene architect who altered the castle from 1920, including the Garden on the Bastion.</li>
+    </ul>
+  </details></section>
+  <section class="card"><details class="body"><summary><span class="zh">建议的参观顺序</span><span class="en">Suggested route</span><span class="hint zh"> 点开 / 收起</span><span class="hint en"> tap to open / close</span></summary>
+    <ol class="zh">
+      <li>城堡广场和正门（<b>12点前到</b>可以看换岗）</li>
+      <li>第一庭院 → 马蒂亚斯门 → 第二庭院（圣十字礼拜堂、水井）</li>
+      <li>第三庭院，看圣维特大教堂（要票）；想爬塔再看南塔</li>
+      <li>旧皇宫：弗拉迪斯拉夫大厅、骑士楼梯</li>
+      <li>圣乔治教堂，然后黄金巷</li>
+      <li>最后洛布科维茨宫（可选），从东门出去</li>
+    </ol>
+    <ol class="en">
+      <li>Castle Square and the main gate (<b>arrive before noon</b> for the guard ceremony)</li>
+      <li>First Courtyard → Matthias Gate → Second Courtyard (Chapel of the Holy Cross, the well)</li>
+      <li>Third Courtyard and St. Vitus Cathedral (ticket); the South Tower if you want to climb</li>
+      <li>Old Royal Palace: Vladislav Hall and the Riders' Staircase</li>
+      <li>St. George's Basilica, then Golden Lane</li>
+      <li>Lobkowicz Palace last (optional), then out by the east gate</li>
+    </ol>
+    <p class="note zh">这只是我们建议的顺序，不是官方路线；先后可以随时调整。</p><p class="note en">This order is our suggestion, not an official route; change it freely.</p>
+  </details></section>
   <section class="card"><div class="body">
     <h2><span class="zh">牌子上常见的字</span><span class="en">Words on signs</span></h2>
     <p class="zh">捷克语路牌和英文并排出现。认出这些词就不会迷路：</p>
@@ -285,7 +356,10 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
         ['教堂的西门（正门）是**青铜大门**，上面的浮雕讲述教堂的历史和圣瓦茨拉夫、圣阿达尔贝特的传说。参观者从西门进去。教堂南面朝向第三庭院的是“金门”，是以前举行仪式用的正式入口，因为门上有一幅金色的《最后的审判》马赛克而得名。', 'The **western main doors are bronze**, with reliefs of the cathedral\'s history and the legends of St. Wenceslas and St. Adalbert. Visitors enter through the western portal. The Golden Gate, facing the Third Courtyard, was the ceremonial entrance and is named for its golden mosaic of the Last Judgement.'],
         ['圣坛前面是**皇家陵墓**，下面是王室墓室。教堂的核心是**圣瓦茨拉夫礼拜堂：这里有圣瓦茨拉夫的墓**，墙壁镶着宝石，14世纪的《耶稣受难》壁画保存至今。礼拜堂西南角有一扇小门，通向存放捷克加冕珠宝的王冠室，据说那扇门有**七把锁**。', 'In front of the high altar is the **Royal Mausoleum**, with the royal crypt below. The heart of the church is the **St. Wenceslas Chapel: it holds the saint\'s tomb**, its walls are faced with precious stones and its 14th-century Passion paintings survive. A small door in the south-west corner leads to the Crown Chamber, where the Bohemian Coronation Jewels are kept. The door is said to have **seven locks**.'],
         ['教堂里还有**阿尔丰斯·穆夏**设计的彩色玻璃窗，他是捷克新艺术风格的代表画家，窗子在教堂中殿北侧，是20世纪二三十年代的作品。', 'There are also stained-glass windows by **Alfons Mucha**, the Czech Art Nouveau painter, in the north part of the nave, made in the 1920s–30s.'],
-        ['最高的塔是**南塔**，**接近100米高**。登塔和“西格蒙德”大钟的介绍，请看下一个景点。', 'The tallest tower is the **Great South Tower**, **nearly 100 m**. For the climb and the Zikmund bell, see the next stop.']],
+        ['最高的塔是**南塔**，**接近100米高**。登塔和“西格蒙德”大钟的介绍，请看下一个景点。', 'The tallest tower is the **Great South Tower**, **nearly 100 m**. For the climb and the Zikmund bell, see the next stop.'],
+        ['这座教堂是**同一个地点上的第三座圣维特教堂**：最早是约**925年**瓦茨拉夫大公建的罗马式圆形教堂，**1060年以后**改成有三个中殿、两座塔楼的长方形教堂，再后来才是**1344年**开始建的哥特式大教堂。', 'This is the **third church dedicated to St. Vitus on the same spot**: first the Romanesque rotunda founded by Prince Wenceslas around **925**, then, **after 1060**, a basilica with three naves and two steeples, and finally the Gothic cathedral begun in **1344**.'],
+        ['圣瓦茨拉夫礼拜堂里的**受难图壁画**和石头墙面是**14世纪**的原作；讲述圣瓦茨拉夫生平的壁画据说出自利托梅日采祭坛大师的工作室，年代是**1509年**。**加冕珠宝室**的门就在这座礼拜堂的**西南角**。', 'In St. Wenceslas Chapel the **Passion cycle** and the stone facing are original **14th-century** work. The scenes from St. Wenceslas\'s life are attributed to the workshop of the Master of the Litoměřice Altar and date to **1509**. The door to the **Crown Chamber**, which holds the Bohemian coronation jewels, is in the **south-west corner** of this chapel.'],
+        ['19世纪末，“**完成大教堂协会**”开始修复，用新哥特式补完了教堂。**1929年**举行了隆重的奉献礼。所以你看到的西面和主殿大部分是**近代**建的，而东面的圣坛部分是**14世纪**的老部分。', 'In the late 19th century the **Union for the Completion of the Cathedral** began repairs and finished the church in Neo-Gothic style. It was solemnly consecrated in **1929**. So the western part and main nave are largely **modern**, while the eastern chancel is the **14th-century** original.']],
       fun: [['第三庭院里那根高高的石柱，是普列兹尼克在改造城堡时竖起来的纪念碑，旁边有圣乔治屠龙的雕像。', 'The tall stone pillar in the Third Courtyard is a monument raised during Plečnik\'s remodelling, and a statue of St. George slaying the dragon stands nearby.'], ['找找看：穆夏的彩窗、圣瓦茨拉夫礼拜堂、金门。', 'Look for: the Mucha window, the St. Wenceslas Chapel, the Golden Gate.'], ['教堂里请安静，不要用闪光灯。', 'Keep quiet inside and no flash.'], ['**2023年10月起**，教堂的免费区域因施工关闭，进入**需要有城堡的参观券**。**12月有几天开放时间缩短**，请当天在官网确认。', '**Since October 2023** the free area has been closed for construction, so entry **needs a castle circuit ticket**. **Hours are limited on some December dates**. Check the official site on the day.']],
       src: ['vitus', 'wpv', 'hours'] },
 
@@ -311,7 +385,9 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
         ['**1483年以后，国王弗拉迪斯拉夫·雅盖隆**回到这里，开始了最后一次大规模改建。建筑师本尼迪克特·里德设计了弗拉迪斯拉夫大厅，把晚期哥特式和早期文艺复兴的元素结合在一起。它是当时欧洲最大的世俗拱顶大厅，天花板上是像网一样交织的肋拱。', '**After 1483 King Vladislav Jagiello** returned and began the last great rebuilding. The architect Benedikt Ried designed Vladislav Hall, mixing Late Gothic and early Renaissance. It was then the largest secular vaulted hall in Europe, under a ceiling of interlacing ribs.'],
         ['从16世纪起，大厅用来举行王室典礼、加冕庆典、宴会、骑士比武，甚至还有集市。大厅出口的“**骑士楼梯**”没有台阶，是一条宽缓的坡道，是为了让骑士能骑着马直接进大厅比武。现在，**捷克总统选举**也在这里举行。', 'From the 16th century the hall hosted royal ceremonies, coronation festivities, banquets, knights\' tournaments and even markets. The **Riders\' Staircase** at its exit is a wide ramp with a complex rib vault, built so that knights could ride in on horseback for jousting. Czech **presidential elections** have been held here.'],
         ['大厅旁边是邦议会厅，旁边的路易斯翼楼里是捷克办公厅（Bohemian Chancellery）。**1618年，两名皇帝派来的总督和一名书记官**，被愤怒的新教贵族从办公厅第二个房间的窗户扔了出去，掉进城堡的壕沟。这就是“**布拉格掷出窗外事件**”，它点燃了捷克等级会议的起义，是**三十年战争的第一场冲突**。', 'Next to the hall is the Diet Hall, and the Ludwig Wing holds the offices of the Bohemian Chancellery. In 1618 **two imperial governors and a scribe** were thrown out of a window in the Chancellery\'s second room into the castle ditch. This “Defenestration of Prague” began the uprising of the Czech Estates and was the **first conflict of the Thirty Years\' War** (1618–1648).'],
-        ['**1541年的大火**烧毁了邦议会厅和诸圣教堂的大部分，后来重建。18世纪建的特蕾莎翼楼，1993年改成了艺术展厅。大厅南墙有一个观景廊，可以看到城墙下的花园和布拉格城。', '**A fire in 1541** destroyed much of the Diet and All Saints\' Church, which were then rebuilt. The Theresian Wing, built in the 18th century, was turned into an exhibition space in 1993. The hall\'s south wall has an observation gallery overlooking the Garden on the Ramparts and Prague.']],
+        ['**1541年的大火**烧毁了邦议会厅和诸圣教堂的大部分，后来重建。18世纪建的特蕾莎翼楼，1993年改成了艺术展厅。大厅南墙有一个观景廊，可以看到城墙下的花园和布拉格城。', '**A fire in 1541** destroyed much of the Diet and All Saints\' Church, which were then rebuilt. The Theresian Wing, built in the 18th century, was turned into an exhibition space in 1993. The hall\'s south wall has an observation gallery overlooking the Garden on the Ramparts and Prague.'],
+        ['**1627年以后**，邦议会厅（Diet）就是按当时议会开会的方式布置的，今天的陈设能让人看到议员怎么开会。弗拉迪斯拉夫大厅从**16世纪**起用来举行加冕庆典、宴会、骑士比武，甚至还有**艺术品和奢侈品的集市**。', 'The **Diet** hall is furnished to show how the estates\' proceedings ran **after 1627**. From the **16th century**, Vladislav Hall was used for coronation festivities, banquets, knights\' tournaments and even **markets of art and luxury goods**.'],
+        ['旧文献说，彼得·帕尔勒建的**诸圣教堂**是仿照**巴黎圣礼拜堂**装饰的。**1541年大火**之后只剩下外墙，重建时把它向东延伸到弗拉迪斯拉夫大厅的正面，并用一道门和大厅连了起来。', 'Old sources say Peter Parler\'s **All Saints\' Church** was decorated in the manner of the **Sainte-Chapelle in Paris**. After the **1541 fire** only its outer walls stood; in the rebuilding it was extended to the façade of Vladislav Hall and joined to it by a portal.']],
       fun: [['找找看：大厅的拱顶、骑士楼梯、掷出窗外事件的那间办公厅（有说明牌）。', 'Look for: the vaulted ceiling, the Riders\' Staircase and the Chancellery room of the 1618 window (with an info plate).'], ['诸圣教堂只在宗教仪式期间开放。', 'All Saints\' Church is open only during services.'], ['需要城堡的参观券。', 'A castle circuit ticket is needed.']],
       src: ['palace', 'hist'] },
 
