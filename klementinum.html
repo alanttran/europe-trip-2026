@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>克莱门特学院巴洛克图书馆中文导览 · Klementinum library guide</title>
+<meta name="description" content="布拉格克莱门特学院（Klementinum）图文导览：巴洛克图书馆、子午线厅、天文塔。Klementinum walking guide in Mandarin and English, with photos.">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7fbff,#0f1c33);--ink:light-dark(#1d3a5a,#e8f3ff);--mut:light-dark(#4f6b8a,#a9c0dc);--line:light-dark(#cfe4f5,#27406a);--card:light-dark(#e9f4fd,#172a48);--spruce:#2b78bd;--red:#d6457c;--h1:light-dark(#9bd5f7,#1d3f73);--h2:light-dark(#d8eefc,#142a4f);--hink:light-dark(#17476e,#f1f8ff)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Nunito,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--spruce)}
+header{background:linear-gradient(180deg,var(--h1),var(--h2));color:var(--hink);padding:16px max(5vw,16px) 28px;text-align:center}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+header img{width:92px;height:auto;margin:6px auto 0;display:block}
+h1{margin:6px 0 2px;font-size:clamp(26px,7vw,36px);line-height:1.25}
+header p{margin:0;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:0 max(4vw,14px) 40px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.lang{display:flex;gap:6px;margin-bottom:6px}
+.lang button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:800;color:var(--ink);font-size:18px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:18px 0;overflow:hidden}
+.card .pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 35%;background:var(--line)}
+.card .pic.tall{aspect-ratio:16/11}
+.card .body{padding:14px 16px 18px}
+.num{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;margin-right:8px;font-size:18px}
+h2{margin:0 0 4px;font-size:24px;line-height:1.3}
+.sign{margin:6px 0 10px;padding:8px 10px;border-radius:12px;background:light-dark(#fff,#0f1c33);border:1px dashed var(--spruce);font-size:15px}
+.sign b{color:var(--red)}
+h3{margin:14px 0 4px;font-size:18px;color:var(--spruce)}
+p{margin:6px 0}
+ul{margin:4px 0;padding-left:22px}
+li{margin:4px 0}
+.en{color:var(--mut);font-size:15.5px}
+.zh{font-size:19px}
+body[data-l=zh] .en{display:none}
+body[data-l=en] .zh{display:none}
+body[data-l=both] .en{border-left:3px solid var(--line);padding-left:9px;margin-top:2px}
+body[data-l=en] .en,body[data-l=en] .sign{color:var(--ink);font-size:17px}
+.cap{font-size:12px;color:var(--mut);margin:6px 0 0}
+.cap a{color:inherit}
+.tl{list-style:none;padding:0;border-left:3px solid var(--spruce);margin:8px 0 0 8px}
+.tl li{padding:0 0 10px 14px;position:relative}
+.tl li:before{content:"";position:absolute;left:-9px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--red)}
+.tl b{display:block;color:var(--spruce)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:36%;font-weight:700}
+.alan{border-color:var(--red)}
+.say{display:flex;gap:8px;align-items:center;margin:8px 0}
+.say button{min-height:48px;padding:0 18px;border-radius:24px;border:0;background:var(--spruce);color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer}
+.say button[aria-pressed=true]{background:var(--red)}
+.spd{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:15px}
+.spd button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.spd button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}
+.nov{display:none;color:var(--red);font-size:15px;margin:4px 0}
+@media(prefers-reduced-motion:no-preference){.slides{scroll-behavior:smooth}}
+.car{position:relative;background:#000}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:none;width:100%;margin:0;scroll-snap-align:center;background:light-dark(#fff,#0f1c33)}
+.slides img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#111}
+.slides figcaption{padding:8px 14px 10px;font-size:15px;min-height:70px}
+.slides figcaption .cr{display:block;font-size:11.5px;color:var(--mut);margin-top:3px}
+.car button{position:absolute;top:calc((100% - 80px) / 2 - 22px);width:44px;height:44px;border-radius:22px;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:24px;cursor:pointer}
+.car .pv{left:6px}.car .nx{right:6px}
+.car .ct{position:absolute;top:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:10px;padding:2px 9px;font-size:13px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.tile{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.tile .tn{position:absolute;top:8px;left:8px;min-width:30px;height:30px;border-radius:15px;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
+.tile .tt{display:block;padding:8px 10px 10px;font-weight:800;line-height:1.3}
+.tile .zh{font-size:17px}
+.tile .en{font-size:14px}
+.back{display:block;padding:12px 16px;font-weight:800;font-size:18px;text-decoration:none;background:var(--card);border-bottom:1px solid var(--line)}
+.back.bottom{margin:18px -16px -18px;border-top:1px solid var(--line);border-bottom:0}
+.pose{display:flex;gap:10px;align-items:center;margin:10px 0;padding:8px 12px;border-radius:16px;background:light-dark(#fff,#0f1c33);border:1px solid var(--line)}
+.pose img{flex:none;height:auto}
+.pose p{margin:0;font-weight:700}
+.know{margin:14px 0}
+.know ul{padding-left:20px}
+.card[hidden],#home[hidden],.spd[hidden]{display:none}
+strong{font-weight:800;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
+</style>
+</head>
+<body data-l="zh">
+<header>
+  <div class="top"><a href="index.html">← <span class="zh">返回行程地图</span><span class="en"> Back to trip map</span></a></div>
+  <img src="img/c07.svg" alt="">
+  <h1><span class="zh">克莱门特学院图书馆中文导览</span><span class="en">Klementinum library guide</span></h1>
+  <p><span class="zh">参观前先看一遍，进去就知道每一处是什么</span><span class="en">Read it first, then you will know what each part is.</span></p>
+</header>
+<main>
+  <div class="bar">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="zh">中文</button>
+      <button type="button" data-set="both">中文 + English</button>
+      <button type="button" data-set="en">English</button>
+    </div>
+    <div class="spd zh" id="spd" hidden><span>语速：</span><button type="button" data-r="0.8">慢</button><button type="button" data-r="1">正常</button></div>
+  </div>
+  <div id="home">
+  <section class="card know"><div class="body">
+    <h2><span class="zh">出发前先知道</span><span class="en">Good to know</span></h2>
+    <img src="img/c21.svg" alt="" width="110" style="float:right;margin:0 0 6px 8px">
+    <ul class="zh">
+      <li><b>只能跟着导游参观，不能自己随便逛。</b>全程大约<b>45分钟</b>，每团最多25人，有英语场次。</li>
+      <li>路线：先看<b>巴洛克图书馆大厅</b>（只能在门口看，不能走进去），再到<b>子午线厅</b>，最后爬<b>天文塔</b>。</li>
+      <li>天文塔有<b>172级台阶</b>，<b>没有电梯</b>。累了就慢慢走，可以停下来休息，也可以只看下面的部分。</li>
+      <li>票要在<b>官方网站</b>上订时间场次，现场窗口不一定有票。老人（65岁以上）可以买优惠票，要带证件。</li>
+      <li>馆内拍照常常受限，进门前问一下导游，听工作人员的指示。</li>
+      <li>12月21日全天开放，大约早上8点到晚上9点。参观完可以顺着卡罗拉大街走到查理大桥，再去城堡。</li>
+      <li>下面点一张照片就能看那个部分的介绍。</li>
+    </ul>
+    <ul class="en">
+      <li><b>Guided tour only.</b> About <b>45 minutes</b>, up to 25 people, English tours available.</li>
+      <li>Route: the <b>Baroque Library Hall</b> (viewed from the doorway, you do not walk in), then the <b>Meridian Hall</b>, then the <b>Astronomical Tower</b>.</li>
+      <li>The tower has <b>172 steps</b> and <b>no lift</b>. Go slowly, rest when needed.</li>
+      <li>Book a timed slot on the <b>official website</b>; walk-up tickets are not guaranteed. Over-65s get a reduced ticket (bring ID).</li>
+      <li>Photos are often restricted inside. Ask the guide before the door and follow the staff.</li>
+      <li>Open all day on Dec 21, about 8 AM to 9 PM. After the tour, walk along Karlova street to the Charles Bridge, then on to the castle.</li>
+      <li>Tap any photo below to open that part.</li>
+    </ul>
+  </div></section>
+  <div id="grid"></div>
+  <section class="card"><div class="body">
+    <h2><span class="zh">牌子上常见的字</span><span class="en">Words on signs</span></h2>
+    <p class="zh">捷克语路牌和英文并排出现。认出这些词就不会迷路：</p>
+    <table id="signs"></table>
+    <h2 style="margin-top:18px"><span class="zh">给工作人员看的话</span><span class="en">Show this to staff</span></h2>
+    <p class="zh">指给对方看就可以：</p>
+    <table id="says"></table>
+  </div></section>
+  <section class="card alan"><div class="body">
+    <h2>For Alan (English only)</h2>
+    <ul style="font-size:15.5px">
+      <li><b>The library cannot be toured on your own.</b> Official Prague City Tourism page and klementinum.com: guided only, about 45 min, max 25 people. The Baroque Library Hall is viewed from the entrance (you do not enter). The tour then goes to the Meridian Hall and up the Astronomical Tower (172 steps, no lift, no barrier-free access). Plan for about an hour including the wait.</li>
+      <li><b>Tickets:</b> Prague City Tourism is the only official seller and says box-office purchase is not guaranteed; tours are limited. Dec 21 slots were released on Dec 7 for that week, so check the official eTickets page tonight for any slot and book it (adult 380 CZK, reduced 65+ 230 CZK). The first two morning tours (08:00 English, 08:30 Czech) are 50% off, though 8:00 is too early from the hotel. I could not see live availability.</li>
+      <li>Hours on the official page: daily 8:00–21:00; Dec 24 8:00–15:00, Dec 25 11:00–21:00, Dec 26 8:00–21:00.</li>
+      <li>From other sources and flagged by the source link: the library photography rule (not on the official page), the sunbeam-and-meridian explanation (general knowledge), the Charles Bridge details (Wikipedia) and the Nerudova and tram 22 route (general knowledge, check the stops when you arrive).</li>
+      <li>The Mirror Chapel is not on the standard tour (it is reached through the evening concerts).</li>
+      <li>Photos are from Wikimedia Commons (credits under each). Cinnamoroll art is from the Cute Dreamy Store bundle (free commercial license, not for resale as images).</li>
+    </ul>
+  </div></section>
+  </div>
+  <div id="cards"></div>
+</main>
+<footer>
+  <p><span id="credits"></span></p>
+</footer>
+<script>
+(function () {
+  // Stop data. z = Chinese, e = English. Photos are in img/klem/.
+  var SRC = {"pct": ["Prague City Tourism: Astronomical Tower and Baroque Library", "https://prague.eu/en/objevujte/the-clementinum-astronomical-tower-and-baroque-library/"], "kl": ["klementinum.com", "https://www.klementinum.com/en/"], "wpk": ["Wikipedia: Clementinum", "https://en.wikipedia.org/wiki/Clementinum"], "wpb": ["Wikipedia: Charles Bridge", "https://en.wikipedia.org/wiki/Charles_Bridge"], "pg": ["PragueGo: Klementinum guide", "https://www.praguego.com/attractions/clementinum"]};
+  var GAL = {"ov": [["ov_1", "常春藤覆盖的葡萄庭院 / The ivy-covered courtyard", "", "Klementinum, Révové nádvoří 04 (Zuzana Homolka Fedorová, CC BY-SA 4.0)"]], "tk": [], "lb": [["lb_1", "大厅的天花板和回廊 / Ceiling and gallery", "", "Clementinum Baroque library hall, ceiling and gallery (Punteador, CC BY-SA 4.0)"], ["lb_2", "书架和一座地球仪 / Bookcases and a globe", "", "Clementinum Baroque library hall, bookcases and a globe (Punteador, CC BY-SA 4.0)"], ["lb_3", "天花板壁画 / The ceiling fresco", "", "Klementinum, Barokní knihovní sál - stropní freska (Skot, CC BY-SA 4.0)"]], "md": [["md_1", "子午线厅里的旧仪器 / Old instruments in the Meridian Hall", "", "Praha, Klementinum, Meridiánová síň 03 (Palickap, CC BY-SA 4.0)"], ["md_2", "通往塔顶的楼梯 / The stairs up the tower", "", "Meridiánová síň, Klementinum (Skot, CC BY-SA 4.0)"]], "tw": [["tw_1", "从塔上向西看查理大桥 / West from the tower toward the Charles Bridge", "", "Praha - Klementinum - Astronomical Tower - View West towards Charles' Bridge (Txllxt TxllxT, CC BY-SA 4.0)"], ["tw_2", "塔顶的阿特拉斯雕像 / The Atlas statue on top", "", "Socha Atlanta, Klementinum, Matyáš Bernard Braun 01 (Skot, CC BY-SA 4.0)"]], "cb": [["cb_1", "桥上的雕像和老城桥塔 / Statues and the Old Town Bridge Tower", "", "Praha, Karlův most, 2021 (19) (Draceane, CC BY-SA 4.0)"], ["cb_2", "桥上看城堡的方向 / Toward the castle from the bridge", "", "Praha, Karlův most, 2021 (26) (Draceane, CC BY-SA 4.0)"]]};
+  var S = [
+ {
+  "id": "ov",
+  "img": "ov_0",
+  "imgs": "Klementinum (from Mariánské náměstí) (Linda.jansova, CC BY-SA 4.0)",
+  "alt": "从玛丽亚广场看克莱门特学院 / The Klementinum from Mariánské náměstí",
+  "pose": [
+   "10",
+   "先认一认，再进去！",
+   "Have a look first, then go in!"
+  ],
+  "zn": "克莱门特学院总览",
+  "cz": "Klementinum",
+  "en": "The Klementinum",
+  "sign": "Klementinum",
+  "look": [
+   "一大片黄色的老建筑，围着几个院子，中间冒出一座带圆顶的塔，那就是天文塔。",
+   "A huge block of old yellow buildings around several courtyards, with one domed tower rising from the middle: the Astronomical Tower."
+  ],
+  "hist": [
+   [
+    "克莱门特学院（Klementinum）是**布拉格第二大的建筑群**，面积约**2万平方米**，仅次于布拉格城堡。",
+    "The Klementinum is **the second-largest building complex in Prague**, about **20,000 square metres**, after Prague Castle."
+   ],
+   [
+    "这里在**11世纪**就有一座圣克莱门特小教堂。**1556年**，耶稣会把这里改建成学院，建筑群的名字就来自那座旧教堂。",
+    "A chapel of **St. Clement** stood here in the **11th century**. In **1556** the Jesuits turned the site into a college, and the complex took its name from the old church."
+   ],
+   [
+    "学院里有教室、图书馆和天文台。**1775年**起，这里开始**连续记录天气**，这是捷克地区最早的气象记录，一直持续到今天。",
+    "The college had classrooms, a library and an observatory. Since **1775** the weather has been **recorded here without a break**, the oldest weather record in the Czech lands, still running today."
+   ],
+   [
+    "**1781年**这里成为国家图书馆的所在地（1782年起国家图书馆开始收藏全国出版物）。官方介绍说，**莫扎特曾在这里演奏，爱因斯坦曾在这里讲课**。",
+    "In **1781** the National Library was founded here (from 1782 it received a copy of everything printed). The official page says **Mozart played here and Einstein lectured here**."
+   ]
+  ],
+  "time": [
+   [
+    "11世纪",
+    "11th c.",
+    "这里有圣克莱门特小教堂",
+    "A chapel of St. Clement stands here"
+   ],
+   [
+    "1556年",
+    "1556",
+    "耶稣会在这里建学院",
+    "The Jesuits begin their college"
+   ],
+   [
+    "1709–1726年",
+    "1709–1726",
+    "巴洛克时期的主要扩建，包括图书馆",
+    "Main Baroque building phase, including the library"
+   ],
+   [
+    "1775年",
+    "1775",
+    "开始连续记录天气",
+    "Regular weather records begin"
+   ],
+   [
+    "1781年",
+    "1781",
+    "国家图书馆在这里成立",
+    "The National Library is founded here"
+   ]
+  ],
+  "fun": [
+   [
+    "参观的入口在**玛丽亚广场5号**（Mariánské náměstí 5），另一个入口在**卡罗拉大街1号**（Karlova 1），靠近查理大桥。",
+    "Entrances: **Mariánské náměstí 5** and **Karlova 1** (the one nearer the Charles Bridge)."
+   ]
+  ],
+  "src": [
+   "pct",
+   "wpk",
+   "kl"
+  ]
+ },
+ {
+  "id": "tk",
+  "img": "tk_0",
+  "imgs": "Mariánské náměstí 5, Klementinum (ŠJů (cs:ŠJů), CC BY-SA 3.0)",
+  "alt": "玛丽亚广场5号的入口 / The entrance at Mariánské náměstí 5",
+  "pose": [
+   "12",
+   "要先拿到票哦！",
+   "Get the tickets first!"
+  ],
+  "zn": "买票和导游团",
+  "cz": "Vstupenky · prohlídka s průvodcem",
+  "en": "Tickets and the guided tour",
+  "sign": "Vstupenky / Tickets",
+  "look": [
+   "入口是一扇大门，旁边有标志和售票的指示。进门后在院子里等导游喊名字。",
+   "A large doorway with signs. After the gate, wait in the courtyard until the guide calls your slot."
+  ],
+  "hist": [
+   [
+    "参观**只能跟导游团**，不能自己随便逛。每团**最多25人**，大约**45分钟**，有英语场次。官方说明：参观**没有无障碍通道**，参观风险自负。",
+    "Visits are **guided only**, **up to 25 people**, about **45 minutes**, with English tours. The official page says there is **no barrier-free access** and visits are at your own risk."
+   ],
+   [
+    "**票价：**成人380捷克克朗，**65岁以上和6到15岁是230克朗**，16到26岁是300克朗，5岁以下免费。官方说，每天最早的两场（上午8点英语场、8点半捷克语场）**半价**，但12月25日不适用。",
+    "**Prices:** adults 380 CZK; **over 65 and ages 6–15 pay 230 CZK**; ages 16–26 pay 300 CZK; under 5 free. The first two morning tours (8:00 English, 8:30 Czech) are **half price**, not valid on Dec 25."
+   ],
+   [
+    "**买票：**布拉格旅游局是官方唯一的售票方，建议在官网提前订时间场次。官方说**现场窗口不保证有票**，而且每个场次名额有限，旺季常常卖完。",
+    "**Booking:** Prague City Tourism is the only official seller and you should book a timed slot on its website. The official page says **box-office sales are not guaranteed**, and slots are limited and often sell out."
+   ]
+  ],
+  "fun": [
+   [
+    "如果当天买不到票，可以问窗口有没有退票，或者改去别的景点，晚点再回来。",
+    "If you cannot get a ticket, ask the window about returns, or go to the next stop and try again later."
+   ],
+   [
+    "**12月24日**只开到下午3点，**25日**中午11点才开门。",
+    "**Dec 24** closes at 3 PM and **Dec 25** opens at 11 AM."
+   ]
+  ],
+  "src": [
+   "pct",
+   "kl",
+   "pg"
+  ]
+ },
+ {
+  "id": "lb",
+  "img": "lb_0",
+  "imgs": "Clementinum Baroque Library Hall (Skot, CC BY-SA 4.0)",
+  "alt": "巴洛克图书馆大厅 / The Baroque Library Hall",
+  "pose": [
+   "14",
+   "好多好多书，小声一点。",
+   "So many books. Quiet voices."
+  ],
+  "zn": "巴洛克图书馆大厅",
+  "cz": "Barokní knihovní sál",
+  "en": "The Baroque Library Hall",
+  "sign": "Barokní knihovní sál / Baroque Library Hall",
+  "look": [
+   "一个又长又窄的大厅，两边是深色木书架和回廊，天花板上是彩色壁画，地上摆着古老的地球仪。",
+   "A long, narrow hall with dark wooden shelves and a gallery on both sides, painted ceilings and old globes on the floor."
+  ],
+  "hist": [
+   [
+    "这个大厅是**1722年**由建筑师**基利安·伊格纳茨·迪恩岑霍费尔**（Kilián Ignác Dientzenhofer）建成的，是克莱门特学院里最华丽的地方，属于**耶稣会学院图书馆**。",
+    "The hall was built in **1722** by the architect **Kilián Ignác Dientzenhofer** and is the most splendid room in the Klementinum, the **Jesuit college library**."
+   ],
+   [
+    "官方介绍说，这里收藏**大约2.7万册旧印刷品**，其中有天文学家开普勒的著作。",
+    "The official page says it holds **about 27,000 old printed works**, including writings of the astronomer Kepler."
+   ],
+   [
+    "天花板上有画家**扬·希布尔**（Jan Hiebl）的壁画。",
+    "The ceiling carries paintings by **Jan Hiebl**."
+   ],
+   [
+    "**请注意：**游客**不能走进大厅**，只能在入口处隔着栏杆看。所以靠近门口、挑一个好角度很重要。",
+    "**Please note:** visitors **do not enter the hall**. You look in from the doorway behind a barrier, so find a good spot near the door."
+   ]
+  ],
+  "fun": [
+   [
+    "这里是整个行程的第一站，**拍照常常受限**，先问导游能不能拍。",
+    "This is the first stop on the tour. **Photos are often restricted**, so ask the guide first."
+   ],
+   [
+    "大厅里的书是整个国家图书馆藏书的一小部分，国家图书馆在这里总共有数百万件藏品（官方：**超过600万件**，来自旅游网站，仅作参考）。",
+    "The hall is only a small part of the National Library, which holds millions of items (a tourism site says **over six million**, for reference only)."
+   ]
+  ],
+  "src": [
+   "pct",
+   "wpk",
+   "pg"
+  ]
+ },
+ {
+  "id": "md",
+  "img": "md_0",
+  "imgs": "Praha, Klementinum, Meridiánová síň 01 (Palickap, CC BY-SA 4.0)",
+  "alt": "子午线厅 / The Meridian Hall",
+  "pose": [
+   "16",
+   "这里是量太阳的地方。",
+   "This is where they measured the sun."
+  ],
+  "zn": "子午线厅",
+  "cz": "Meridiánová síň",
+  "en": "The Meridian Hall",
+  "sign": "Meridiánová síň / Meridian Hall",
+  "look": [
+   "塔里二楼的一间白墙房间，有旧仪器和玻璃柜，墙上有两幅原来的壁画象限仪。",
+   "A white room on the second floor of the tower with old instruments in glass cases and two original wall-painted quadrants."
+  ],
+  "hist": [
+   [
+    "子午线厅在**天文塔的二楼**，是学院天文学家测量太阳和时间的地方。官方说明里提到，这里还保存着**两幅原来的墙上象限仪壁画**。",
+    "The Meridian Hall is on the **second floor of the Astronomical Tower**, where the college astronomers measured the sun and time. The official page mentions **two original mural quadrants** on the wall."
+   ],
+   [
+    "阳光会从墙上的小孔照进来，落在地板的子午线上，用它来确定**正午**。在**1842年到1928年**之间，布拉格的正午就是从这座塔宣布的。",
+    "Sunlight enters through a small opening and falls on the meridian line, which fixes **noon**. From **1842 to 1928** the tower announced noon for Prague."
+   ],
+   [
+    "导游会在这里停一下，讲仪器的用法。",
+    "The guide pauses here to explain the instruments."
+   ]
+  ],
+  "fun": [
+   [
+    "这一站很短。接下来就是爬塔的部分，台阶比较窄，扶好扶手。",
+    "This stop is short. Next is the climb, with narrow steps, so use the handrail."
+   ]
+  ],
+  "src": [
+   "pct",
+   "pg"
+  ]
+ },
+ {
+  "id": "tw",
+  "img": "tw_0",
+  "imgs": "Astronomická věž (Klementinum) od SV (Skot, CC BY-SA 4.0)",
+  "alt": "天文塔 / The Astronomical Tower",
+  "pose": [
+   "18",
+   "爬上去，看整个布拉格！",
+   "Climb up and see all of Prague!"
+  ],
+  "zn": "天文塔",
+  "cz": "Astronomická věž",
+  "en": "The Astronomical Tower",
+  "sign": "Astronomická věž / Astronomical Tower",
+  "look": [
+   "一座带绿色圆顶的塔，塔顶有一座托着地球的雕像，那是阿特拉斯。",
+   "A tower with a green dome, and on top a statue holding up the globe: Atlas."
+  ],
+  "hist": [
+   [
+    "天文塔**高68米**，官方说**一共172级台阶**可以走到**52米高的观景阳台**，**没有电梯**。这是整个参观的**重点**。",
+    "The tower is **68 m high**. The official page says **172 steps** lead to the **balcony at 52 m**, with **no lift**. It is the **highlight** of the tour."
+   ],
+   [
+    "塔里有**历史上的天文仪器**，还有一个**气象展厅**。从1775年起，这里就一直在记录天气。",
+    "Inside are **historical astronomical instruments** and a **meteorological gallery**. Weather has been recorded here since 1775."
+   ],
+   [
+    "塔顶的**阿特拉斯**雕像守望着这座城市大约**300年**了。",
+    "The **Atlas** statue on top has watched over the city for about **300 years**."
+   ],
+   [
+    "从阳台上可以360度看布拉格：红色屋顶、查理大桥、河对岸的城堡。",
+    "From the balcony you get a 360-degree view of Prague: red roofs, the Charles Bridge and the castle across the river."
+   ]
+  ],
+  "fun": [
+   [
+    "**冬天阳台上风大又冷**，请戴好帽子和围巾，手套不要掉。",
+    "**It is cold and windy on the balcony in winter.** Wear a hat, scarf and gloves."
+   ],
+   [
+    "如果不想爬，可以和导游说一声，在下面等大家。台阶窄，走得慢没关系。",
+    "If you would rather not climb, tell the guide and wait below. The steps are narrow, so take your time."
+   ]
+  ],
+  "src": [
+   "pct",
+   "pg"
+  ]
+ },
+ {
+  "id": "cb",
+  "img": "cb_0",
+  "imgs": "Praha, Karlův most, 2021 (11) (Draceane, CC BY-SA 4.0)",
+  "alt": "雪后的查理大桥 / The Charles Bridge after snow",
+  "pose": [
+   "20",
+   "走过桥，再上山去城堡！",
+   "Over the bridge, then uphill to the castle!"
+  ],
+  "zn": "走去城堡：查理大桥",
+  "cz": "Karlův most",
+  "en": "On to the castle: the Charles Bridge",
+  "sign": "Karlův most / Charles Bridge",
+  "look": [
+   "一座长长的石桥，两边立着深色的圣人雕像。从桥上能看到对岸山坡上的城堡。",
+   "A long stone bridge lined with dark statues of saints. From it you can see the castle on the hill across the river."
+  ],
+  "hist": [
+   [
+    "查理大桥是**查理四世**在**1357年**开始建造的。传说他**在1357年7月9日清晨5点31分**亲手放下了第一块石头。",
+    "The Charles Bridge was started by **Charles IV** in **1357**. Legend says he laid the first stone himself at **5:31 AM on 9 July 1357**."
+   ],
+   [
+    "桥**长约516米**，宽约**9.5米**，上面有**30座**巴洛克风格的雕像和雕塑群，大部分建于**1683到1714年**之间。现在看到的是**复制品**，1965年起原作被移到了博物馆。",
+    "The bridge is **about 516 m long** and **9.5 m wide** with **30 statues and statue groups**, most of them Baroque and erected between **1683 and 1714**. What you see now are **replicas**, as the originals moved to a museum from 1965."
+   ],
+   [
+    "桥**从1965到1978年修复之后只许行人通过**，不再通车。桥原来叫“石桥”，**1870年起**才叫“查理大桥”。",
+    "Since the **1965–1978 repair the bridge has been pedestrian only**. It was first called the Stone Bridge and has been the Charles Bridge **since 1870**."
+   ],
+   [
+    "**从克莱门特学院走到城堡的路线：**从**卡罗拉大街1号**出来，走几分钟到桥头，过桥（大约10分钟），到了小城区后沿着**内鲁多瓦街**（Nerudova）往上走。全程大约**2公里**，慢慢走加拍照大约**40到50分钟**。",
+    "**Route from the Klementinum to the castle:** leave by **Karlova 1**, a few minutes to the bridge, cross it (about 10 minutes), then climb **Nerudova street** in Malá Strana. About **2 km**, around **40 to 50 minutes** with photos."
+   ],
+   [
+    "**内鲁多瓦街比较陡。**不想爬坡的话，可以在小城区广场（Malostranské náměstí）叫车，或者搭22路电车到城堡，那附近要看好包。",
+    "**Nerudova is steep.** To skip the hill, take a Bolt from Malostranské náměstí, or tram 22 up to the castle (watch your bag on that tram)."
+   ]
+  ],
+  "fun": [
+   [
+    "桥上有街头艺人和小摊，人多，请把包放在身前。",
+    "There are buskers and stalls on the bridge. It is crowded, so keep bags in front of you."
+   ],
+   [
+    "小城区广场边上就是**U Mecenáše**餐厅，晚上我们要在这里吃饭。",
+    "The **U Mecenáše** restaurant is on Malostranské náměstí, where we eat tonight."
+   ]
+  ],
+  "src": [
+   "wpb",
+   "pct"
+  ]
+ }
+];
+  var SIGNS = [["Vstup / Entrance", "入口"], ["Východ / Exit", "出口"], ["Vstupenky / Tickets", "门票"], ["WC / Toalety", "洗手间"], ["Zavřeno / Closed", "关门"], ["Otevřeno / Open", "开门"], ["Zákaz focení / No photos", "禁止拍照"], ["Pozor schody / Mind the steps", "小心台阶"], ["Knihovna / Library", "图书馆"], ["Věž / Tower", "塔"]];
+  var SAYS = [["洗手间在哪里？", "Kde jsou toalety?", "Where are the toilets?"], ["我们有一个时间场次的票。", "Máme lístky na prohlídku.", "We have tickets for a tour."], ["这里可以拍照吗？", "Můžeme tady fotit?", "May we take photos here?"], ["老人票，65岁以上。", "Seniorská vstupenka, nad 65 let.", "Senior ticket, over 65."], ["谢谢！", "Děkuji!", "Thank you!"], ["你好", "Dobrý den", "Hello"]];
+
+  function F(t) { return t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+  function carousel(s) {
+    var sl = [[s.img, s.alt, s.alt, s.imgs]];
+    if (s.img2) sl.push([s.img2, s.alt2, s.alt2, s.imgs2]);
+    (GAL[s.id] || []).forEach(function (g) { sl.push(g); });
+    return '<div class="car" data-n="' + sl.length + '"><div class="slides">' + sl.map(function (g, i) {
+      var cap = g[1].split(' / ');
+      return '<figure><img ' + (i ? 'loading="lazy" ' : '') + 'src="img/klem/' + g[0] + '.jpg" alt="' + g[1] + '"><figcaption><b class="zh">' + cap[0] + '</b><b class="en">' + (cap[1] || cap[0]) + '</b><span class="cr">' + g[3] + '</span></figcaption></figure>'; }).join('') + '</div>' +
+      (sl.length > 1 ? '<button type="button" class="pv" aria-label="previous">‹</button><button type="button" class="nx" aria-label="next">›</button><span class="ct">1 / ' + sl.length + '</span>' : '') + '</div>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.car button'); if (!b) return;
+    var sl = b.parentNode.querySelector('.slides'); sl.scrollBy({ left: (b.className === 'nx' ? 1 : -1) * sl.clientWidth });
+  });
+  document.addEventListener('scroll', function (e) {
+    var sl = e.target; if (!sl.classList || !sl.classList.contains('slides')) return;
+    var ct = sl.parentNode.querySelector('.ct'); if (ct) ct.textContent = (Math.round(sl.scrollLeft / sl.clientWidth) + 1) + ' / ' + sl.parentNode.dataset.n;
+  }, true);
+  var cards = document.getElementById('cards'), grid = document.getElementById('grid');
+  var h = '', g = '';
+  S.forEach(function (s, n) {
+    var tl = '';
+    if (s.time) tl = '<h3><span class="zh">时间线</span><span class="en">Timeline</span></h3><ul class="tl">' + s.time.map(function (t) {
+      return '<li><b><span class="zh">' + t[0] + '</span><span class="en">' + t[1] + '</span></b><span class="zh">' + t[2] + '</span><span class="en">' + t[3] + '</span></li>'; }).join('') + '</ul>';
+    g += '<a class="tile" href="#' + s.id + '"><img loading="lazy" src="img/klem/' + s.img + '.jpg" alt=""><span class="tn">' + (n || '★') + '</span><span class="tt"><span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></span></a>';
+    h += '<section class="card" id="' + s.id + '" hidden><a class="back" href="#home">← <span class="zh">返回所有景点</span><span class="en">All stops</span></a>' +
+      carousel(s) +
+      '<div class="body"><h2><span class="num">' + (n || '★') + '</span><span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></h2>' +
+      '<div class="say zh"><button type="button" data-say="' + n + '" aria-pressed="false">▶ 听讲解</button></div><p class="nov zh">这个手机没有中文语音，请在手机设置里下载中文语音。</p>' +
+      '<div class="pose"><img src="img/c' + s.pose[0] + '.svg" alt="" width="84"><p><span class="zh">' + s.pose[1] + '</span><span class="en">' + s.pose[2] + '</span></p></div>' +
+      '<div class="sign"><span class="zh">牌子上写着：</span><span class="en">The sign says: </span><b>' + s.sign + '</b></div>' +
+      '<h3><span class="zh">怎么认出来</span><span class="en">How to recognise it</span></h3><p class="zh">' + F(s.look[0]) + '</p><p class="en">' + F(s.look[1]) + '</p>' +
+      '<h3><span class="zh">历史故事</span><span class="en">History</span></h3>' +
+      s.hist.map(function (p) { return '<p class="zh">' + F(p[0]) + '</p><p class="en">' + F(p[1]) + '</p>'; }).join('') + tl +
+      (s.fun ? '<h3><span class="zh">参观提示和小知识</span><span class="en">Tips and extras</span></h3><ul>' + s.fun.map(function (p) { return '<li><span class="zh">' + F(p[0]) + '</span><span class="en">' + F(p[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
+      '<p class="cap">' + s.imgs + (s.imgs2 ? ' · ' + s.imgs2 : '') + '</p>' +
+      '<p class="cap">Sources: ' + s.src.map(function (k) { return '<a href="' + SRC[k][1] + '" target="_blank" rel="noopener">' + SRC[k][0] + '</a>'; }).join(' · ') + '</p>' +
+      '<a class="back bottom" href="#home">← <span class="zh">返回所有景点</span><span class="en">All stops</span></a></div></section>';
+  });
+  cards.innerHTML = h; grid.innerHTML = g;
+  function view() {
+    var id = (location.hash || '#home').slice(1), found = S.some(function (x) { return x.id === id; });
+    if (typeof stop === 'function') stop();
+    document.getElementById('home').hidden = found;
+    Array.prototype.forEach.call(cards.children, function (c) { c.hidden = c.id !== id; });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', view);
+  document.getElementById('signs').innerHTML = SIGNS.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="zh">' + r[1] + '</td></tr>'; }).join('');
+  document.getElementById('says').innerHTML = SAYS.map(function (r) { return '<tr><td class="zh">' + r[0] + '</td><td><b>' + r[1] + '</b><br><span class="en">' + r[2] + '</span></td></tr>'; }).join('');
+  document.getElementById('credits').parentNode.innerHTML = '<span class="zh">照片来自维基共享资源 (Wikimedia Commons)，作者和授权见每张照片下方。小肉桂插图来自 Cute Dreamy Store。</span><span class="en">Photos from Wikimedia Commons; credits under each photo. Cinnamoroll clipart from Cute Dreamy Store.</span>';
+
+  // Chinese voiceover: the phone's own text-to-speech (no audio files, works offline once a Chinese voice is installed).
+  var TTS = 'speechSynthesis' in window ? window.speechSynthesis : null, rate = 1, cur = -1;
+  function zvoice() { var v = TTS.getVoices(); return v.filter(function (x) { return /^zh[-_]CN|^zh_CN|cmn/i.test(x.lang); })[0] || v.filter(function (x) { return /^zh/i.test(x.lang); })[0]; }
+  function script(s) {
+    var t = [s.zn];
+    t.push(s.look[0]);
+    s.hist.forEach(function (p) { t.push(p[0]); });
+    if (s.time) s.time.forEach(function (x) { t.push(x[0] + '，' + x[2]); });
+    if (s.fun) s.fun.forEach(function (x) { t.push(x[0]); });
+    return t.join('。 ').replace(/\*\*/g, '').replace(/。。/g, '。').replace(/\(Mucha\)|（Mucha）/g, '').replace(/[“”]/g, '');
+  }
+  function chunks(txt) { return (txt.match(/[^。！？]+[。！？]?/g) || []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function setBtn(n, on) { var b = document.querySelector('[data-say="' + n + '"]'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '■ 停止' : '▶ 听讲解'; } }
+  function stop() { if (!TTS) return; TTS.cancel(); if (cur >= 0) setBtn(cur, false); cur = -1; }
+  function play(n) {
+    var v = zvoice();
+    var nov = document.querySelectorAll('.nov');
+    if (!v && TTS.getVoices().length) { nov[n].style.display = 'block'; }
+    var was = cur; stop(); if (was === n) return;
+    cur = n; setBtn(n, true);
+    var parts = chunks(script(S[n])), i = 0;
+    parts.forEach(function (c, k) {
+      var u = new SpeechSynthesisUtterance(c); u.lang = 'zh-CN'; if (v) u.voice = v; u.rate = rate;
+      u.onend = function () { if (k === parts.length - 1 && cur === n) { setBtn(n, false); cur = -1; } };
+      TTS.speak(u);
+    });
+  }
+  if (TTS) {
+    document.getElementById('spd').hidden = false;
+    document.querySelectorAll('[data-say]').forEach(function (b) { b.addEventListener('click', function () { play(+b.dataset.say); }); });
+    var sb = document.querySelectorAll('#spd button');
+    function setRate(r) { rate = r; sb.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.r === r); }); try { localStorage.setItem('castleRate', r); } catch (e) {} }
+    sb.forEach(function (b) { b.addEventListener('click', function () { setRate(+b.dataset.r); if (cur >= 0) { var n = cur; stop(); play(n); } }); });
+    var sr = 1; try { sr = +localStorage.getItem('castleRate') || 1; } catch (e) {} setRate(sr);
+    TTS.getVoices(); window.addEventListener('pagehide', stop);
+  } else { document.querySelectorAll('.say').forEach(function (e) { e.style.display = 'none'; }); }
+
+  var body = document.body, btns = document.querySelectorAll('.lang button');
+  function set(l) {
+    body.dataset.l = l; document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
+    try { localStorage.setItem('castleLang', l); } catch (e) {}
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
+  var l = 'zh'; try { l = localStorage.getItem('castleLang') || 'zh'; } catch (e) {}
+  set(l); view();
+})();
+</script>
+</body>
+</html>
