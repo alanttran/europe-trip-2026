@@ -59,6 +59,9 @@ td:first-child{width:36%;font-weight:700}
 .say{display:flex;gap:8px;align-items:center;margin:8px 0}
 .say button{min-height:48px;padding:0 18px;border-radius:24px;border:0;background:var(--spruce);color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer}
 .say button[aria-pressed=true]{background:var(--red)}
+.say .seek{flex:1;min-width:0;height:32px;accent-color:var(--spruce)}
+.say .pos{font-size:14px;min-width:3.6em;text-align:right;opacity:.75}
+.say{flex-wrap:wrap}
 .spd{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:15px}
 .spd button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
 .spd button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}
@@ -470,7 +473,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     h += '<section class="card" id="' + s.id + '" hidden><a class="back" href="#home">← <span class="zh">返回所有景点</span><span class="en">All stops</span></a>' +
       carousel(s) +
       '<div class="body"><h2><span class="num">' + (n || '★') + '</span><span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></h2>' +
-      '<div class="say zh"><button type="button" data-say="' + n + '" aria-pressed="false">▶ 听讲解</button></div><p class="nov zh">这个手机没有中文语音，请在手机设置里下载中文语音。</p>' +
+      '<div class="say zh"><button type="button" data-say="' + n + '" aria-pressed="false">▶ 听讲解</button><input type="range" class="seek" data-seek="' + n + '" min="0" max="0" value="0" step="1" aria-label="进度 / progress"><span class="pos" data-pos="' + n + '"></span></div><p class="nov zh">这个手机没有中文语音，请在手机设置里下载中文语音。</p>' +
       '<div class="pose"><img src="img/c' + s.pose[0] + '.svg" alt="" width="84"><p><span class="zh">' + s.pose[1] + '</span><span class="en">' + s.pose[2] + '</span></p></div>' +
       '<div class="sign"><span class="zh">牌子上写着：</span><span class="en">The sign says: </span><b>' + s.sign + '</b></div>' +
       '<h3><span class="zh">怎么认出来</span><span class="en">How to recognise it</span></h3><p class="zh">' + F(s.look[0]) + '</p><p class="en">' + F(s.look[1]) + '</p>' +
@@ -507,26 +510,37 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   }
   function chunks(txt) { return (txt.match(/[^。！？]+[。！？]?/g) || []).map(function (x) { return x.trim(); }).filter(Boolean); }
   function setBtn(n, on) { var b = document.querySelector('[data-say="' + n + '"]'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '■ 停止' : '▶ 听讲解'; } }
-  function stop() { if (!TTS) return; TTS.cancel(); if (cur >= 0) setBtn(cur, false); cur = -1; }
-  function play(n) {
+  var gen = 0;
+  function seekEl(n) { return document.querySelector('[data-seek="' + n + '"]'); }
+  function posLab(n, k, N) { var l = document.querySelector('[data-pos="' + n + '"]'); if (l) l.textContent = (k + 1) + ' / ' + N; }
+  function stop() { if (!TTS) return; gen++; TTS.cancel(); if (cur >= 0) setBtn(cur, false); cur = -1; }
+  function play(n, from) {
     var v = zvoice();
     var nov = document.querySelectorAll('.nov');
     if (!v && TTS.getVoices().length) { nov[n].style.display = 'block'; }
-    var was = cur; stop(); if (was === n) return;
-    cur = n; setBtn(n, true);
-    var parts = chunks(script(S[n])), i = 0;
+    var was = cur; stop(); if (was === n && from == null) return;
+    var sk = seekEl(n), parts = chunks(script(S[n])), N = parts.length, my = gen;
+    if (from == null) { from = +sk.value || 0; if (from >= N - 1) from = 0; }
+    cur = n; setBtn(n, true); sk.max = N - 1; sk.value = from; posLab(n, from, N);
     parts.forEach(function (c, k) {
+      if (k < from) return;
       var u = new SpeechSynthesisUtterance(c); u.lang = 'zh-CN'; if (v) u.voice = v; u.rate = rate;
-      u.onend = function () { if (k === parts.length - 1 && cur === n) { setBtn(n, false); cur = -1; } };
+      u.onstart = function () { if (gen === my) { sk.value = k; posLab(n, k, N); } };
+      u.onend = function () { if (gen === my && k === N - 1) { setBtn(n, false); cur = -1; sk.value = 0; posLab(n, 0, N); } };
       TTS.speak(u);
     });
   }
   if (TTS) {
     document.getElementById('spd').hidden = false;
     document.querySelectorAll('[data-say]').forEach(function (b) { b.addEventListener('click', function () { play(+b.dataset.say); }); });
+    document.querySelectorAll('[data-seek]').forEach(function (r) {
+      var n = +r.dataset.seek, N = chunks(script(S[n])).length; r.max = N - 1; posLab(n, 0, N);
+      r.addEventListener('input', function () { posLab(n, +r.value, N); });
+      r.addEventListener('change', function () { play(n, +r.value); });
+    });
     var sb = document.querySelectorAll('#spd button');
     function setRate(r) { rate = r; sb.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.r === r); }); try { localStorage.setItem('castleRate', r); } catch (e) {} }
-    sb.forEach(function (b) { b.addEventListener('click', function () { setRate(+b.dataset.r); if (cur >= 0) { var n = cur; stop(); play(n); } }); });
+    sb.forEach(function (b) { b.addEventListener('click', function () { setRate(+b.dataset.r); if (cur >= 0) { var n = cur; play(n, +seekEl(n).value); } }); });
     var sr = 1; try { sr = +localStorage.getItem('castleRate') || 1; } catch (e) {} setRate(sr);
     TTS.getVoices(); window.addEventListener('pagehide', stop);
   } else { document.querySelectorAll('.say').forEach(function (e) { e.style.display = 'none'; }); }
