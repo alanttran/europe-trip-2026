@@ -99,6 +99,15 @@ a.ph{color:var(--spruce);font-weight:700;text-decoration:underline dotted;text-u
 .gtk summary::after{content:'▾';margin-left:auto;color:var(--spruce);transition:transform .2s}
 .gtk[open] summary::after{transform:rotate(180deg)}
 .gtk summary .zh,.gtk summary .en{font-size:inherit;color:inherit}
+details.body ul{padding-left:22px}
+details.body .note{font-size:.85em;opacity:.75}
+details.body>summary{cursor:pointer;font-size:1.25em;font-weight:800;list-style:none;padding:12px 16px}
+details.body>summary::-webkit-details-marker{display:none}
+details.body>summary:before{content:"▸ ";color:var(--spruce)}
+details.body[open]>summary:before{content:"▾ "}
+details.body .hint{font-size:.6em;font-weight:600;opacity:.7}
+details.body>:not(summary){margin-left:16px;margin-right:16px}
+details.body>:last-child{margin-bottom:16px}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
 </style>
 </head>
@@ -144,6 +153,31 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     </ul>
   </details></div></section>
   <div id="grid"></div>
+  <section class="card"><details class="body"><summary><span class="zh">更多小故事（一般常识）</span><span class="en">More stories (general knowledge)</span><span class="hint zh"> 点开 / 收起</span><span class="hint en"> tap to open / close</span></summary>
+    <p class="note zh"><b>提醒：</b>这一栏是流传很广的说法和一般常识，我没有在官方网站上逐条核实，请当作故事来听。</p><p class="note en"><b>Note:</b> these are widely told stories and general knowledge that I have not checked one by one on official sites. Treat them as stories.</p>
+    <ul class="zh">
+      <li><b>为什么叫“克莱门特”</b>：名字来自这里更早的圣克莱门特教堂。耶稣会把整片地方都改建了，所以今天看到的是一座巴洛克式的“城中之城”。</li>
+      <li><b>拆了很多房子</b>：常有人说，为了建这么大的学院，当年拆掉了几十栋民房和几座老建筑。具体数字各家说法不同，请当成“很多”就好。</li>
+      <li><b>耶稣会的结局</b>：1773年教皇克雷芒十四世解散了耶稣会，学院的书和仪器因此转给了大学和后来的国家图书馆，所以今天的大厅里还留着耶稣会的书架。</li>
+      <li><b>开普勒和第谷</b>：天文学家第谷·布拉赫1601年死在布拉格，他的助手开普勒在1600到1612年间住在布拉格，是鲁道夫二世的皇家数学家。官方说图书馆里有开普勒的著作，所以讲到天文学时导游常常会提到他们。</li>
+      <li><b>爱因斯坦</b>：爱因斯坦1911到1912年在布拉格的德语大学任教，官方说他在这里讲过课。具体是哪一间教室，各家说法不一。</li>
+      <li><b>全城对表的地方</b>：旧时候这里是全城对表的地方。每天正午升旗、后来再加炮声，人们听到、看到就把钟拨到12点。</li>
+      <li><b>从塔上看风向</b>：塔顶曾有一只风向标式的公鸡（来自一家导览），气象员靠它判断风向，再把结果记进长长的气象记录里。</li>
+      <li><b>一本书的“旅行”</b>：耶稣会解散后，书籍被重新登记、分类，成了后来国家图书馆的基础；这套编目方法，据说直到今天仍有影响。</li>
+      <li><b>小建议</b>：从塔顶下来、走出大门时，抬头看一眼塔：你刚才就是站在那个小阳台上。</li>
+    </ul>
+    <ul class="en">
+      <li><b>Why “Klementinum”</b>: the name comes from the older church of St. Clement here. The Jesuits rebuilt the whole area, so what you see is a Baroque “city within the city”.</li>
+      <li><b>Many houses were pulled down</b>: it is often said that dozens of houses and older buildings were demolished to make room for such a large college. Sources give different numbers, so read it as “a lot”.</li>
+      <li><b>How the Jesuits ended</b>: Pope Clement XIV dissolved the order in 1773, so the college's books and instruments passed to the university and later the National Library. That is why Jesuit bookcases still stand in the hall.</li>
+      <li><b>Kepler and Tycho</b>: the astronomer Tycho Brahe died in Prague in 1601 and his assistant Kepler lived in Prague from 1600 to 1612 as Rudolph II's imperial mathematician. The official page says the library holds writings of Kepler, so guides often mention them when talking about astronomy.</li>
+      <li><b>Einstein</b>: Einstein taught at Prague's German university in 1911–12 and the official page says he lectured here. Which room, sources do not agree.</li>
+      <li><b>Where the city set its clocks</b>: in the old days this was where the city set its clocks. A flag went up at noon, later joined by a cannon, and people set their clocks to twelve when they saw or heard it.</li>
+      <li><b>Reading the wind</b>: one guide mentions a rooster weather vane on the tower in old records, which observers used to judge the wind before writing it into the long weather record.</li>
+      <li><b>A book's journey</b>: after the Jesuits were dissolved, the books were re-registered and sorted and became the base of the National Library. The cataloguing method is said to have influenced practice for a long time.</li>
+      <li><b>A small tip</b>: when you come out of the gate after the tower, look up at it once. You were just standing on that little balcony.</li>
+    </ul>
+  </details></section>
   <section class="card"><div class="body">
     <h2><span class="zh">牌子上常见的字</span><span class="en">Words on signs</span></h2>
     <p class="zh">捷克语路牌和英文并排出现。认出这些词就不会迷路：</p>
