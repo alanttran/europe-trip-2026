@@ -471,6 +471,13 @@ window.ZH_UI = {
 "Czech classics (svíčková, beer goulash, roast pork knuckle) in a Renaissance house; Malostranské nám. 10; open daily 11 AM–11 PM; reserve on the restaurant site": "捷克传统菜(奶油牛肉svíčková、啤酒炖牛肉、烤猪肘),文艺复兴时期的老房子;Malostranské nám. 10;每天11 AM–11 PM;请在餐厅网站预订",
 "U Mecenáše (dinner)": "U Mecenáše餐厅(晚餐)",
 "Klementinum Baroque Library: no tickets today, moved to tomorrow (Dec 21).": "克莱门特学院巴洛克图书馆:今天没买到票,改到明天(12月21日)。",
+"Golden Lane as the light fades, with a look at its little shops.": "天色渐暗时逛黄金巷,顺便看看里面的小店。",
+"Walk down Nerudova in the dusk, then My Prague on Mostecká (listed open until 5:30 PM on Mondays); a coffee or hot wine in Malá Strana.": "黄昏时沿内鲁多瓦街走下山,再去Mostecká街的My Prague(周一营业到5:30 PM);在小城区喝杯咖啡或热红酒。",
+"Souvenir shops (suggestion)": "纪念品店(建议)",
+"Golden Lane shops": "黄金巷小店",
+"Small ceramics, prints and crafts inside the castle ticket area; hours unverified": "城堡门票范围内的小店,卖陶瓷、版画和手工艺品;营业时间未核实",
+"My Prague": "My Prague",
+"Bohemian crystal, puppets, Czech-designed gifts; Mostecká 45/20; listed Monday 10 AM–5:30 PM, check the door": "波希米亚水晶、木偶、捷克设计礼品;Mostecká 45/20;周一10 AM–5:30 PM,请看店门口",
 "中文": "English",
 "English": "中文"
 };
