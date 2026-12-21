@@ -238,7 +238,7 @@ window.TRIP = {
            ['1:30 PM', 'Leave for Vienna, about 3 h (207 km).'],
            ['~4:30–5 PM', 'Check in at HiLight Suites.', 'hil'],
            ['6:30 PM', 'Dinner near the hotel.', 'hia'], ['12:00 AM', 'Bedtime: tomorrow starts late (8:00 AM wake-up), so no rush tonight.']],
-      eat: [['Dinner after check-in', [['Gasthaus Pöschl', 'Schnitzel and Tafelspitz', gm('Gasthaus Pöschl Wien')],
+      eat: [['Český Krumlov guide for Mom (中文)', [['Open the Krumlov guide', 'Photos, history and winter hours of every stop, in Mandarin and English', 'ckrumlov.html']]], ['Dinner after check-in', [['Gasthaus Pöschl', 'Schnitzel and Tafelspitz', gm('Gasthaus Pöschl Wien')],
                                        ['Pfudl', 'Cozy home-style Beisl', gm('Gasthaus Pfudl Wien')],
                                        ['Griechenbeisl', 'Historic tavern', gm('Griechenbeisl Fleischmarkt 11 Wien')]]],
             ['Café stop in Krumlov (suggestion)', [['Kolektiv', 'La Bohème coffee, two streets from the castle walls', gm('Kolektiv kavárna Český Krumlov')], ['Masná 130', 'Hasbean beans, Czech gingerbread', gm('Masná 130 Český Krumlov')], ['Ideál Coffee Roastery', 'Own roastery, a bit outside the center', gm('Ideál Coffee Roastery Český Krumlov')]]],
