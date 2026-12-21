@@ -90,6 +90,7 @@ td:first-child{width:36%;font-weight:700}
 .know ul{padding-left:20px}
 .card[hidden],#home[hidden],.spd[hidden]{display:none}
 strong{font-weight:800;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+a.ph{color:var(--spruce);font-weight:700;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
 </style>
 </head>
@@ -121,7 +122,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       <li>票要在<b>官方网站</b>上订时间场次，现场窗口不一定有票。老人（65岁以上）可以买优惠票，要带证件。</li>
       <li>拍照规定各处说法不一：有的说大厅里可以拍但<b>不能用闪光灯</b>，有的说常常受限。进门前问一下导游，听工作人员的指示。</li>
       <li>12月21日全天开放，大约早上8点到晚上9点。参观完可以顺着卡罗拉大街走到查理大桥，再去城堡。</li>
-      <li>下面点一张照片就能看那个部分的介绍。</li>
+      <li>下面点一张照片就能看那个部分的介绍。文字里带📷的蓝色字可以点，上面的照片会跳到对应的那一张。</li>
     </ul>
     <ul class="en">
       <li><b>Guided tour only.</b> About <b>45 minutes</b>, up to 25 people, English tours available.</li>
@@ -131,7 +132,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       <li>Book a timed slot on the <b>official website</b>; walk-up tickets are not guaranteed. Over-65s get a reduced ticket (bring ID).</li>
       <li>Sources disagree on photos: some say they are allowed in the hall <b>without flash</b>, others say restricted. Ask the guide at the door.</li>
       <li>Open all day on Dec 21, about 8 AM to 9 PM. After the tour, walk along Karlova street to the Charles Bridge, then on to the castle.</li>
-      <li>Tap any photo below to open that part.</li>
+      <li>Tap any photo below to open that part. Blue text with a 📷 is tappable: the photo above jumps to the matching picture.</li>
     </ul>
   </div></section>
   <div id="grid"></div>
@@ -256,8 +257,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     "Entrances: **Mariánské náměstí 5** and **Karlova 1** (the one nearer the Charles Bridge)."
    ],
    [
-    "导游团出发前，院子里的葡萄藤和喷泉值得看一眼，冬天是光秃秃的藤。",
-    "Before the tour starts, glance at the courtyard's vine-covered walls and fountain (bare vines in winter)."
+    "导游团出发前，院子里的[[葡萄藤和喷泉|1]]值得看一眼，冬天是光秃秃的藤。",
+    "Before the tour starts, glance at the courtyard's [[vine-covered walls and fountain|1]] (bare vines in winter)."
    ]
   ],
   "src": [
@@ -344,8 +345,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   "en": "The Baroque Library Hall",
   "sign": "Barokní knihovní sál / Baroque Library Hall",
   "look": [
-   "一个又长又窄的大厅，两边是深色木书架和回廊，天花板上是彩色壁画，书架顶上摆着古老的地球仪。",
-   "A long, narrow hall with dark wooden shelves and a gallery on both sides, a painted ceiling and old globes on top of the bookcases."
+   "一个又长又窄的大厅，[[两边是深色木书架和回廊|1]]，[[天花板上是彩色壁画|3]]，书架顶上摆着[[古老的地球仪|2]]。",
+   "A long, narrow hall with dark wooden shelves and [[a gallery on both sides|1]], [[a painted ceiling|3]] and [[old globes|2]] on top of the bookcases."
   ],
   "hist": [
    [
@@ -353,16 +354,16 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     "The hall was built in **1722** by the architect **Kilián Ignác Dientzenhofer** and is the most splendid room in the Klementinum. It was the **library of the Jesuit college**, used by students and priests."
    ],
    [
-    "大厅**大约30米长，两层高**。**胡桃木的书架、木头回廊和铁栏杆都是原来的**。官方介绍说这里收藏**大约2.7万册旧印刷品**，其中有天文学家开普勒的著作；也有导览说大厅里有**两万多册**，主要是神学、哲学和科学书。",
-    "The hall is **about 30 m long and two storeys high**, and the **walnut bookcases, wooden gallery and iron railings are original**. The official page says it holds **about 27,000 old printed works**, including writings of Kepler; other guides say **over 20,000 volumes**, mostly theology, philosophy and science."
+    "大厅**大约30米长，两层高**。[[**胡桃木的书架、木头回廊和铁栏杆都是原来的**|1]]。官方介绍说这里收藏**大约2.7万册旧印刷品**，其中有天文学家开普勒的著作；也有导览说大厅里有**两万多册**，主要是神学、哲学和科学书。",
+    "The hall is **about 30 m long and two storeys high**, and the [[**walnut bookcases, wooden gallery and iron railings are original**|1]]. The official page says it holds **about 27,000 old printed works**, including writings of Kepler; other guides say **over 20,000 volumes**, mostly theology, philosophy and science."
    ],
    [
-    "**天花板上是画家扬·希布尔**（Jan Hiebl）在**1722到1727年**画的壁画，画的是**“智慧殿堂”**，用画出来的立体效果，把平的天花板看起来像一个圆顶。主题是艺术与科学。",
-    "The **ceiling fresco by Jan Hiebl** was painted **between 1722 and 1727**. It shows a **“Temple of Wisdom”** and uses painted perspective to make the flat ceiling look like a dome. Its theme is the Arts and Sciences."
+    "[[**天花板上是画家扬·希布尔**|3]]（Jan Hiebl）在**1722到1727年**画的壁画，画的是**“智慧殿堂”**，用画出来的立体效果，把平的天花板看起来像一个圆顶。主题是艺术与科学。",
+    "[[The **ceiling fresco by Jan Hiebl**|3]] was painted **between 1722 and 1727**. It shows a **“Temple of Wisdom”** and uses painted perspective to make the flat ceiling look like a dome. Its theme is the Arts and Sciences."
    ],
    [
-    "书架顶上有**18世纪的地球仪和天球仪**，是耶稣会用来教学的，有的资料说是在波希米亚制造的。",
-    "On top of the bookcases stand **18th-century terrestrial and celestial globes** that the Jesuits used for teaching; one guide says they were made in Bohemia."
+    "书架顶上有[[**18世纪的地球仪和天球仪**|2]]，是耶稣会用来教学的，有的资料说是在波希米亚制造的。",
+    "On top of the bookcases stand [[**18th-century terrestrial and celestial globes**|2]] that the Jesuits used for teaching; one guide says they were made in Bohemia."
    ],
    [
     "**请注意：**游客**不能走进大厅**，只能在入口处隔着栏杆看，所以靠近门口、挑一个好角度很重要。",
@@ -422,8 +423,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   "en": "The Meridian Hall",
   "sign": "Meridiánová síň / Meridian Hall",
   "look": [
-   "塔里二楼的一间白墙房间，有旧仪器和玻璃柜，墙上有两幅原来的壁画象限仪。",
-   "A white room on the second floor of the tower with old instruments in glass cases and two original wall-painted quadrants."
+   "塔里二楼的一间白墙房间，有[[旧仪器和玻璃柜|1]]，墙上有两幅原来的壁画象限仪。",
+   "A white room on the second floor of the tower with [[old instruments in glass cases|1]] and two original wall-painted quadrants."
   ],
   "hist": [
    [
@@ -439,14 +440,14 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     "Once noon was known, the city was told: first a **flag was waved from the tower**, and later a **cannon was fired** from a bastion across the river so all of Prague could hear it. The official page says the tower announced noon for Prague **from 1842 to 1928**."
    ],
    [
-    "这个房间里还有一小批**历史上的天文和计时仪器**。导游会在这里停一下，讲仪器的用法。",
-    "The room also holds a small collection of **historic astronomical and timekeeping instruments**, and the guide pauses here to explain them."
+    "这个房间里还有一小批[[**历史上的天文和计时仪器**|1]]。导游会在这里停一下，讲仪器的用法。",
+    "The room also holds a small collection of [[**historic astronomical and timekeeping instruments**|1]], and the guide pauses here to explain them."
    ]
   ],
   "fun": [
    [
-    "这一站很短。接下来就是爬塔的部分，台阶很窄，扶好扶手。",
-    "This stop is short. Next is the climb, with narrow steps, so use the handrail."
+    "这一站很短。接下来就是爬塔的部分，[[台阶很窄|2]]，扶好扶手。",
+    "This stop is short. Next is the climb, with [[narrow steps|2]], so use the handrail."
    ]
   ],
   "src": [
@@ -470,8 +471,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   "en": "The Astronomical Tower",
   "sign": "Astronomická věž / Astronomical Tower",
   "look": [
-   "一座带绿色圆顶的塔，塔顶有一座托着地球的雕像，那是阿特拉斯。",
-   "A tower with a green dome, and on top a statue holding up the globe: Atlas."
+   "一座带绿色圆顶的塔，塔顶有[[一座托着地球的雕像|2]]，那是阿特拉斯。",
+   "A tower with a green dome, and on top [[a statue holding up the globe|2]]: Atlas."
   ],
   "hist": [
    [
@@ -483,12 +484,12 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     "The tower has been **used for observing the sky since 1752**, and **weather has been recorded here since 1775**, with no break to this day. Inside are **historical astronomical instruments** and a **meteorological gallery**, along the way up."
    ],
    [
-    "塔顶的**阿特拉斯**雕像（希腊神话里扛着天空的巨人）守望着这座城市大约**300年**了。",
-    "The **Atlas** statue on top (the Greek giant who carries the sky) has watched over the city for about **300 years**."
+    "[[塔顶的**阿特拉斯**雕像|2]]（希腊神话里扛着天空的巨人）守望着这座城市大约**300年**了。",
+    "[[The **Atlas** statue on top|2]] (the Greek giant who carries the sky) has watched over the city for about **300 years**."
    ],
    [
-    "阳台是露天的，**一直向西看**可以把**查理大桥、河和城堡**连成一线，还能看到老城的塔尖和红屋顶，视野360度。",
-    "The balcony is open-air. Looking **west** you see the **Charles Bridge, the river and the castle** in one line, with the Old Town spires and red roofs in a 360-degree view."
+    "阳台是露天的，[[**一直向西看**|1]]可以把**查理大桥、河和城堡**连成一线，还能看到老城的塔尖和红屋顶，视野360度。",
+    "The balcony is open-air. [[Looking **west**|1]] you see the **Charles Bridge, the river and the castle** in one line, with the Old Town spires and red roofs in a 360-degree view."
    ]
   ],
   "fun": [
@@ -528,8 +529,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   ],
   "hist": [
    [
-    "镜厅小教堂原来是克莱门特学院的**私人礼拜堂**，墙壁和拱顶上满是**镜子和壁画**，大约能坐**100个人**。",
-    "The Mirror Chapel was the Klementinum's **private chapel**, covered in **mirrors and frescoes**, seating about **100 people**."
+    "镜厅小教堂原来是克莱门特学院的**私人礼拜堂**，墙壁和拱顶上满是[[**镜子和壁画**|1]]，大约能坐**100个人**。",
+    "The Mirror Chapel was the Klementinum's **private chapel**, covered in [[**mirrors and frescoes**|1]], seating about **100 people**."
    ],
    [
     "从耶稣会时期起，这里就举行音乐会。现在的**晚间古典音乐会**（通常大约一小时，常有维瓦尔第的《四季》）就是进去参观它的主要办法。",
@@ -571,8 +572,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   "en": "On to the castle: the Charles Bridge",
   "sign": "Karlův most / Charles Bridge",
   "look": [
-   "一座长长的石桥，两边立着深色的圣人雕像。从桥上能看到对岸山坡上的城堡。",
-   "A long stone bridge lined with dark statues of saints. From it you can see the castle on the hill across the river."
+   "一座长长的石桥，两边立着[[深色的圣人雕像|1]]。[[从桥上能看到对岸山坡上的城堡|2]]。",
+   "A long stone bridge lined with [[dark statues of saints|1]]. [[From it you can see the castle on the hill across the river|2]]."
   ],
   "hist": [
    [
@@ -584,8 +585,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     "The bridge is **about 516 m long** and **9.5 m wide** with **30 statues and statue groups**, most of them Baroque and erected between **1683 and 1714**. What you see now are **replicas**, as the originals moved to a museum from 1965."
    ],
    [
-    "桥**从1965到1978年修复之后只许行人通过**，不再通车。桥原来叫“石桥”，**1870年起**才叫“查理大桥”。桥两头和靠河对岸共有**三座桥塔**，老城这边是老城桥塔。",
-    "Since the **1965–1978 repair the bridge has been pedestrian only**. It was first called the Stone Bridge and has been the Charles Bridge **since 1870**. **Three bridge towers** guard it: the Old Town Bridge Tower on this side and two on the Malá Strana side."
+    "桥**从1965到1978年修复之后只许行人通过**，不再通车。桥原来叫“石桥”，**1870年起**才叫“查理大桥”。桥两头和靠河对岸共有**三座桥塔**，老城这边是[[老城桥塔|1]]。",
+    "Since the **1965–1978 repair the bridge has been pedestrian only**. It was first called the Stone Bridge and has been the Charles Bridge **since 1870**. **Three bridge towers** guard it: [[the Old Town Bridge Tower|1]] on this side and two on the Malá Strana side."
    ],
    [
     "**从克莱门特学院走到城堡的路线：**从**卡罗拉大街1号**出来，走几分钟到桥头，过桥（大约10分钟），到了小城区后沿着**内鲁多瓦街**（Nerudova）往上走。全程大约**2公里**，慢慢走加拍照大约**40到50分钟**。",
@@ -615,7 +616,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   var SIGNS = [["Vstup / Entrance", "入口"], ["Východ / Exit", "出口"], ["Vstupenky / Tickets", "门票"], ["WC / Toalety", "洗手间"], ["Zavřeno / Closed", "关门"], ["Otevřeno / Open", "开门"], ["Zákaz focení / No photos", "禁止拍照"], ["Pozor schody / Mind the steps", "小心台阶"], ["Knihovna / Library", "图书馆"], ["Věž / Tower", "塔"]];
   var SAYS = [["洗手间在哪里？", "Kde jsou toalety?", "Where are the toilets?"], ["我们有一个时间场次的票。", "Máme lístky na prohlídku.", "We have tickets for a tour."], ["这里可以拍照吗？", "Můžeme tady fotit?", "May we take photos here?"], ["老人票，65岁以上。", "Seniorská vstupenka, nad 65 let.", "Senior ticket, over 65."], ["谢谢！", "Děkuji!", "Thank you!"], ["你好", "Dobrý den", "Hello"]];
 
-  function F(t) { return t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+  function F(t) { return t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[\[(.+?)\|(\d+)\]\]/g, '<a href="#" class="ph" data-i="$2">$1<span aria-hidden="true"> 📷</span></a>'); }
   function carousel(s) {
     var sl = [[s.img, s.alt, s.alt, s.imgs]];
     if (s.img2) sl.push([s.img2, s.alt2, s.alt2, s.imgs2]);
@@ -625,6 +626,13 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       return '<figure><img ' + (i ? 'loading="lazy" ' : '') + 'src="img/klem/' + g[0] + '.jpg" alt="' + g[1] + '"><figcaption><b class="zh">' + cap[0] + '</b><b class="en">' + (cap[1] || cap[0]) + '</b><span class="cr">' + g[3] + '</span></figcaption></figure>'; }).join('') + '</div>' +
       (sl.length > 1 ? '<button type="button" class="pv" aria-label="previous">‹</button><button type="button" class="nx" aria-label="next">›</button><span class="ct">1 / ' + sl.length + '</span>' : '') + '</div>';
   }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.ph'); if (!a) return;
+    e.preventDefault();
+    var c = a.closest('.card'), sl = c.querySelector('.slides'); if (!sl) return;
+    sl.scrollTo({ left: (+a.dataset.i) * sl.clientWidth, behavior: 'smooth' });
+    c.querySelector('.car').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.car button'); if (!b) return;
     var sl = b.parentNode.querySelector('.slides'); sl.scrollBy({ left: (b.className === 'nx' ? 1 : -1) * sl.clientWidth });
@@ -676,7 +684,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     s.hist.forEach(function (p) { t.push(p[0]); });
     if (s.time) s.time.forEach(function (x) { t.push(x[0] + '，' + x[2]); });
     if (s.fun) s.fun.forEach(function (x) { t.push(x[0]); });
-    return t.join('。 ').replace(/\*\*/g, '').replace(/。。/g, '。').replace(/\(Mucha\)|（Mucha）/g, '').replace(/[“”]/g, '');
+    return t.join('。 ').replace(/\[\[(.+?)\|\d+\]\]/g, '$1').replace(/\*\*/g, '').replace(/。。/g, '。').replace(/\(Mucha\)|（Mucha）/g, '').replace(/[“”]/g, '');
   }
   function chunks(txt) { return (txt.match(/[^。！？]+[。！？]?/g) || []).map(function (x) { return x.trim(); }).filter(Boolean); }
   function setBtn(n, on) { var b = document.querySelector('[data-say="' + n + '"]'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '■ 停止' : '▶ 听讲解'; } }
