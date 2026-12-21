@@ -159,6 +159,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       <li><b>Tickets:</b> Prague City Tourism is the only official seller and says box-office purchase is not guaranteed; tours are limited. Dec 21 slots were released on Dec 7 for that week, so check the official eTickets page tonight for any slot and book it (adult 380 CZK, reduced 65+ 230 CZK). The first two morning tours (08:00 English, 08:30 Czech) are 50% off, though 8:00 is too early from the hotel. I could not see live availability.</li>
       <li>Hours on the official page: daily 8:00–21:00; Dec 24 8:00–15:00, Dec 25 11:00–21:00, Dec 26 8:00–21:00.</li>
       <li>From other sources and flagged by the source link: the library photography rule (sources disagree; not on the official page), the Jesuit history, ceiling and globe details and the meridian-line, flag and cannon details (guide sites, not the official page), the Mozart claim (the official page says he played here, another guide calls it unverified), the sunbeam-and-meridian explanation (general knowledge), the Charles Bridge details (Wikipedia) and the Nerudova and tram 22 route (general knowledge, check the stops when you arrive).</li>
+      <li>Added Dec 21: the tower, meridian, Mirror Chapel and people details come from Prague City Tourism (official), Radio Prague, Czech Wikipedia and guide sites; each stop lists its sources. Conflicts between sources are shown in the text: who fired the noon cannon (Letná or a bastion across the river), whether Mozart really visited (official page gives 13 Jan 1787; another guide calls it unverified), and the two clocks for Tycho Brahe and Copernicus (one guide only, location not verified). The tower builder is officially uncertain.</li>
       <li>The Mirror Chapel is not on the standard tour (it is reached through the evening concerts).</li>
       <li>Photos are from Wikimedia Commons (credits under each). Cinnamoroll art is from the Cute Dreamy Store bundle (free commercial license, not for resale as images).</li>
     </ul>
@@ -172,8 +173,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
 <script>
 (function () {
   // Stop data. z = Chinese, e = English. Photos are in img/klem/.
-  var SRC = {"pct": ["Prague City Tourism: Astronomical Tower and Baroque Library", "https://prague.eu/en/objevujte/the-clementinum-astronomical-tower-and-baroque-library/"], "kl": ["klementinum.com", "https://www.klementinum.com/en/"], "wpk": ["Wikipedia: Clementinum", "https://en.wikipedia.org/wiki/Clementinum"], "wpb": ["Wikipedia: Charles Bridge", "https://en.wikipedia.org/wiki/Charles_Bridge"], "pg": ["PragueGo: Klementinum guide", "https://www.praguego.com/attractions/clementinum"], "hello": ["HelloPrague: Klementinum guide", "https://www.helloprague.net/klementinum-prague/"], "trip": ["prague-trip.com: Klementinum", "https://www.prague-trip.com/things-to-do/klementinum/"], "euro": ["Eurolandmarks: Klementinum", "https://eurolandmarks.com/attractions/czech-republic/prague/klementinum"]};
-  var GAL = {"ov": [["ov_1", "常春藤覆盖的葡萄庭院 / The ivy-covered courtyard", "", "Klementinum, Révové nádvoří 04 (Zuzana Homolka Fedorová, CC BY-SA 4.0)"]], "tk": [], "lb": [["lb_1", "大厅的天花板和回廊 / Ceiling and gallery", "", "Clementinum Baroque library hall, ceiling and gallery (Punteador, CC BY-SA 4.0)"], ["lb_2", "书架和一座地球仪 / Bookcases and a globe", "", "Clementinum Baroque library hall, bookcases and a globe (Punteador, CC BY-SA 4.0)"], ["lb_3", "天花板壁画 / The ceiling fresco", "", "Klementinum, Barokní knihovní sál - stropní freska (Skot, CC BY-SA 4.0)"]], "md": [["md_1", "子午线厅里的旧仪器 / Old instruments in the Meridian Hall", "", "Praha, Klementinum, Meridiánová síň 03 (Palickap, CC BY-SA 4.0)"], ["md_2", "通往塔顶的楼梯 / The stairs up the tower", "", "Meridiánová síň, Klementinum (Skot, CC BY-SA 4.0)"]], "tw": [["tw_1", "从塔上向西看查理大桥 / West from the tower toward the Charles Bridge", "", "Praha - Klementinum - Astronomical Tower - View West towards Charles' Bridge (Txllxt TxllxT, CC BY-SA 4.0)"], ["tw_2", "塔顶的阿特拉斯雕像 / The Atlas statue on top", "", "Socha Atlanta, Klementinum, Matyáš Bernard Braun 01 (Skot, CC BY-SA 4.0)"]], "mc": [["mc_1", "镜厅小教堂的壁画和拱顶 / Frescoes and vaults of the Mirror Chapel", "", "Klementinum zrcadlová kaple int 4 (VitVit, CC BY-SA 4.0)"]], "cb": [["cb_1", "桥上的雕像和老城桥塔 / Statues and the Old Town Bridge Tower", "", "Praha, Karlův most, 2021 (19) (Draceane, CC BY-SA 4.0)"], ["cb_2", "桥上看城堡的方向 / Toward the castle from the bridge", "", "Praha, Karlův most, 2021 (26) (Draceane, CC BY-SA 4.0)"]]};
+  var SRC = {"pct": ["Prague City Tourism: Astronomical Tower and Baroque Library", "https://prague.eu/en/objevujte/the-clementinum-astronomical-tower-and-baroque-library/"], "kl": ["klementinum.com", "https://www.klementinum.com/en/"], "wpk": ["Wikipedia: Clementinum", "https://en.wikipedia.org/wiki/Clementinum"], "wpb": ["Wikipedia: Charles Bridge", "https://en.wikipedia.org/wiki/Charles_Bridge"], "pg": ["PragueGo: Klementinum guide", "https://www.praguego.com/attractions/clementinum"], "hello": ["HelloPrague: Klementinum guide", "https://www.helloprague.net/klementinum-prague/"], "trip": ["prague-trip.com: Klementinum", "https://www.prague-trip.com/things-to-do/klementinum/"], "euro": ["Eurolandmarks: Klementinum", "https://eurolandmarks.com/attractions/czech-republic/prague/klementinum"], "radio1": ["Radio Prague: Prague's Clementinum", "https://english.radio.cz/pragues-clementinum-8080389"], "radio2": ["Radio Prague: Jesuit astronomers", "https://english.radio.cz/landmark-prague-stories-8685642/4"], "twr": ["Prague City Tourism: Astronomical Tower", "https://prague.eu/en/objevujte/the-clementinum-astronomical-tower-astronomicka-vez-klementina/"], "mcp": ["Prague City Tourism: Mirror Chapel", "https://prague.eu/en/objevujte/mirror-chapel-of-the-klementinum/"], "cswp": ["Czech Wikipedia: Klementinum", "https://cs.wikipedia.org/wiki/Klementinum"]};
+  var GAL = {"ov": [["ov_1", "常春藤覆盖的葡萄庭院 / The ivy-covered courtyard", "", "Klementinum, Révové nádvoří 04 (Zuzana Homolka Fedorová, CC BY-SA 4.0)"]], "tk": [], "lb": [["lb_1", "大厅的天花板和回廊 / Ceiling and gallery", "", "Clementinum Baroque library hall, ceiling and gallery (Punteador, CC BY-SA 4.0)"], ["lb_2", "书架和一座地球仪 / Bookcases and a globe", "", "Clementinum Baroque library hall, bookcases and a globe (Punteador, CC BY-SA 4.0)"], ["lb_3", "天花板壁画 / The ceiling fresco", "", "Klementinum, Barokní knihovní sál - stropní freska (Skot, CC BY-SA 4.0)"]], "md": [["md_1", "子午线厅里的旧仪器 / Old instruments in the Meridian Hall", "", "Praha, Klementinum, Meridiánová síň 03 (Palickap, CC BY-SA 4.0)"], ["md_2", "通往塔顶的楼梯 / The stairs up the tower", "", "Meridiánová síň, Klementinum (Skot, CC BY-SA 4.0)"]], "tw": [["tw_1", "从塔上向西看查理大桥 / West from the tower toward the Charles Bridge", "", "Praha - Klementinum - Astronomical Tower - View West towards Charles' Bridge (Txllxt TxllxT, CC BY-SA 4.0)"], ["tw_2", "塔顶的阿特拉斯雕像 / The Atlas statue on top", "", "Socha Atlanta, Klementinum, Matyáš Bernard Braun 01 (Skot, CC BY-SA 4.0)"]], "mc": [["mc_1", "镜厅小教堂的壁画和拱顶 / Frescoes and vaults of the Mirror Chapel", "", "Klementinum zrcadlová kaple int 4 (VitVit, CC BY-SA 4.0)"]], "cb": [["cb_1", "桥上的雕像和老城桥塔 / Statues and the Old Town Bridge Tower", "", "Praha, Karlův most, 2021 (19) (Draceane, CC BY-SA 4.0)"], ["cb_2", "桥上看城堡的方向 / Toward the castle from the bridge", "", "Praha, Karlův most, 2021 (26) (Draceane, CC BY-SA 4.0)"]], "tm": [["tw_0", "天文塔 / The Astronomical Tower", "", "Astronomická věž (Klementinum) od SV (Skot, CC BY-SA 4.0)"], ["tw_1", "从塔上向西看 / West from the tower", "", "Praha - Klementinum - Astronomical Tower - View West towards Charles' Bridge (Txllxt TxllxT, CC BY-SA 4.0)"]], "pp": [["lb_2", "书架和一座地球仪 / Bookcases and a globe", "", "Clementinum Baroque library hall, bookcases and a globe (Punteador, CC BY-SA 4.0)"]]};
   var S = [
  {
   "id": "ov",
@@ -213,6 +214,22 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
    [
     "**1775年**起，这里**连续记录天气**，这是捷克地区最早的气象记录，一直持续到今天。官方介绍说，**莫扎特曾在这里演奏，爱因斯坦曾在这里讲课**；不过也有导览说莫扎特来过的说法没有文献证明。",
     "Since **1775** the weather has been **recorded here without a break**, the oldest weather record in the Czech lands, still running. The official page says **Mozart played here and Einstein lectured here**, though another guide says the Mozart visit is not documented."
+   ],
+   [
+    "这片地方的历史比耶稣会更早：**1227年**，多明我会修士就已经在这里的圣克莱门特教堂住下了。耶稣会接手后，**从1653年到1726年**一直在扩建。参与建造的建筑师有**弗朗切斯科·卡拉蒂、卡洛·卢拉戈、基利安·伊格纳茨·迪恩岑霍费尔、弗朗茨·马克西米利安·坎卡**等人。",
+    "The site is older than the Jesuits: **in 1227** Dominican friars had settled at St. Clement's church here. Under the Jesuits, **building ran from 1653 to 1726**. The architects included **Francesco Caratti, Carlo Lurago, Kilián Ignác Dientzenhofer and František Maxmilián Kaňka**."
+   ],
+   [
+    "参加装饰的艺术家有画家**彼得·勃兰德尔**、**扬·希布尔**、**瓦茨拉夫·赖纳**，以及雕塑家**马蒂亚斯·伯纳德·布劳恩**（塔顶的阿特拉斯就出自他的作坊）。",
+    "The decorators included the painters **Petr Brandl, Jan Hiebl and Václav Vavřinec Reiner**, and the sculptor **Matyáš Bernard Braun** (the Atlas on the tower comes from his workshop)."
+   ],
+   [
+    "建筑群里有好几座教堂和礼拜堂：**圣救主教堂**、**圣克莱门特教堂**、**意大利礼拜堂**和**镜厅小教堂**。包括教堂在内，占地**约1.9万平方米**。",
+    "The complex holds several churches and chapels: **Holy Saviour (St. Salvator)**, **St. Clement**, the **Italian Chapel** and the **Mirror Chapel**. With the churches it covers **about 19,000 square metres**."
+   ],
+   [
+    "国家图书馆后来继续扩建：**1924到1931年**由建筑师**拉迪斯拉夫·马乔恩**主持，雕塑家**奥托·古特弗罗因德**参加。北翼原来是耶稣会的剧场，**1935到2009年**是国家技术图书馆。",
+    "The National Library kept growing: **1924–1931** under the architect **Ladislav Machoň** with the sculptor **Otto Gutfreund**. The north wing, once a Jesuit theatre, housed the National Technical Library **from 1935 to 2009**."
    ]
   ],
   "time": [
@@ -257,6 +274,24 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     "1781",
     "国家图书馆在这里成立",
     "The National Library is founded here"
+   ],
+   [
+    "1227年",
+    "1227",
+    "多明我会修士住进圣克莱门特教堂",
+    "Dominican friars settle at St. Clement's"
+   ],
+   [
+    "1653年",
+    "1653",
+    "耶稣会开始大规模扩建",
+    "Large-scale Jesuit building begins"
+   ],
+   [
+    "1924–1931年",
+    "1924–1931",
+    "国家图书馆扩建",
+    "The National Library is extended"
    ]
   ],
   "fun": [
@@ -267,6 +302,10 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
    [
     "导游团出发前，院子里的[[葡萄藤和喷泉|1]]值得看一眼，冬天是光秃秃的藤。",
     "Before the tour starts, glance at the courtyard's [[vine-covered walls and fountain|1]] (bare vines in winter)."
+   ],
+   [
+    "小知识：**1980年**发现的一颗小行星被命名为**3386 Klementinum**。1969年的捷克电影《Světáci》里出现过这里的大阅览室（来自捷克语维基）。",
+    "Trivia: an asteroid discovered in **1980** is named **3386 Klementinum**, and the 1969 Czech film *Světáci* shows the general reading room (from Czech Wikipedia)."
    ]
   ],
   "src": [
@@ -274,7 +313,9 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
    "wpk",
    "trip",
    "euro",
-   "kl"
+   "kl",
+   "cswp",
+   "radio1"
   ]
  },
  {
@@ -329,6 +370,14 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
    [
     "有人想先看塔上的风景再决定要不要爬：不要紧，爬塔的时候导游会分段停下来休息。",
     "If someone is unsure about the climb: guides pause in stages during the ascent."
+   ],
+   [
+    "出发前确认：**票上的场次时间、语言（英语）、集合地点**。迟到可能进不去，所以**至少提前10到15分钟**到。",
+    "Before you go, check **the slot time, the language (English) and the meeting point** on your ticket. Latecomers may be refused, so **arrive at least 10–15 minutes early**."
+   ],
+   [
+    "**两个入口：**玛丽亚广场5号和卡罗拉大街1号。官方说克里日夫尼茨卡街的入口是关着的。",
+    "**Two entrances:** Mariánské náměstí 5 and Karlova 1. Another guide says the Křižovnická entrance is closed."
    ]
   ],
   "src": [
@@ -376,6 +425,22 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
    [
     "**请注意：**游客**不能走进大厅**，只能在入口处隔着栏杆看，所以靠近门口、挑一个好角度很重要。",
     "**Please note:** visitors **do not enter the hall**. You look in from the doorway behind a barrier, so find a good spot near the door."
+   ],
+   [
+    "当时这是**欧洲最大的图书馆之一**（捷克语维基）。书架上有**小天使雕像**做装饰，大厅中间摆着**地球仪**。",
+    "It was **one of the largest libraries of its time** (Czech Wikipedia). The bookcases are decorated with **cherubs**, and globes stand in the middle of the hall."
+   ],
+   [
+    "有一个书架上写着**“bibliotheca nationalis”（国家图书馆）**，被看作捷克国家图书馆传统的起点。**18世纪末，拉斐尔·温加尔**把捷克语书放到这里，还引入了一套**至今仍在用的编目方法**。",
+    "One bookcase is marked **“bibliotheca nationalis”** and is seen as the start of the Czech National Library tradition. **At the end of the 18th century Raphael Ungar** put Czech-language books here and introduced a **cataloguing system still in use**."
+   ],
+   [
+    "有导览说，**莫扎特很欣赏这间大厅**（这是一个传说，没有确切文献）。",
+    "One guide says **Mozart admired this hall** (a story, not documented)."
+   ],
+   [
+    "看的时候可以找一找：**书脊上烫金的字、成排一样的皮面封皮、书架之间的小梯子、回廊的铁栏杆**。大厅是为了学习，不是为了展览，所以到处都是**实用的细节**。",
+    "While you look, try spotting: **gilt lettering on the spines, rows of matching leather bindings, the small ladders and the iron gallery railings**. The hall was made for study, not display, so it is full of **practical details**."
    ]
   ],
   "time": [
@@ -406,6 +471,10 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
    [
     "大厅里的书只是国家图书馆藏书的一小部分，国家图书馆在这里总共有数百万件藏品（旅游网站说**超过600万件**，仅作参考）。",
     "The hall is only a small part of the National Library, which holds millions of items (a tourism site says **over six million**, for reference only)."
+   ],
+   [
+    "游客不能进去，所以**站在门口正中间**最容易看到整个大厅的透视感和天花板的“圆顶”效果。",
+    "You cannot enter, so **stand in the middle of the doorway** to get the full perspective and the “dome” effect of the ceiling."
    ]
   ],
   "src": [
@@ -413,7 +482,9 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
    "wpk",
    "trip",
    "euro",
-   "hello"
+   "hello",
+   "radio1",
+   "cswp"
   ]
  },
  {
@@ -450,6 +521,18 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
    [
     "这个房间里还有一小批[[**历史上的天文和计时仪器**|1]]。导游会在这里停一下，讲仪器的用法。",
     "The room also holds a small collection of [[**historic astronomical and timekeeping instruments**|1]], and the guide pauses here to explain them."
+   ],
+   [
+    "**正午是怎么量出来的：**阳光从一道**细缝**照进房间，落在地板上的一根**细线**上。光斑正好压住线的那一刻，就是**当地的太阳正午**。官方介绍里把它叫做“有缝的正午日晷”。",
+    "**How noon was measured:** sunlight enters through a **slit** and lands on a **string on the floor**. The instant the light spot crosses the string is **local solar noon**. The official page calls it a “slotted noon sundial”."
+   ],
+   [
+    "有一篇报道说，高处的开口把整个房间变成了一个**暗箱（camera obscura）**，所以房间里平时很暗。",
+    "One report says the high opening turned the room into a **camera obscura**, which is why it is kept dim."
+   ],
+   [
+    "这里定的时间很重要：有资料说，克莱门特学院曾为**奥匈帝国西半部的铁路**提供标准时间，东半部用的是布达佩斯天文台的时间。",
+    "The time set here mattered: one source says the Klementinum provided the standard time for **railways in the western half of Austria-Hungary**, while the eastern half used Budapest."
    ]
   ],
   "fun": [
@@ -461,7 +544,10 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   "src": [
    "pct",
    "euro",
-   "pg"
+   "pg",
+   "twr",
+   "radio1",
+   "radio2"
   ]
  },
  {
@@ -498,6 +584,30 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
    [
     "阳台是露天的，[[**一直向西看**|1]]可以把**查理大桥、河和城堡**连成一线，还能看到老城的塔尖和红屋顶，视野360度。",
     "The balcony is open-air. [[Looking **west**|1]] you see the **Charles Bridge, the river and the castle** in one line, with the Old Town spires and red roofs in a 360-degree view."
+   ],
+   [
+    "塔建成于**1722年**。官方说**建筑师不确定**，可能是坎卡或迪恩岑霍费尔，后来的改建可能有安塞尔莫·卢拉戈参加。它是整个建筑群里**最高的建筑**。",
+    "The tower was completed in **1722**. The official page says **the builder is uncertain**: possibly Kaňka or Dientzenhofer, with Anselmo Lurago probably working on later changes. It is the **tallest building in the complex**."
+   ],
+   [
+    "塔顶的[[**阿特拉斯雕像**|2]]是**铅制的**，**高2.4米，重600公斤**，出自布劳恩的作坊，手里托着一个天球。1995年修圆顶时发现的锡牌证明，它在**1723年**应校长**弗朗齐歇克·雷茨**的要求安放。",
+    "The [[**Atlas statue**|2]] is made of **lead**, **2.4 m high and 600 kg**, from the workshop of Braun, holding a celestial sphere. A tin plate found when the dome was rebuilt in **1995** shows it was placed in **1723** at the request of rector **František Retz**."
+   ],
+   [
+    "**约瑟夫·施特普林**（Josef Stepling）是学院的数学系主任和**天文台的共同创立者、第一任台长**。他给塔配了天文仪器。天文台大约在**1751或1752年**成立。天文学的研究一直在塔里进行到**1938年**。",
+    "**Josef Stepling**, head of mathematical studies, was **co-founder and first director of the observatory**, and equipped the tower with instruments. The observatory dates from **about 1751–52**, and astronomy was based in the tower **until 1938**."
+   ],
+   [
+    "塔里还曾有一间**数学博物馆**（Museum mathematicum），**1722年**创办，**1785年**关闭。",
+    "The tower also housed a **museum of mathematics** (Museum mathematicum), **founded in 1722 and closed in 1785**."
+   ],
+   [
+    "塔的外墙上原来有**好几个日晷**，现在只有**东面保存着一个原样的**；西面只剩一根指针。",
+    "Several **sundials** once decorated the walls. Only **one on the east side survives in original form**; the west side has just a pointer."
+   ],
+   [
+    "**气象记录：**施特普林早期就用自己的仪器每天至少观测两次（温度、气压、降水、云、风、雷暴）。**1775年1月1日**起，**安东宁·斯特尔纳德**开始**不间断地逐日记录**；**从1784年1月1日起每天三次**。仪器先在他的住处，后来搬到回廊北侧，现在在圣克莱门特教堂后面的一座附属建筑里，**今天仍在记录**。",
+    "**Weather records:** Stepling observed at least twice a day with his own instruments (temperature, pressure, precipitation, clouds, wind, storms). **From 1 January 1775** **Antonín Strnad** began an **uninterrupted daily series**, and **from 1 January 1784 readings were taken three times a day**. The instruments moved from Stepling's quarters to the north side of the gallery and then to an annex behind St. Clement's Church, where **observations continue today**."
    ]
   ],
   "fun": [
@@ -508,13 +618,111 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
    [
     "如果不想爬，可以和导游说一声，在下面等大家。台阶窄，走得慢没关系，导游会分段停下来。",
     "If you would rather not climb, tell the guide and wait below. The steps are narrow, take your time; guides pause in stages."
+   ],
+   [
+    "爬塔时留意：**窄螺旋楼梯、墙边的旧仪器、气象展厅**，以及头顶越来越近的圆顶。",
+    "On the climb, notice: **the narrow spiral stairs, old instruments along the wall, the meteorological gallery** and the dome coming closer overhead."
    ]
   ],
   "src": [
    "pct",
    "euro",
    "trip",
-   "hello"
+   "hello",
+   "twr",
+   "cswp",
+   "radio2"
+  ],
+  "time": [
+   [
+    "1722年",
+    "1722",
+    "天文塔建成；数学博物馆创办",
+    "The tower is completed; the Museum mathematicum is founded"
+   ],
+   [
+    "1723年",
+    "1723",
+    "阿特拉斯雕像安放在塔顶",
+    "The Atlas statue is placed on top"
+   ],
+   [
+    "约1751–1752年",
+    "c. 1751–52",
+    "天文台成立，施特普林任第一任台长",
+    "The observatory is founded; Stepling is its first director"
+   ],
+   [
+    "1775年1月1日",
+    "1 Jan 1775",
+    "斯特尔纳德开始不间断的逐日气象记录",
+    "Strnad begins the uninterrupted daily weather series"
+   ],
+   [
+    "1842–1928年",
+    "1842–1928",
+    "从塔上宣布正午",
+    "Noon is announced from the tower"
+   ],
+   [
+    "1938年",
+    "1938",
+    "天文学研究在塔里结束",
+    "Astronomy work in the tower ends"
+   ]
+  ]
+ },
+ {
+  "id": "tm",
+  "img": "md_1",
+  "imgs": "Praha, Klementinum, Meridiánová síň 03 (Palickap, CC BY-SA 4.0)",
+  "alt": "子午线厅里的旧仪器 / Old instruments in the Meridian Hall",
+  "pose": [
+   "11",
+   "时间是从这里来的！",
+   "Time came from here!"
+  ],
+  "zn": "正午的旗子、炮声和天气记录",
+  "cz": "Poledne a meteorologická stanice",
+  "en": "Noon flags, cannon and weather records",
+  "sign": "Meridiánová síň / Meridian Hall",
+  "look": [
+   "看[[旧仪器|0]]、[[塔和塔顶的阳台|1]]、[[从塔上看到的城市|2]]：城市的时间曾经是从这里发出去的。",
+   "Look at the [[old instruments|0]], [[the tower and its balcony|1]] and [[the city seen from the tower|2]]: the city's time once came from here."
+  ],
+  "hist": [
+   [
+    "**宣布正午：**官方说，**1842年到1928年**，每天正午从塔上的回廊**挥旗**，向全城宣布。后来加上了**炮声**：有的资料说是在**莱特纳**放炮，有的说在河对岸的堡垒上，目的是让全布拉格都听得到。",
+    "**Announcing noon:** the official page says that **from 1842 to 1928** a **flag** was waved from the tower gallery every noon for the whole city. A **cannon** was added later: one source says it was fired from **Letná**, another from a bastion across the river, so all of Prague could hear it."
+   ],
+   [
+    "**1925年**，克莱门特学院开始播放**无线电报时信号**；正午信号在**1928年1月31日**取消，有资料说改为**广播**。",
+    "In **1925** the Klementinum began **radio time signals**, and the noon signal was abolished on **31 January 1928**; one source says a **loudspeaker** announcement replaced it."
+   ],
+   [
+    "报时的人用的是**奥地利旗和捷克旗**。关于**1918年之后用白床单**的说法，有资料说不能肯定是真的。",
+    "The signaller used an **Austrian flag and a Czech flag**. The story of a **white bedsheet after 1918** is one that a source says may not be true."
+   ],
+   [
+    "**世界上最长的气象记录之一：**官方说，斯特尔纳德从**1775年1月1日**开始每天记录，延续至今，大约**245年**，是捷克和中欧**独一无二**的。",
+    "**One of the longest weather records anywhere:** the official page says Strnad began daily records on **1 January 1775** and they continue today, about **245 years**, which is **unique** in Czechia and Central Europe."
+   ],
+   [
+    "有导览提到，有两个**钟**展示了两种宇宙观：**第谷·布拉赫的地心说**和**哥白尼的日心说**（这只是一家导览的说法，没有核实具体位置）。",
+    "One guide mentions two **clocks** that show rival views of the cosmos, **Tycho Brahe's Earth-centred** and **Copernicus's Sun-centred** (one guide only; I did not verify where they are)."
+   ]
+  ],
+  "fun": [
+   [
+    "如果有机会问导游：**“正午的旗子是谁挥的？”**答案很有趣。",
+    "If you get a chance, ask the guide: **“Who waved the noon flag?”** The answer is fun."
+   ]
+  ],
+  "src": [
+   "twr",
+   "radio1",
+   "radio2",
+   "cswp"
   ]
  },
  {
@@ -547,6 +755,26 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
    [
     "有些旅游网站说**莫扎特在这里演奏过**，也有导览说这个说法可能是后来的宣传，没有文献证明。",
     "Some tourism sites say **Mozart played here**, while another guide says the link is probably later marketing and is not documented."
+   ],
+   [
+    "镜厅小教堂建于**1722到1726年**，由**拉丁大圣母会**出资，最初奉献给**天使报喜**。名字来自墙壁和拱顶上**大面积使用的镜子**。设计者不确定，说法有两种：坎卡或迪恩岑霍费尔。",
+    "The chapel was built **in 1722–1726**, funded by the **Latin Major Marian Congregation**, and first dedicated to the **Annunciation**. The name comes from the **extensive use of mirrors** on the walls and vault. The architect is uncertain: Kaňka or Dientzenhofer."
+   ],
+   [
+    "拱顶上的[[**五幅一组的壁画**|1]]是**扬·希布尔1723年**画的，灵感来自**《万福玛利亚》**祷词。另有**瓦茨拉夫·赖纳**的**四幅油画**，讲圣母的生平。",
+    "The [[**five-part ceiling fresco**|1]] was painted by **Jan Hiebl in 1723**, inspired by the **Ave Maria** prayer. There are also **four oil paintings by Václav Vavřinec Reiner** on the life of the Virgin Mary."
+   ],
+   [
+    "这里有**一对巴洛克管风琴**：楼座上那台是**托马什·施瓦茨1732年**造的原件；另一台是**20世纪50年代**从Svatobor u Doupova搬来的，放在**1784年世俗化之后丢失的主祭坛**的位置。",
+    "There are **two Baroque organs**: the one in the choir loft is the original, **built by Tomáš Schwarz in 1732**; the other came **in the 1950s** from Svatobor u Doupova and stands where the **main altar, lost after the 1784 secularisation**, once was."
+   ],
+   [
+    "材料有**大理石、镜子、镀金灰泥、壁画和油画**。入口是**马蒂亚斯·胡梅尔**设计的新古典主义附属建筑。",
+    "Materials are **marble, mirrors, gilded stucco, frescoes and paintings**. It is entered through a Classicist annexe designed by **Matyáš Hummel**."
+   ],
+   [
+    "**莫扎特：**官方旅游局页面说，**莫扎特1787年1月13日**第一次来到克莱门特学院，之后又来过几次；神学院的学生为他演奏了他的一首交响曲，他也回以演奏。前厅里有一座**比真人大的莫扎特半身像**（作者**埃马努埃尔·马克斯**）。不过另一家导览认为这个说法可能只是后来的宣传，没有文献证明。",
+    "**Mozart:** the Prague City Tourism page says **Mozart first visited the Klementinum on 13 January 1787** and returned several times; seminary students reportedly played one of his symphonies and he answered with a performance of his own. An **over-life-size bust of Mozart by Emanuel Max** stands in the antechamber. Another guide thinks the story may be later marketing and is not documented."
    ]
   ],
   "fun": [
@@ -557,12 +785,101 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
    [
     "音乐会里一般不许拍照。",
     "Photography is generally not allowed during the concerts."
+   ],
+   [
+    "小教堂在**第四庭院**，**只在有活动时开放**，如音乐会、婚礼和聚会。",
+    "The chapel is in the **fourth courtyard** and is **open only during events**: concerts, weddings and gatherings."
    ]
   ],
   "src": [
    "trip",
    "euro",
-   "hello"
+   "hello",
+   "mcp"
+  ],
+  "time": [
+   [
+    "1722–1726年",
+    "1722–1726",
+    "小教堂建造",
+    "The chapel is built"
+   ],
+   [
+    "1723年",
+    "1723",
+    "希布尔画拱顶壁画",
+    "Hiebl paints the ceiling"
+   ],
+   [
+    "1732年",
+    "1732",
+    "施瓦茨造的管风琴",
+    "Schwarz builds the organ"
+   ],
+   [
+    "1787年1月13日",
+    "13 Jan 1787",
+    "据说莫扎特第一次来访",
+    "Mozart reportedly visits for the first time"
+   ]
+  ]
+ },
+ {
+  "id": "pp",
+  "img": "ov_1",
+  "imgs": "Klementinum, Révové nádvoří 04 (Zuzana Homolka Fedorová, CC BY-SA 4.0)",
+  "alt": "常春藤覆盖的葡萄庭院 / The ivy-covered courtyard",
+  "pose": [
+   "13",
+   "谁在这里读过书呢？",
+   "Who studied here?"
+  ],
+  "zn": "这里的人和故事",
+  "cz": "Lidé a příběhy",
+  "en": "People and stories",
+  "sign": "Klementinum",
+  "look": [
+   "在[[庭院|0]]里想一想：几百年里，学生、神父、天文学家和图书管理员都在这里生活和工作。如果是看[[书架和地球仪|1]]，想想他们是怎么学习的。",
+   "In the [[courtyard|0]] picture the students, priests, astronomers and librarians who lived and worked here for centuries. Looking at the [[bookcases and globe|1]], imagine how they studied."
+  ],
+  "hist": [
+   [
+    "**耶稣会**：他们在1556年应费迪南一世之邀来到布拉格，在这里办了大学、中学、印刷所、天文台和图书馆，建了大约两百年。**1773年**教会被解散。",
+    "**The Jesuits** came in 1556 at Ferdinand I's invitation and built a university, a gymnasium, a printing house, an observatory and a library here over about 200 years. The order was **dissolved in 1773**."
+   ],
+   [
+    "**约瑟夫·施特普林**：天文台的第一任台长，在这里建立了捷克地区第一座天文台，并开始气象观测。",
+    "**Josef Stepling:** first director of the observatory, who founded the first observatory in the Czech lands here and began the weather observations."
+   ],
+   [
+    "**安东宁·斯特尔纳德**：从1775年1月1日起开始不间断的逐日气象记录。",
+    "**Antonín Strnad:** began the uninterrupted daily weather series on 1 January 1775."
+   ],
+   [
+    "**拉斐尔·温加尔**：国家图书馆的创办者（1781年），引入了一套至今仍在用的编目方法。",
+    "**Raphael (Karel Rafael) Ungar:** founder of the National Library (1781), who introduced a cataloguing system still in use."
+   ],
+   [
+    "**开普勒**：官方说图书馆里有开普勒的著作。**爱因斯坦**：官方说他曾在这里讲课。**莫扎特**：据说1787年来过，但另一家导览说这是未经证实的说法。",
+    "**Kepler:** the official page says the library holds writings of Kepler. **Einstein:** the official page says he lectured here. **Mozart:** reportedly visited in 1787, though another guide says that is unverified."
+   ],
+   [
+    "**博尔赫斯**：阿根廷作家，**1943年**的小说《秘密的奇迹》里提到了克莱门特学院（来自维基百科）。",
+    "**Borges:** the Argentine writer mentions the Klementinum in his **1943** story “The Secret Miracle” (from Wikipedia)."
+   ]
+  ],
+  "fun": [
+   [
+    "小问题，可以考考大家：**塔顶的雕像是谁？**（阿特拉斯）**天文台的第一任台长是谁？**（施特普林）",
+    "A quiz for the group: **Who is the statue on the tower?** (Atlas) **Who was the observatory's first director?** (Stepling)"
+   ]
+  ],
+  "src": [
+   "pct",
+   "radio1",
+   "radio2",
+   "wpk",
+   "cswp"
   ]
  },
  {
