@@ -89,6 +89,8 @@ td:first-child{width:36%;font-weight:700}
 .know{margin:14px 0}
 .know ul{padding-left:20px}
 .card[hidden],#home[hidden],.spd[hidden]{display:none}
+a.jump{color:var(--spruce);font-weight:700;text-decoration:none;border-bottom:2px dotted var(--spruce);cursor:pointer}
+a.jump:after{content:' 📷';font-size:.8em}
 strong{font-weight:800;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
 </style>
@@ -409,9 +411,26 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     var st = S.filter(function (x) { return x.id === id; })[0], g = GAL[id].shift();
     st.img = g[0]; st.imgs = g[3]; st.alt = g[1];
   });
+  GAL.c1.push(GAL.pg[0]);
   var SIGNS = [['Vstup / Entrance', '入口'], ['Východ / Exit', '出口'], ['Pokladna / Tickets', '售票处'], ['WC / Toalety', '洗手间'], ['Zavřeno / Closed', '关门'], ['Otevřeno / Open', '开门'], ['Zákaz focení / No photos', '禁止拍照'], ['Pozor / Caution', '注意'], ['Nádvoří / Courtyard', '庭院'], ['Katedrála / Cathedral', '大教堂']];
   var SAYS = [['洗手间在哪里？', 'Kde jsou toalety?', 'Where are the toilets?'], ['出口在哪里？', 'Kde je východ?', 'Where is the exit?'], ['这个多少钱？', 'Kolik to stojí?', 'How much is it?'], ['请帮我们拍张照。', 'Vyfotíte nás, prosím?', 'Could you take our photo, please?'], ['谢谢！', 'Děkuji!', 'Thank you!'], ['你好', 'Dobrý den', 'Hello']];
 
+  var JUMP = {"sq": [["搏斗的巨人", "Fighting Giants", "sq_0"]], "c1": [["荣誉庭院", "Courtyard of Honour", "c1_0"], ["西班牙厅", "Spanish Hall", "pg_1"]], "c2": [["铁艺水井", "wrought-iron well", "c2_2"], ["圣十字礼拜堂", "Chapel of the Holy Cross", "c2_1"], ["巴洛克式喷泉", "Baroque fountain", "c2_0"]], "vt": [["中殿", "nave", "vt_0"], ["圣瓦茨拉夫礼拜堂：", "St. Wenceslas Chapel:", "vt_2"], ["圣坛", "chancel", "vt_1"]], "rp": [["肋拱", "interlacing ribs", "rp_0"], ["瓦茨拉夫四世", "Wenceslas IV", "rp_1"]], "sp": [["捷克王冠珠宝", "Bohemian Crown Jewels", "sp_0"]], "sg": [["朴素而庄严", "plain and monumental", "sg_0"], ["圣约翰·内波穆克礼拜堂", "Chapel of St. John Nepomuk", "sg_2"]], "rb": [["贵族女子学院", "Institute of Noblewomen", "rb_0"]], "lb": [["武器与盔甲", "arms and armour", "lb_3"], ["巴洛克音乐厅", "Baroque Concert Hall", "lb_1"], ["古典音乐会", "Classical concerts", "lb_1"]], "gd": [["棱堡花园", "Garden on the Bastion", "gd_0"], ["球场馆", "Ball Game Hall", "gd_1"], ["天堂花园", "Paradise Garden", "gd_4"], ["南花园", "South Gardens", "gd_3"], ["一条隧道", "a tunnel", "gd_5"]]};
+  var JUSED = {};
+  function J(html, id, lang) {
+    var list = JUMP[id]; if (!list) return html;
+    return html.split(/(<[^>]+>)/).map(function (part) {
+      if (part.charAt(0) === '<') return part;
+      list.forEach(function (j, k) {
+        var key = id + lang + k, ph = lang === 'zh' ? j[0] : j[1];
+        ph = ph.replace(/\*\*/g, ''); if (JUSED[key]) return;
+        var i = part.indexOf(ph); if (i < 0) return;
+        JUSED[key] = 1;
+        part = part.slice(0, i) + '<a class="jump" href="#" data-f="' + j[2] + '">' + ph + '</a>' + part.slice(i + ph.length);
+      });
+      return part;
+    }).join('');
+  }
   function F(t) { return t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
   function carousel(s) {
     var sl = [[s.img, s.alt, s.alt, s.imgs]];
@@ -419,10 +438,17 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     (GAL[s.id] || []).forEach(function (g) { sl.push(g); });
     return '<div class="car" data-n="' + sl.length + '"><div class="slides">' + sl.map(function (g, i) {
       var cap = g[1].split(' / ');
-      return '<figure><img ' + (i ? 'loading="lazy" ' : '') + 'src="img/castle/' + g[0] + '.jpg" alt="' + g[1] + '"><figcaption><b class="zh">' + cap[0] + '</b><b class="en">' + (cap[1] || cap[0]) + '</b><span class="cr">' + g[3] + '</span></figcaption></figure>'; }).join('') + '</div>' +
+      return '<figure data-f="' + g[0] + '"><img ' + (i ? 'loading="lazy" ' : '') + 'src="img/castle/' + g[0] + '.jpg" alt="' + g[1] + '"><figcaption><b class="zh">' + cap[0] + '</b><b class="en">' + (cap[1] || cap[0]) + '</b><span class="cr">' + g[3] + '</span></figcaption></figure>'; }).join('') + '</div>' +
       (sl.length > 1 ? '<button type="button" class="pv" aria-label="previous">‹</button><button type="button" class="nx" aria-label="next">›</button><span class="ct">1 / ' + sl.length + '</span>' : '') + '</div>';
   }
   document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.jump');
+    if (a) {
+      e.preventDefault();
+      var card = a.closest('.card'), sl = card.querySelector('.slides'), fs = Array.prototype.slice.call(sl.children), idx = fs.findIndex(function (f) { return f.dataset.f === a.dataset.f; });
+      if (idx >= 0) { sl.scrollTo({ left: idx * sl.clientWidth, behavior: 'smooth' }); var top = card.querySelector('.car').getBoundingClientRect().top + window.scrollY - 150; window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+      return;
+    }
     var b = e.target.closest && e.target.closest('.car button'); if (!b) return;
     var sl = b.parentNode.querySelector('.slides'); sl.scrollBy({ left: (b.className === 'nx' ? 1 : -1) * sl.clientWidth });
   });
@@ -445,8 +471,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       '<div class="sign"><span class="zh">牌子上写着：</span><span class="en">The sign says: </span><b>' + s.sign + '</b></div>' +
       '<h3><span class="zh">怎么认出来</span><span class="en">How to recognise it</span></h3><p class="zh">' + F(s.look[0]) + '</p><p class="en">' + F(s.look[1]) + '</p>' +
       '<h3><span class="zh">历史故事</span><span class="en">History</span></h3>' +
-      s.hist.map(function (p) { return '<p class="zh">' + F(p[0]) + '</p><p class="en">' + F(p[1]) + '</p>'; }).join('') + tl +
-      (s.fun ? '<h3><span class="zh">参观提示和小知识</span><span class="en">Tips and extras</span></h3><ul>' + s.fun.map(function (p) { return '<li><span class="zh">' + F(p[0]) + '</span><span class="en">' + F(p[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
+      s.hist.map(function (p) { return '<p class="zh">' + J(F(p[0]), s.id, 'zh') + '</p><p class="en">' + J(F(p[1]), s.id, 'en') + '</p>'; }).join('') + tl +
+      (s.fun ? '<h3><span class="zh">参观提示和小知识</span><span class="en">Tips and extras</span></h3><ul>' + s.fun.map(function (p) { return '<li><span class="zh">' + J(F(p[0]), s.id, 'zh') + '</span><span class="en">' + J(F(p[1]), s.id, 'en') + '</span></li>'; }).join('') + '</ul>' : '') +
       '<p class="cap">' + s.imgs + (s.imgs2 ? ' · ' + s.imgs2 : '') + '</p>' +
       '<p class="cap">Sources: ' + s.src.map(function (k) { return '<a href="' + SRC[k][1] + '" target="_blank" rel="noopener">' + SRC[k][0] + '</a>'; }).join(' · ') + '</p>' +
       '<a class="back bottom" href="#home">← <span class="zh">返回所有景点</span><span class="en">All stops</span></a></div></section>';
