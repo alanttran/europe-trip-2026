@@ -91,6 +91,11 @@ td:first-child{width:36%;font-weight:700}
 .card[hidden],#home[hidden],.spd[hidden]{display:none}
 strong{font-weight:800;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
 a.ph{color:var(--spruce);font-weight:700;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.gtk summary{cursor:pointer;font-size:24px;font-weight:800;line-height:1.3;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.gtk summary::-webkit-details-marker{display:none}
+.gtk summary::after{content:'▾';margin-left:auto;color:var(--spruce);transition:transform .2s}
+.gtk[open] summary::after{transform:rotate(180deg)}
+.gtk summary .zh,.gtk summary .en{font-size:inherit;color:inherit}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
 </style>
 </head>
@@ -112,7 +117,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   </div>
   <div id="home">
   <section class="card know"><div class="body">
-    <h2><span class="zh">出发前先知道</span><span class="en">Good to know</span></h2>
+    <details class="gtk"><summary><span class="zh">出发前先知道</span><span class="en">Good to know</span></summary>
     <img src="img/c21.svg" alt="" width="110" style="float:right;margin:0 0 6px 8px">
     <ul class="zh">
       <li><b>只能跟着导游参观，不能自己随便逛。</b>全程大约<b>45分钟</b>，每团最多25人，有英语场次。</li>
@@ -134,7 +139,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       <li>Open all day on Dec 21, about 8 AM to 9 PM. After the tour, walk along Karlova street to the Charles Bridge, then on to the castle.</li>
       <li>Tap any photo below to open that part. Blue text with a 📷 is tappable: the photo above jumps to the matching picture.</li>
     </ul>
-  </div></section>
+  </details></div></section>
   <div id="grid"></div>
   <section class="card"><div class="body">
     <h2><span class="zh">牌子上常见的字</span><span class="en">Words on signs</span></h2>
