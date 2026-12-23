@@ -264,7 +264,7 @@ window.TRIP = {
            ['6:30 PM', 'Dinner at Restaurant Gerstner (No. 2 on the voucher map).', 'sch'],
            ['8:00–10:15 PM', 'Concert in the Schönbrunn Palace Orangery, starts 8:30 (hall opens 8:00; free seating, so queue early). Coat check is mandatory, €1.', 'sch'],
            ['~11 PM', 'Back to the hotel.', 'hil'], ['11:30 PM', 'Bedtime: late night, back around 11 PM, so it is tight for 8 h before the 7:30 AM wake-up. Or sleep in to 8:00 and eat a quick breakfast.']],
-      eat: [['Café stop (suggestion)', [['Kaffeefabrik', 'By Karlsplatz, roasted in Burgenland; Favoritenstraße 4; confirm hours', gm('Kaffeefabrik Favoritenstraße 4 Wien')], ['Kaffemik', 'Roasts its own; Zollergasse 5, about 15 min walk from the market', gm('Kaffemik Zollergasse 5 Wien')]]],
+      eat: [['Schönbrunn concert voucher', [['Open the voucher (PDF)', 'Times, venue map, doors 8:00, coat check; works offline once the app has loaded', 'schoenbrunn-concert.pdf']]], ['Café stop (suggestion)', [['Kaffeefabrik', 'By Karlsplatz, roasted in Burgenland; Favoritenstraße 4; confirm hours', gm('Kaffeefabrik Favoritenstraße 4 Wien')], ['Kaffemik', 'Roasts its own; Zollergasse 5, about 15 min walk from the market', gm('Kaffemik Zollergasse 5 Wien')]]],
             ['Near the hotel (suggestion)', [['Coffee Lounge by Helmut Sacher', 'Rochusmarkt, Landstraße; roasts its own; confirm hours', gm('Helmut Sacher Coffee Lounge Rochusmarkt Wien')]]],
             ['Lunch (Asian)', [['Tofu und Chili', 'Hand-pulled noodles, cash only', gm('Tofu und Chili Wien')],
                                ['Dancing Noodles', 'Lamian, on the U4 line', gm('Dancing Noodles Schönbrunner Straße 40 Wien')]]],
