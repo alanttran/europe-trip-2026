@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>美泉宫中文导览 · Schönbrunn Palace guide</title>
+<meta name="description" content="美泉宫（Schönbrunn）参观中文导览：按房间号码讲解。Schönbrunn Palace room-by-room guide in Mandarin and English">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7fbff,#0f1c33);--ink:light-dark(#1d3a5a,#e8f3ff);--mut:light-dark(#4f6b8a,#a9c0dc);--line:light-dark(#cfe4f5,#27406a);--card:light-dark(#e9f4fd,#172a48);--spruce:#2b78bd;--red:#d6457c;--h1:light-dark(#9bd5f7,#1d3f73);--h2:light-dark(#d8eefc,#142a4f);--hink:light-dark(#17476e,#f1f8ff)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Nunito,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--spruce)}
+header{background:linear-gradient(180deg,var(--h1),var(--h2));color:var(--hink);padding:16px max(5vw,16px) 28px;text-align:center}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+header img{width:92px;height:auto;margin:6px auto 0;display:block}
+h1{margin:6px 0 2px;font-size:clamp(26px,7vw,36px);line-height:1.25}
+header p{margin:0;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:0 max(4vw,14px) 40px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.lang{display:flex;gap:6px;margin-bottom:6px}
+.lang button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:800;color:var(--ink);font-size:18px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:18px 0;overflow:hidden}
+.card .pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 35%;background:var(--line)}
+.card .pic.tall{aspect-ratio:16/11}
+.card .body{padding:14px 16px 18px}
+.num{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;margin-right:8px;font-size:18px}
+h2{margin:0 0 4px;font-size:24px;line-height:1.3}
+.sign{margin:6px 0 10px;padding:8px 10px;border-radius:12px;background:light-dark(#fff,#0f1c33);border:1px dashed var(--spruce);font-size:15px}
+.sign b{color:var(--red)}
+h3{margin:14px 0 4px;font-size:18px;color:var(--spruce)}
+p{margin:6px 0}
+ul{margin:4px 0;padding-left:22px}
+li{margin:4px 0}
+.en{color:var(--mut);font-size:15.5px}
+.zh{font-size:19px}
+body[data-l=zh] .en{display:none}
+body[data-l=en] .zh{display:none}
+body[data-l=both] .en{border-left:3px solid var(--line);padding-left:9px;margin-top:2px}
+body[data-l=en] .en,body[data-l=en] .sign{color:var(--ink);font-size:17px}
+.cap{font-size:12px;color:var(--mut);margin:6px 0 0}
+.cap a{color:inherit}
+.tl{list-style:none;padding:0;border-left:3px solid var(--spruce);margin:8px 0 0 8px}
+.tl li{padding:0 0 10px 14px;position:relative}
+.tl li:before{content:"";position:absolute;left:-9px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--red)}
+.tl b{display:block;color:var(--spruce)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:36%;font-weight:700}
+.alan{border-color:var(--red)}
+.say{display:flex;gap:8px;align-items:center;margin:8px 0}
+.say button{min-height:48px;padding:0 18px;border-radius:24px;border:0;background:var(--spruce);color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer}
+.say button[aria-pressed=true]{background:var(--red)}
+.say .seek{flex:1;min-width:0;height:32px;accent-color:var(--spruce)}
+.say .pos{font-size:14px;min-width:3.6em;text-align:right;opacity:.75}
+.say{flex-wrap:wrap}
+.spd{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:15px}
+.spd button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.spd button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}
+.nov{display:none;color:var(--red);font-size:15px;margin:4px 0}
+@media(prefers-reduced-motion:no-preference){.slides{scroll-behavior:smooth}}
+.car{position:relative;background:#000}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:none;width:100%;margin:0;scroll-snap-align:center;background:light-dark(#fff,#0f1c33)}
+.slides img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#111}
+.slides figcaption{padding:8px 14px 10px;font-size:15px;min-height:70px}
+.slides figcaption .cr{display:block;font-size:11.5px;color:var(--mut);margin-top:3px}
+.car button{position:absolute;top:calc((100% - 80px) / 2 - 22px);width:44px;height:44px;border-radius:22px;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:24px;cursor:pointer}
+.car .pv{left:6px}.car .nx{right:6px}
+.car .ct{position:absolute;top:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:10px;padding:2px 9px;font-size:13px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.tile{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.tile .tn{position:absolute;top:8px;left:8px;min-width:30px;height:30px;border-radius:15px;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
+.tile .tt{display:block;padding:8px 10px 10px;font-weight:800;line-height:1.3}
+.tile .zh{font-size:17px}
+.tile .en{font-size:14px}
+.back{display:block;padding:12px 16px;font-weight:800;font-size:18px;text-decoration:none;background:var(--card);border-bottom:1px solid var(--line)}
+.back.bottom{margin:18px -16px -18px;border-top:1px solid var(--line);border-bottom:0}
+.pose{display:flex;gap:10px;align-items:center;margin:10px 0;padding:8px 12px;border-radius:16px;background:light-dark(#fff,#0f1c33);border:1px solid var(--line)}
+.pose img{flex:none;height:auto}
+.pose p{margin:0;font-weight:700}
+.know{margin:14px 0}
+.know ul{padding-left:20px}
+.card[hidden],#home[hidden],.spd[hidden]{display:none}
+strong{font-weight:800;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+p.note{font-size:.85em;opacity:.75;margin:2px 0}
+a.ph{color:var(--spruce);font-weight:700;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.gtk summary{cursor:pointer;font-size:24px;font-weight:800;line-height:1.3;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.gtk summary::-webkit-details-marker{display:none}
+.gtk summary::after{content:'▾';margin-left:auto;color:var(--spruce);transition:transform .2s}
+.gtk[open] summary::after{transform:rotate(180deg)}
+.gtk summary .zh,.gtk summary .en{font-size:inherit;color:inherit}
+details.body ul{padding-left:22px}
+details.body .note{font-size:.85em;opacity:.75}
+details.body>summary{cursor:pointer;font-size:1.25em;font-weight:800;list-style:none;padding:12px 16px}
+details.body>summary::-webkit-details-marker{display:none}
+details.body>summary:before{content:"▸ ";color:var(--spruce)}
+details.body[open]>summary:before{content:"▾ "}
+details.body .hint{font-size:.6em;font-weight:600;opacity:.7}
+details.body>:not(summary){margin-left:16px;margin-right:16px}
+details.body>:last-child{margin-bottom:16px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
+</style>
+</head>
+<body data-l="zh">
+<header>
+  <div class="top"><a href="index.html">← <span class="zh">返回行程地图</span><span class="en"> Back to trip map</span></a></div>
+  <img src="img/c07.svg" alt="">
+  <h1><span class="zh">美泉宫中文导览</span><span class="en">Schönbrunn Palace guide</span></h1>
+  <p><span class="zh">按房间号码看，就知道每一间是什么</span><span class="en">Match the room number on the door to the card.</span></p>
+</header>
+<main>
+  <div class="bar">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="zh">中文</button>
+      <button type="button" data-set="both">中文 + English</button>
+      <button type="button" data-set="en">English</button>
+    </div>
+    <div class="spd zh" id="spd" hidden><span>语速：</span><button type="button" data-r="0.8">慢</button><button type="button" data-r="1">正常</button></div>
+  </div>
+  <div id="home">
+  <section class="card know"><div class="body">
+    <details class="gtk"><summary><span class="zh">出发前先知道</span><span class="en">Good to know</span></summary>
+    <img src="img/c21.svg" alt="" width="110" style="float:right;margin:0 0 6px 8px">
+    <ul class="zh">
+      <li><b>今晚：</b>下午<b>5:15</b>宫殿参观（带语音导览），<b>6:30</b>晚餐，<b>8:30</b>音乐会，大约<b>10:15</b>结束。</li>
+      <li>每个房间门口有<b>号码</b>。下面的卡片就是按这些号码排的，看到号码就点对应的卡片。</li>
+      <li>我没能确认官方<b>语音导览有没有中文</b>。如果没有，就用这个页面，也可以点每张卡片上的<b>▶ 听讲解</b>让手机念中文。</li>
+      <li>室内<b>不要大声说话</b>，很多房间<b>不让拍照</b>，看门口的牌子。</li>
+    </ul>
+    <ul class="en">
+      <li><b>Tonight:</b> 5:15 PM palace tour with audioguide, 6:30 dinner, 8:30 concert, ends about 10:15.</li>
+      <li>Every room has a <b>number</b> at the door. The cards below follow those numbers.</li>
+      <li>I could not confirm that the official <b>audioguide has Chinese</b>. If it does not, use this page; each card also has <b>▶ 听讲解</b> so the phone reads it in Chinese.</li>
+      <li>Keep your voice down; many rooms are <b>no photography</b>, check the sign at the door.</li>
+    </ul>
+  </details></div></section>
+  <div id="grid"></div>
+  
+  <section class="card"><div class="body">
+    <h2><span class="zh">牌子上常见的字</span><span class="en">Words on signs</span></h2>
+    <p class="zh">捷克语路牌和英文并排出现。认出这些词就不会迷路：</p>
+    <table id="signs"></table>
+    <h2 style="margin-top:18px"><span class="zh">给工作人员看的话</span><span class="en">Show this to staff</span></h2>
+    <p class="zh">指给对方看就可以：</p>
+    <table id="says"></table>
+  </div></section>
+  <section class="card alan"><div class="body">
+    <h2>For Alan (English only)</h2>
+    <ul style="font-size:15.5px">
+      <li><b>Chinese audioguide: not confirmed.</b> schoenbrunn.at (Grand Tour, Imperial Tour and Schönbrunn Digital pages) lists no audioguide languages and mentions Chinese only as a WeChat channel. Ticket-reseller pages I could open list no languages either. Ask at the audioguide desk when you collect the devices (see the staff phrases above). If they have it, great; if not, use this page.</li>
+      <li><b>Which rooms?</b> Your voucher says only "palace tour with audioguide" (meeting point No. 1). The palace sells an Imperial Tour (I recall ~22 rooms) and a Grand Tour (~40 rooms); this page covers rooms 1 to 40 and marks the later ones as the longer route. Room numbers and names (1 to 40) and the room facts come from the palace's own English audioguide text; I paraphrased them. I did not verify the 22 / 40 counts, Maria Theresa's sixteen children, Franz Joseph's age at death, or the dinner and Orangery details beyond your voucher and the concert calendar.</li>
+      <li><b>Venue tonight:</b> voucher map allows Great Gallery and White-and-Gold Room (No. 1) to Orangery (No. 3). The concert calendar lists the Orangery for Dec 23.</li>
+      <li>The official palace page shows 8:30 to 17:00 daily, so the 5:15 PM slot is presumably a special after-hours package; the voucher is the proof, not me.</li>
+      <li><b>No photos yet:</b> this page has Cinnamoroll art only. I can add Wikimedia Commons photos of the rooms later.</li>
+    </ul>
+  </div></section>
+  </div>
+  <div id="cards"></div>
+</main>
+<footer>
+  <p><span id="credits"></span></p>
+</footer>
+<script>
+(function () {
+  // Stop data. z = Chinese, e = English. Photos are in img/klem/.
+  var SRC = {"off": ["Schönbrunn Palace: official audioguide text (piano nobile)", "https://www.schoenbrunn.at/fileadmin/content_schoenbrunn/Audioguides/PDFs/Lesetext_PalaceTicket_EN_2025_final.pdf"], "gt": ["Schönbrunn Palace: Grand Tour", "https://schoenbrunn.at/en/all-tickets/grand-tour"], "it": ["Schönbrunn Palace: Imperial Tour", "https://www.schoenbrunn.at/en/all-tickets/imperial-tour"], "pc": ["Schönbrunn Palace Concerts (venue calendar)", "https://www.palaceconcertsvienna.com/en/venue/dates"]};
+  var GAL = {};
+  var S = [
+ {
+  "id": "ov",
+  "pose": [
+   "10",
+   "先认一认，再进去！",
+   "Have a look first, then go in!"
+  ],
+  "zn": "今晚的安排和导览说明",
+  "cz": "Schloss Schönbrunn",
+  "en": "Tonight's plan and how the tour works",
+  "sign": "Schloss Schönbrunn / Schönbrunn Palace",
+  "look": [
+   "正门在大院子的尽头，是一座很大的**黄色**宫殿（叫“美泉宫”）。集合点在票上地图的**1号**位置。",
+   "The palace is the very large **yellow** building at the end of the big courtyard. The meeting point is **No. 1** on the map on your voucher."
+  ],
+  "hist": [
+   [
+    "**今晚：**下午**5:15**带语音导览的参观，**6:30**晚餐（Gerstner餐厅），**8:30**音乐会，大约**10:15**结束。",
+    "**Tonight:** **5:15 PM** palace tour with audioguide, **6:30 PM** dinner (Restaurant Gerstner), **8:30 PM** concert, ending around **10:15 PM**."
+   ],
+   [
+    "**语音导览：**每个房间门口有一个**号码牌**，在导览机上按这个号码就会播放那个房间的讲解。我没能确认导览机有没有**中文**，所以下面这个页面就是给妈妈准备的**中文讲解**，可以对着房间号码看。",
+    "**Audioguide:** every room has a **number** at the door; you type that number into the device to hear that room. I could not confirm that the audioguide has **Chinese**, so this page is the **Mandarin commentary** for Mom, matched to the room numbers."
+   ],
+   [
+    "**这座宫殿：**美泉宫是**哈布斯堡王朝**的夏宫。我们参观的是**二楼（主楼层）**，里面是皇帝**弗朗茨·约瑟夫**和皇后**伊丽莎白（茜茜）**的房间，还有女皇**玛丽亚·特蕾西亚**时代的华丽大厅。",
+    "**The palace:** Schönbrunn was the summer residence of the **Habsburgs**. The tour covers the **first floor (piano nobile)**: the rooms of Emperor **Franz Joseph** and Empress **Elisabeth (Sisi)**, and the grand halls from the time of Empress **Maria Theresa**."
+   ]
+  ],
+  "src": [
+   "off"
+  ],
+  "fun": [
+   [
+    "**参观前：**室内**不要大声说话，包和外套**可能要寄存**。拍照规定请看门口的牌子，很多宫殿房间**不让拍照**。",
+    "**Before you go in:** keep your voice down; bags and coats may have to be checked. Photo rules are posted at the door; many palace rooms are **no photography**."
+   ],
+   [
+    "**走路：**全程要走很多路和台阶，请穿舒服的鞋。房间的号码是按参观路线从小到大排的。",
+    "**Walking:** lots of walking and some steps, so wear comfortable shoes. Rooms are numbered in the order of the route."
+   ]
+  ]
+ },
+ {
+  "id": "w1",
+  "pose": [
+   "12",
+   "从守卫室开始",
+   "Starting at the Guards' Room"
+  ],
+  "zn": "1-3号 守卫室、台球室、核桃厅",
+  "cz": "1 Wachzimmer · 2 Billardzimmer · 3 Nussholzzimmer",
+  "en": "Rooms 1–3: Guards' Room, Billiard Room, Walnut Room",
+  "sign": "1 Guards' Room · 2 Billiard Room · 3 Walnut Room",
+  "look": [
+   "进门后先是几间不大的房间，墙上有深色木板和画。",
+   "The first rooms are modest, with dark wood panelling and paintings."
+  ],
+  "hist": [
+   [
+    "**1号守卫室：**皇帝弗朗茨·约瑟夫的**贴身卫兵**在这里守着通往皇帝房间的入口。房间里的火炉是从墙后面的通道添柴的，这样仆人不会进到房间里打扰。",
+    "**Room 1, Guards' Room:** the Emperor's personal guard watched the entrance to his apartments. The stove was fed from a passage behind the walls."
+   ],
+   [
+    "**2号台球室：**这是**等候觐见**的房间，墙上有三幅画，纪念**玛丽亚·特蕾西亚勋章**。",
+    "**Room 2, Billiard Room:** a **waiting room** for people who had an audience with the Emperor, with three paintings commemorating the **Order of Maria Theresa**."
+   ],
+   [
+    "**3号核桃厅：**皇帝在这里**接见**民众，有时一个上午接见**多达一百人**，每个人通常只有**几分钟**。",
+    "**Room 3, Walnut Room:** the Emperor received people here, sometimes **up to a hundred in one morning**, usually only for **a few minutes** each."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
+ },
+ {
+  "id": "fj",
+  "pose": [
+   "13",
+   "皇帝的一天",
+   "The Emperor's day"
+  ],
+  "zn": "4-5号 皇帝的书房和卧室",
+  "cz": "4 Arbeitszimmer · 5 Schlafzimmer des Kaisers",
+  "en": "Rooms 4–5: Franz Joseph's study and bedroom",
+  "sign": "4 Study · 5 Bedroom of the Emperor",
+  "look": [
+   "这两间是皇帝**最私人**的房间：一张大书桌，一张很简单的**铁床**。",
+   "The Emperor's most private rooms: a large desk and a very plain **iron bed**."
+  ],
+  "hist": [
+   [
+    "**4号书房：**弗朗茨·约瑟夫**天亮前就起床**在书桌前工作，常常**就在书桌上吃饭**。",
+    "**Room 4, Study:** Franz Joseph worked at this desk **from before dawn** and often **ate his meals** there."
+   ],
+   [
+    "**5号卧室：**皇帝过着**非常严格**的作息，睡的是**铁床**。**1916年他就在这个房间去世**，享年86岁。",
+    "**Room 5, Bedroom:** he kept a **very strict daily routine** and slept in an **iron bedstead**. He **died in this room in 1916**, aged 86."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
+ },
+ {
+  "id": "el",
+  "pose": [
+   "14",
+   "茜茜的房间",
+   "Sisi's rooms"
+  ],
+  "zn": "7-10号 伊丽莎白皇后（茜茜）的房间",
+  "cz": "7 Stiegenkabinett · 8 Toilettezimmer · 9 Ehezimmer · 10 Salon",
+  "en": "Rooms 7–10: Empress Elisabeth's rooms",
+  "sign": "7 Stairs Cabinet · 8 Dressing Room · 9 Marriage Bedroom · 10 Salon",
+  "look": [
+   "这几间比皇帝的房间**更柔和**：有花纹的墙、梳妆台，和一间**大婚卧室**。",
+   "These feel **softer** than the Emperor's rooms: patterned walls, a dressing table and the **marriage bedroom**."
+  ],
+  "hist": [
+   [
+    "**7号楼梯小间：**皇后的**书房**，她可以通过一道小楼梯去自己的房间。",
+    "**Room 7, Stairs Cabinet:** the Empress's **study**, with a small stair to her own rooms."
+   ],
+   [
+    "**8号梳妆室：**这里记录了茜茜**每天花很多时间保养头发和身材**的习惯。",
+    "**Room 8, Dressing Room:** it tells of Sisi's **daily beauty routine**, hours spent on her hair and figure."
+   ],
+   [
+    "**9号卧室：**这是为他们**1854年婚礼**布置的夫妻卧室。**10号沙龙**是皇后接待客人的客厅。",
+    "**Room 9, Bedroom:** furnished for their **1854 wedding**. **Room 10, Salon** was the Empress's reception room."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
+ },
+ {
+  "id": "fam",
+  "pose": [
+   "15",
+   "一家人吃饭",
+   "Family dining"
+  ],
+  "zn": "11-12号 玛丽·安托瓦内特厅和孩子们的房间",
+  "cz": "11 Marie-Antoinette-Zimmer · 12 Kinderzimmer",
+  "en": "Rooms 11–12: Marie Antoinette Room and Children's Room",
+  "sign": "11 Marie Antoinette Room · 12 Children's Room",
+  "look": [
+   "11号是**家庭餐厅**，12号墙上挂着**很多小姑娘**的画像。",
+   "Room 11 was the **family dining room**; Room 12 has portraits of **many young girls** on the walls."
+  ],
+  "hist": [
+   [
+    "**11号玛丽·安托瓦内特厅：**皇室一家在这里吃饭。弗朗茨·约瑟夫**喜欢传统的维也纳菜**，比如炖牛肉和炸肉排。",
+    "**Room 11, Marie Antoinette Room:** the imperial family dined here. Franz Joseph **preferred traditional Viennese dishes**."
+   ],
+   [
+    "**12号孩子们的房间：**挂着**玛丽亚·特蕾西亚女儿们**的画像。她一共有**十六个孩子**，其中**玛丽·安托瓦内特**后来成了法国王后。",
+    "**Room 12, Children's Room:** portraits of **Maria Theresa's daughters**. She had **sixteen children**, among them **Marie Antoinette**, later Queen of France."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
+ },
+ {
+  "id": "mir",
+  "pose": [
+   "17",
+   "六岁的莫扎特",
+   "Six-year-old Mozart"
+  ],
+  "zn": "16号 镜厅（莫扎特在这里演奏）",
+  "cz": "16 Spiegelsaal",
+  "en": "Room 16: Hall of Mirrors (Mozart played here)",
+  "sign": "16 Hall of Mirrors",
+  "look": [
+   "一个有**很多大镜子**的房间，镜框是**白色和金色**的。",
+   "A room with **big mirrors** in **white and gold** frames."
+  ],
+  "hist": [
+   [
+    "**1762年**，**六岁的莫扎特**在这个房间里为**女皇玛丽亚·特蕾西亚**演奏。",
+    "In **1762**, **six-year-old Mozart** played in this room for **Empress Maria Theresa**."
+   ],
+   [
+    "**14号黄厅**也值得看一眼，里面是**粉彩画**，画的是普通人家的孩子，作者是**利奥塔**。**17-19号玫瑰厅**挂着**罗萨**画的风景画。",
+    "Glance at **Room 14, Yellow Salon**: pastel portraits of middle-class children by **Liotard**. **Rooms 17–19, the Rosa Rooms**, hold landscapes by **Joseph Rosa**."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
+ },
+ {
+  "id": "gg",
+  "pose": [
+   "18",
+   "最大的一间",
+   "The biggest hall"
+  ],
+  "zn": "21号 大画廊（今晚音乐会的可能场地）",
+  "cz": "21 Große Galerie",
+  "en": "Room 21: Great Gallery (possible concert hall tonight)",
+  "sign": "21 Great Gallery",
+  "look": [
+   "**非常长、非常高**的大厅，天花板上是**彩色大壁画**，有很多**水晶吊灯**。",
+   "A **very long, very tall** hall with **colourful ceiling frescos** and **many chandeliers**."
+  ],
+  "hist": [
+   [
+    "**大画廊**是宫殿里的**舞厅和宴会厅**，有**洛可可**风格的壁画。**22号小画廊**是用来办较小庆祝活动的。",
+    "The **Great Gallery** was the **ballroom and banquet hall**, with **Rococo** frescos. **Room 22, the Small Gallery**, was for smaller celebrations."
+   ],
+   [
+    "**今晚的音乐会：**票上的地图写着音乐会**可能**在“**大画廊和白金厅**”，也可能在**橘园**。音乐会网站日历写的是**橘园（Orangerie）**，所以今晚大概率在橘园，请以现场告示为准。",
+    "**Tonight's concert:** the voucher map says the concert may be in the **Great Gallery and White-and-Gold Room** or in the **Orangery**. The concert calendar lists the **Orangery** for tonight, so that is most likely; follow the signs on site."
+   ]
+  ],
+  "src": [
+   "off",
+   "pc"
+  ]
+ },
+ {
+  "id": "ch",
+  "pose": [
+   "19",
+   "中国风的房间",
+   "Chinese-style rooms"
+  ],
+  "zn": "23-24号、28-29号 中国厅",
+  "cz": "23 Rundes Chinesisches Kabinett · 24 Ovales Chinesisches Kabinett · 28 Blauer Chinesischer Salon · 29 Vieux-Laque-Zimmer",
+  "en": "Rooms 23–24, 28–29: the Chinese Cabinets and Chinese salons",
+  "sign": "23 Round Chinese Cabinet · 24 Oval Chinese Cabinet · 28 Blue Chinese Salon · 29 Vieux-Laque Room",
+  "look": [
+   "墙上有**黑底金色的漆板**，还有**蓝白瓷器**，这是欧洲人想象中的“中国风”。**妈妈可以特别留意这几间。**",
+   "Walls with **black and gold lacquer panels** and **blue-and-white porcelain**: Europe's idea of Chinese style. **Mom may enjoy these rooms.**"
+  ],
+  "hist": [
+   [
+    "**23、24号中国小厅：**墙上是**漆板和瓷器**。这里是女皇**打牌**和开**国事会议**的地方。",
+    "**Rooms 23–24, Chinese Cabinets:** lacquer panels and porcelain. Here the Empress played **cards** and held **state conferences**."
+   ],
+   [
+    "**28号蓝色中国厅：**1918年，**末代皇帝卡尔一世**在这里宣布**放弃参与国家政务**。",
+    "**Room 28, Blue Chinese Salon:** in **1918** the last emperor, **Karl I**, renounced any part in government here."
+   ],
+   [
+    "**29号旧漆厅：**玛丽亚·特蕾西亚为纪念**丈夫弗朗茨一世（斯蒂芬）**而布置的**纪念房间**，墙上有**黑漆金花**的板。",
+    "**Room 29, Vieux-Laque Room:** Maria Theresa's **memorial room** for her husband, **Francis Stephen**, with black lacquer panels."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
+ },
+ {
+  "id": "nm",
+  "pose": [
+   "20",
+   "拿破仑住过",
+   "Napoleon stayed here"
+  ],
+  "zn": "30-32号 拿破仑厅、瓷器厅、百万厅",
+  "cz": "30 Napoleonzimmer · 31 Porzellanzimmer · 32 Millionenzimmer",
+  "en": "Rooms 30–32: Napoleon Room, Porcelain Room, Millions Room",
+  "sign": "30 Napoleon Room · 31 Porcelain Room · 32 Millions Room",
+  "look": [
+   "**32号百万厅**的墙是**深红棕色的玫瑰木**，嵌着**小小的彩色画**。",
+   "**Room 32, Millions Room**: walls of **dark rosewood** with **tiny coloured miniatures**."
+  ],
+  "hist": [
+   [
+    "**30号拿破仑厅：**拿破仑**两次占领维也纳**时住过这里。",
+    "**Room 30, Napoleon Room:** Napoleon stayed here during his **two occupations of Vienna**."
+   ],
+   [
+    "**31号瓷器厅：**小书房，墙上有**213幅钢笔画**。",
+    "**Room 31, Porcelain Room:** a small study with **213 pen-and-ink drawings**."
+   ],
+   [
+    "**32号百万厅：**因为墙面是**稀有的玫瑰木**，镶嵌着**印度-波斯风格的小画**，所以叫“百万厅”。",
+    "**Room 32, Millions Room:** named for its **rare rosewood panelling** with **Indo-Persian miniatures**."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
+ },
+ {
+  "id": "lt",
+  "pose": [
+   "21",
+   "还有这些房间",
+   "A few more rooms"
+  ],
+  "zn": "33-40号 其他房间（大旅程路线）",
+  "cz": "33 Gobelinsalon · 35 Roter Salon · 37 Reiches Zimmer · 40 Jagdzimmer",
+  "en": "Rooms 33–40: the rest of the Grand Tour",
+  "sign": "33 Gobelin Salon · 35 Red Salon · 37 Rich Room · 40 Hunting Room",
+  "look": [
+   "这些房间只在**较长的路线**里才有。如果你们的票是短的路线，可能**不会走到**这里。",
+   "These rooms are only on the **longer route**. If your tour is the shorter one, you may **not reach them**."
+  ],
+  "hist": [
+   [
+    "**33号戈布兰厅：**墙上是**布鲁塞尔挂毯**，画的是集市和港口的场景。**34号**是皇帝的母亲**索菲大公妃**的书房。",
+    "**Room 33, Gobelin Salon:** **Brussels tapestries** of market and harbour scenes. **Room 34** was the study of Franz Joseph's mother, **Archduchess Sophie**."
+   ],
+   [
+    "**37号富丽厅：**这里有**维也纳宫廷唯一保存下来的礼仪床**。**40号狩猎厅：**挂着狩猎主题的画像，因为哈布斯堡家族**爱好打猎**。",
+    "**Room 37, Rich Room:** the **only surviving bed of state** from the Viennese court. **Room 40, Hunting Room:** hunting portraits, since the Habsburgs **loved to hunt**."
+   ]
+  ],
+  "src": [
+   "off"
+  ],
+  "fun": [
+   [
+    "**哪条路线？**官方有两种票：**皇帝之旅（约22个房间）**和**大旅程（约40个房间）**。你们的凭证只写了“带语音导览的参观”，我不知道是哪一种。我是凭记忆写这个房间数的，**没有在官网上核实**。",
+    "**Which route?** The palace sells two tickets: the **Imperial Tour (about 22 rooms)** and the **Grand Tour (about 40 rooms)**. Your voucher only says tour with audioguide, so I do not know which. The room counts are from memory, **not verified on the website**."
+   ]
+  ]
+ },
+ {
+  "id": "ev",
+  "pose": [
+   "08",
+   "晚上的音乐会",
+   "Tonight's concert"
+  ],
+  "zn": "音乐会和晚餐",
+  "cz": "Orangerie Schönbrunn · Restaurant Gerstner",
+  "en": "Dinner and the concert",
+  "sign": "Orangerie Schönbrunn · Restaurant Gerstner",
+  "look": [
+   "**橘园**在宫殿旁边，Gerstner餐厅在票上地图的**2号**位置。",
+   "The **Orangery** is beside the palace; Restaurant Gerstner is **No. 2** on the voucher map."
+  ],
+  "hist": [
+   [
+    "**时间：**6:30晚餐，**音乐会8:30开始**，大约**10:15结束**。",
+    "**Times:** dinner 6:30, **concert 8:30**, ends about **10:15**."
+   ],
+   [
+    "**进场：**音乐会开始前**90分钟**可以进入场地和酒吧区，**30分钟前**才进音乐厅。**衣帽寄存是必须的，1欧元。**座位**不对号**，在买的票种范围内自由选座。",
+    "**Entry:** the venue and bar open **90 minutes** before; the hall opens **30 minutes** before. **Coat check is mandatory, 1 euro.** Seating is **free** within your ticket category."
+   ],
+   [
+    "**回酒店：**地铁**U4**从Schönbrunn站坐到Landstraße站，约17分钟，再走8分钟。",
+    "**Back to the hotel:** U4 from Schönbrunn to Landstraße (about 17 minutes), then an 8-minute walk."
+   ]
+  ],
+  "src": [
+   "pc"
+  ]
+ }
+];
+  var SIGNS = [["Eingang / Entrance", "入口"], ["Ausgang / Exit", "出口"], ["Garderobe / Cloakroom", "衣帽寄存"], ["WC / Toiletten", "洗手间"], ["Fotografieren verboten / No photos", "禁止拍照"], ["Audioguide", "语音导览"], ["Kassa / Tickets", "售票处"], ["Geschlossen / Closed", "关门"], ["Konzert / Concert", "音乐会"], ["Stiege / Stairs", "楼梯"]];
+  var SAYS = [["洗手间在哪里？", "Wo ist die Toilette?", "Where is the toilet?"], ["我们有5点15分的参观。", "Wir haben die Führung um 17:15.", "We have the 5:15 tour."], ["有中文的语音导览吗？", "Gibt es einen Audioguide auf Chinesisch?", "Is there an audioguide in Chinese?"], ["这里可以拍照吗？", "Darf man hier fotografieren?", "May I take photos here?"], ["衣帽间在哪里？", "Wo ist die Garderobe?", "Where is the cloakroom?"], ["谢谢！", "Danke!", "Thank you!"], ["你好", "Guten Tag", "Hello"]];
+
+  function F(t) { return t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[\[(.+?)\|(\d+)\]\]/g, '<a href="#" class="ph" data-i="$2">$1<span aria-hidden="true"> 📷</span></a>'); }
+  function carousel(s) {
+    if (!s.img) return '';
+    var sl = [[s.img, s.alt, s.alt, s.imgs]];
+    if (s.img2) sl.push([s.img2, s.alt2, s.alt2, s.imgs2]);
+    (GAL[s.id] || []).forEach(function (g) { sl.push(g); });
+    return '<div class="car" data-n="' + sl.length + '"><div class="slides">' + sl.map(function (g, i) {
+      var cap = g[1].split(' / ');
+      return '<figure><img ' + (i ? 'loading="lazy" ' : '') + 'src="img/klem/' + g[0] + '.jpg" alt="' + g[1] + '"><figcaption><b class="zh">' + cap[0] + '</b><b class="en">' + (cap[1] || cap[0]) + '</b><span class="cr">' + g[3] + '</span></figcaption></figure>'; }).join('') + '</div>' +
+      (sl.length > 1 ? '<button type="button" class="pv" aria-label="previous">‹</button><button type="button" class="nx" aria-label="next">›</button><span class="ct">1 / ' + sl.length + '</span>' : '') + '</div>';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.ph'); if (!a) return;
+    e.preventDefault();
+    var c = a.closest('.card'), sl = c.querySelector('.slides'); if (!sl) return;
+    sl.scrollTo({ left: (+a.dataset.i) * sl.clientWidth, behavior: 'smooth' });
+    c.querySelector('.car').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.car button'); if (!b) return;
+    var sl = b.parentNode.querySelector('.slides'); sl.scrollBy({ left: (b.className === 'nx' ? 1 : -1) * sl.clientWidth });
+  });
+  document.addEventListener('scroll', function (e) {
+    var sl = e.target; if (!sl.classList || !sl.classList.contains('slides')) return;
+    var ct = sl.parentNode.querySelector('.ct'); if (ct) ct.textContent = (Math.round(sl.scrollLeft / sl.clientWidth) + 1) + ' / ' + sl.parentNode.dataset.n;
+  }, true);
+  var cards = document.getElementById('cards'), grid = document.getElementById('grid');
+  var h = '', g = '';
+  S.forEach(function (s, n) {
+    var tl = '';
+    if (s.time) tl = '<h3><span class="zh">时间线</span><span class="en">Timeline</span></h3><ul class="tl">' + s.time.map(function (t) {
+      return '<li><b><span class="zh">' + t[0] + '</span><span class="en">' + t[1] + '</span></b><span class="zh">' + t[2] + '</span><span class="en">' + t[3] + '</span></li>'; }).join('') + '</ul>';
+    g += '<a class="tile" href="#' + s.id + '"><img loading="lazy" src="' + (s.img ? 'img/klem/' + s.img + '.jpg' : 'img/c' + s.pose[0] + '.svg') + '" alt="" style="' + (s.img ? '' : 'object-fit:contain;padding:10px;background:#fff') + '"><span class="tn">' + (n || '★') + '</span><span class="tt"><span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></span></a>';
+    h += '<section class="card" id="' + s.id + '" hidden><a class="back" href="#home">← <span class="zh">返回所有景点</span><span class="en">All stops</span></a>' +
+      carousel(s) +
+      '<div class="body"><h2><span class="num">' + (n || '★') + '</span><span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></h2>' +
+      '<div class="say zh"><button type="button" data-say="' + n + '" aria-pressed="false">▶ 听讲解</button><input type="range" class="seek" data-seek="' + n + '" min="0" max="0" value="0" step="1" aria-label="进度 / progress"><span class="pos" data-pos="' + n + '"></span></div><p class="nov zh">这个手机没有中文语音，请在手机设置里下载中文语音。</p>' +
+      '<div class="pose"><img src="img/c' + s.pose[0] + '.svg" alt="" width="84"><p><span class="zh">' + s.pose[1] + '</span><span class="en">' + s.pose[2] + '</span></p></div>' +
+      '<div class="sign"><span class="zh">牌子上写着：</span><span class="en">The sign says: </span><b>' + s.sign + '</b></div>' +
+      '<h3><span class="zh">怎么认出来</span><span class="en">How to recognise it</span></h3><p class="zh">' + F(s.look[0]) + '</p><p class="en">' + F(s.look[1]) + '</p>' +
+      '<h3><span class="zh">历史故事</span><span class="en">History</span></h3>' +
+      s.hist.map(function (p) { return '<p class="zh">' + F(p[0]) + '</p><p class="en">' + F(p[1]) + '</p>'; }).join('') + tl +
+      (s.fun ? '<h3><span class="zh">参观提示和小知识</span><span class="en">Tips and extras</span></h3><ul>' + s.fun.map(function (p) { return '<li><span class="zh">' + F(p[0]) + '</span><span class="en">' + F(p[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
+      (s.story ? '<h3><span class="zh">小故事（一般常识，未核实）</span><span class="en">Stories (general knowledge, unverified)</span></h3><p class="note zh">这些是流传很广的说法，我没有在官方网站上逐条核实，请当作故事来听。</p><p class="note en">Widely told stories I have not checked on official sites. Treat them as stories.</p><ul>' + s.story.map(function (p) { return '<li><span class="zh">' + F(p[0]) + '</span><span class="en">' + F(p[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
+      
+      '<p class="cap">Sources: ' + s.src.map(function (k) { return '<a href="' + SRC[k][1] + '" target="_blank" rel="noopener">' + SRC[k][0] + '</a>'; }).join(' · ') + '</p>' +
+      '<a class="back bottom" href="#home">← <span class="zh">返回所有景点</span><span class="en">All stops</span></a></div></section>';
+  });
+  cards.innerHTML = h; grid.innerHTML = g;
+  function view() {
+    var id = (location.hash || '#home').slice(1), found = S.some(function (x) { return x.id === id; });
+    if (typeof stop === 'function') stop();
+    document.getElementById('home').hidden = found;
+    Array.prototype.forEach.call(cards.children, function (c) { c.hidden = c.id !== id; });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', view);
+  document.getElementById('signs').innerHTML = SIGNS.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="zh">' + r[1] + '</td></tr>'; }).join('');
+  document.getElementById('says').innerHTML = SAYS.map(function (r) { return '<tr><td class="zh">' + r[0] + '</td><td><b>' + r[1] + '</b><br><span class="en">' + r[2] + '</span></td></tr>'; }).join('');
+  document.getElementById('credits').parentNode.innerHTML = '<span class="zh">讲解根据美泉宫官方语音导览文字改写。小肉桂插图来自 Cute Dreamy Store。</span><span class="en">Commentary paraphrased from the palace official audioguide text. Cinnamoroll clipart from Cute Dreamy Store.</span>';
+
+  // Chinese voiceover: the phone's own text-to-speech (no audio files, works offline once a Chinese voice is installed).
+  var TTS = 'speechSynthesis' in window ? window.speechSynthesis : null, rate = 1, cur = -1;
+  function zvoice() { var v = TTS.getVoices(); return v.filter(function (x) { return /^zh[-_]CN|^zh_CN|cmn/i.test(x.lang); })[0] || v.filter(function (x) { return /^zh/i.test(x.lang); })[0]; }
+  function script(s) {
+    var t = [s.zn];
+    t.push(s.look[0]);
+    s.hist.forEach(function (p) { t.push(p[0]); });
+    if (s.time) s.time.forEach(function (x) { t.push(x[0] + '，' + x[2]); });
+    if (s.fun) s.fun.forEach(function (x) { t.push(x[0]); });
+    return t.join('。 ').replace(/\[\[(.+?)\|\d+\]\]/g, '$1').replace(/\*\*/g, '').replace(/。。/g, '。').replace(/\(Mucha\)|（Mucha）/g, '').replace(/[“”]/g, '');
+  }
+  function chunks(txt) { return (txt.match(/[^。！？]+[。！？]?/g) || []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function setBtn(n, on) { var b = document.querySelector('[data-say="' + n + '"]'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '■ 停止' : '▶ 听讲解'; } }
+  var gen = 0;
+  function seekEl(n) { return document.querySelector('[data-seek="' + n + '"]'); }
+  function posLab(n, k, N) { var l = document.querySelector('[data-pos="' + n + '"]'); if (l) l.textContent = (k + 1) + ' / ' + N; }
+  function stop() { if (!TTS) return; gen++; TTS.cancel(); if (cur >= 0) setBtn(cur, false); cur = -1; }
+  function play(n, from) {
+    var v = zvoice();
+    var nov = document.querySelectorAll('.nov');
+    if (!v && TTS.getVoices().length) { nov[n].style.display = 'block'; }
+    var was = cur; stop(); if (was === n && from == null) return;
+    var sk = seekEl(n), parts = chunks(script(S[n])), N = parts.length, my = gen;
+    if (from == null) { from = +sk.value || 0; if (from >= N - 1) from = 0; }
+    cur = n; setBtn(n, true); sk.max = N - 1; sk.value = from; posLab(n, from, N);
+    parts.forEach(function (c, k) {
+      if (k < from) return;
+      var u = new SpeechSynthesisUtterance(c); u.lang = 'zh-CN'; if (v) u.voice = v; u.rate = rate;
+      u.onstart = function () { if (gen === my) { sk.value = k; posLab(n, k, N); } };
+      u.onend = function () { if (gen === my && k === N - 1) { setBtn(n, false); cur = -1; sk.value = 0; posLab(n, 0, N); } };
+      TTS.speak(u);
+    });
+  }
+  if (TTS) {
+    document.getElementById('spd').hidden = false;
+    document.querySelectorAll('[data-say]').forEach(function (b) { b.addEventListener('click', function () { play(+b.dataset.say); }); });
+    document.querySelectorAll('[data-seek]').forEach(function (r) {
+      var n = +r.dataset.seek, N = chunks(script(S[n])).length; r.max = N - 1; posLab(n, 0, N);
+      r.addEventListener('input', function () { posLab(n, +r.value, N); });
+      r.addEventListener('change', function () { play(n, +r.value); });
+    });
+    var sb = document.querySelectorAll('#spd button');
+    function setRate(r) { rate = r; sb.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.r === r); }); try { localStorage.setItem('castleRate', r); } catch (e) {} }
+    sb.forEach(function (b) { b.addEventListener('click', function () { setRate(+b.dataset.r); if (cur >= 0) { var n = cur; play(n, +seekEl(n).value); } }); });
+    var sr = 1; try { sr = +localStorage.getItem('castleRate') || 1; } catch (e) {} setRate(sr);
+    TTS.getVoices(); window.addEventListener('pagehide', stop);
+  } else { document.querySelectorAll('.say').forEach(function (e) { e.style.display = 'none'; }); }
+
+  var body = document.body, btns = document.querySelectorAll('.lang button');
+  function set(l) {
+    body.dataset.l = l; document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
+    try { localStorage.setItem('castleLang', l); } catch (e) {}
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
+  var l = 'zh'; try { l = localStorage.getItem('castleLang') || 'zh'; } catch (e) {}
+  set(l); view();
+})();
+</script>
+</body>
+</html>
