@@ -109,7 +109,6 @@ window.TRIP = {
     'hil-sch': { c: 'Vienna', t: 'U4 from Landstraße to Schönbrunn (about 17 min), then a 7 min walk. About 30 min.' },
     'sch-hil': { c: 'Vienna', t: 'U4 from Schönbrunn to Landstraße (about 17 min), then an 8 min walk. About 30 min. Runs until after midnight.' },
     'rat-hil': { c: 'Vienna', t: 'Tram 71 from Rathausplatz/Burgtheater to Unteres Belvedere (about 15 min), then a 3 min walk. About 20 min.' },
-    'hil-vie': { c: 'Vienna', t: '8 min walk to Wien Mitte, then the CAT express train, 16 min nonstop. About 30 min.' }
   },
 
   // Minimum per receipt for tax-free shopping (VAT refund), per city/country.
@@ -308,7 +307,7 @@ window.TRIP = {
 
     { d: '2026-12-26', t: 'Departure', c: 'Vienna → home', legs: ['ol', 'ob'], pins: ['hil', 'vie'],
       tip: 'Check out and be ready by 8:45 AM. Aim to be at VIE about 2½ h before the first flight.',
-      it: [['6:45 AM', 'Wake up; breakfast 7:15–8:00.'], ['8:30 AM', 'Check out; ready by 8:45.'], ['9:00 AM', 'Leave for VIE by Uber, or the CAT train from Wien Mitte (16 min).', 'hil'],
+      it: [['6:45 AM', 'Wake up; breakfast 7:15–8:00.'], ['8:30 AM', 'Check out; ready by 8:45.'], ['9:00 AM', 'Uber to VIE. Allow at least 45 min for the ride; arrive about 9:45.', 'hil'],
            ['9:45 AM', 'Tax-free refund (receipt minimums: Germany over €50, Czechia over 2,000 CZK, Austria over €75): validate the forms at the DEV kiosks before bag check-in (passport and boarding pass). Carry-on items: DEV counter by the gate after security. Then take the refund at Interchange.', 'vie'],
            ['12:15 PM', 'Flight home to Los Angeles.', 'vie'],
            ['1:00 PM', 'Flight on to Beijing.', 'vie']] }

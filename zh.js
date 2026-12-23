@@ -349,7 +349,7 @@ window.ZH = {
 "Each receipt must be over €50 (German customs).": "单张收据须超过€50(德国海关规定)。",
 "Each receipt must be over 2,000 CZK, about €80.": "单张收据须超过2,000捷克克朗,约€80。",
 "Each receipt must be over €75.": "单张收据须超过€75。",
-"Leave for VIE by Uber, or the CAT train from Wien Mitte (16 min).": "打Uber去VIE,或从Wien Mitte乘CAT机场快线(16分钟)。",
+"Uber to VIE. Allow at least 45 min for the ride; arrive about 9:45.": "打Uber去VIE,车程至少预留45分钟;约9:45到达。",
 "Flight home to Los Angeles.": "飞回洛杉矶。",
 "Flight on to Beijing.": "继续飞往北京。"
 };
