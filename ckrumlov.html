@@ -1846,7 +1846,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   cards.innerHTML = h; grid.innerHTML = g;
   function view() {
     var id = (location.hash || '#home').slice(1), found = S.some(function (x) { return x.id === id; });
-    if (typeof stop === 'function') stop();
+    if (typeof stop === 'function' && !keep) stop();
     document.getElementById('home').hidden = found;
     Array.prototype.forEach.call(cards.children, function (c) { c.hidden = c.id !== id; });
     window.scrollTo(0, 0);
@@ -1869,7 +1869,9 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   }
   function chunks(txt) { return (txt.match(/[^。！？]+[。！？]?/g) || []).map(function (x) { return x.trim(); }).filter(Boolean); }
   function setBtn(n, on) { var b = document.querySelector('[data-say="' + n + '"]'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '■ 停止' : '▶ 听讲解'; } }
-  var gen = 0;
+  var gen = 0, keep = false;
+  // Autoplay: when a card finishes, open the next card and keep reading until the user presses stop.
+  function advance(m) { keep = true; location.hash = '#' + S[m].id; setTimeout(function () { keep = false; play(m, 0); }, 200); }
   function seekEl(n) { return document.querySelector('[data-seek="' + n + '"]'); }
   function posLab(n, k, N) { var l = document.querySelector('[data-pos="' + n + '"]'); if (l) l.textContent = (k + 1) + ' / ' + N; }
   function stop() { if (!TTS) return; gen++; TTS.cancel(); if (cur >= 0) setBtn(cur, false); cur = -1; }
@@ -1885,7 +1887,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       if (k < from) return;
       var u = new SpeechSynthesisUtterance(c); u.lang = 'zh-CN'; if (v) u.voice = v; u.rate = rate;
       u.onstart = function () { if (gen === my) { sk.value = k; posLab(n, k, N); } };
-      u.onend = function () { if (gen === my && k === N - 1) { setBtn(n, false); cur = -1; sk.value = 0; posLab(n, 0, N); } };
+      u.onend = function () { if (gen === my && k === N - 1) { setBtn(n, false); cur = -1; sk.value = 0; posLab(n, 0, N); if (n + 1 < S.length) advance(n + 1); } };
       TTS.speak(u);
     });
   }
