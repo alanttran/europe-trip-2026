@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>家具博物馆中文导览 · Furniture Museum guide</title>
+<meta name="description" content="维也纳家具博物馆（Möbel Museum Wien）中文导览：宫廷家具、各种风格、中国漆器和中国风。Vienna Furniture Museum guide in Mandarin and English">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7fbff,#0f1c33);--ink:light-dark(#1d3a5a,#e8f3ff);--mut:light-dark(#4f6b8a,#a9c0dc);--line:light-dark(#cfe4f5,#27406a);--card:light-dark(#e9f4fd,#172a48);--spruce:#2b78bd;--red:#d6457c;--h1:light-dark(#9bd5f7,#1d3f73);--h2:light-dark(#d8eefc,#142a4f);--hink:light-dark(#17476e,#f1f8ff)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Nunito,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--spruce)}
+header{background:linear-gradient(180deg,var(--h1),var(--h2));color:var(--hink);padding:16px max(5vw,16px) 28px;text-align:center}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+header img{width:92px;height:auto;margin:6px auto 0;display:block}
+h1{margin:6px 0 2px;font-size:clamp(26px,7vw,36px);line-height:1.25}
+header p{margin:0;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:0 max(4vw,14px) 40px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.lang{display:flex;gap:6px;margin-bottom:6px}
+.lang button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:800;color:var(--ink);font-size:18px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:18px 0;overflow:hidden}
+.card .pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 35%;background:var(--line)}
+.card .pic.tall{aspect-ratio:16/11}
+.card .body{padding:14px 16px 18px}
+.num{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;margin-right:8px;font-size:18px}
+h2{margin:0 0 4px;font-size:24px;line-height:1.3}
+.sign{margin:6px 0 10px;padding:8px 10px;border-radius:12px;background:light-dark(#fff,#0f1c33);border:1px dashed var(--spruce);font-size:15px}
+.sign b{color:var(--red)}
+h3{margin:14px 0 4px;font-size:18px;color:var(--spruce)}
+p{margin:6px 0}
+ul{margin:4px 0;padding-left:22px}
+li{margin:4px 0}
+.en{color:var(--mut);font-size:15.5px}
+.zh{font-size:19px}
+body[data-l=zh] .en{display:none}
+body[data-l=en] .zh{display:none}
+body[data-l=both] .en{border-left:3px solid var(--line);padding-left:9px;margin-top:2px}
+body[data-l=en] .en,body[data-l=en] .sign{color:var(--ink);font-size:17px}
+.cap{font-size:12px;color:var(--mut);margin:6px 0 0}
+.cap a{color:inherit}
+.tl{list-style:none;padding:0;border-left:3px solid var(--spruce);margin:8px 0 0 8px}
+.tl li{padding:0 0 10px 14px;position:relative}
+.tl li:before{content:"";position:absolute;left:-9px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--red)}
+.tl b{display:block;color:var(--spruce)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:36%;font-weight:700}
+.alan{border-color:var(--red)}
+.say{display:flex;gap:8px;align-items:center;margin:8px 0}
+.say button{min-height:48px;padding:0 18px;border-radius:24px;border:0;background:var(--spruce);color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer}
+.say button[aria-pressed=true]{background:var(--red)}
+.say .seek{flex:1;min-width:0;height:32px;accent-color:var(--spruce)}
+.say .pos{font-size:14px;min-width:3.6em;text-align:right;opacity:.75}
+.say{flex-wrap:wrap}
+.spd{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:15px}
+.spd button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.spd button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}
+.nov{display:none;color:var(--red);font-size:15px;margin:4px 0}
+@media(prefers-reduced-motion:no-preference){.slides{scroll-behavior:smooth}}
+.car{position:relative;background:#000}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:none;width:100%;margin:0;scroll-snap-align:center;background:light-dark(#fff,#0f1c33)}
+.slides img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#111}
+.slides figcaption{padding:8px 14px 10px;font-size:15px;min-height:70px}
+.slides figcaption .cr{display:block;font-size:11.5px;color:var(--mut);margin-top:3px}
+.car button{position:absolute;top:calc((100% - 80px) / 2 - 22px);width:44px;height:44px;border-radius:22px;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:24px;cursor:pointer}
+.car .pv{left:6px}.car .nx{right:6px}
+.car .ct{position:absolute;top:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:10px;padding:2px 9px;font-size:13px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.tile{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.tile .tn{position:absolute;top:8px;left:8px;min-width:30px;padding:0 6px;padding:0 6px;padding:0 6px;height:30px;border-radius:15px;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
+.tile .tt{display:block;padding:8px 10px 10px;font-weight:800;line-height:1.3}
+.tile .zh{font-size:17px}
+.tile .en{font-size:14px}
+.back{display:block;padding:12px 16px;font-weight:800;font-size:18px;text-decoration:none;background:var(--card);border-bottom:1px solid var(--line)}
+.back.bottom{margin:18px -16px -18px;border-top:1px solid var(--line);border-bottom:0}
+.pose{display:flex;gap:10px;align-items:center;margin:10px 0;padding:8px 12px;border-radius:16px;background:light-dark(#fff,#0f1c33);border:1px solid var(--line)}
+.pose img{flex:none;height:auto}
+.pose p{margin:0;font-weight:700}
+.know{margin:14px 0}
+.know ul{padding-left:20px}
+.card[hidden],#home[hidden],.spd[hidden]{display:none}
+strong{font-weight:800;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+p.note{font-size:.85em;opacity:.75;margin:2px 0}
+a.ph{color:var(--spruce);font-weight:700;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.gtk summary{cursor:pointer;font-size:24px;font-weight:800;line-height:1.3;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.gtk summary::-webkit-details-marker{display:none}
+.gtk summary::after{content:'▾';margin-left:auto;color:var(--spruce);transition:transform .2s}
+.gtk[open] summary::after{transform:rotate(180deg)}
+.gtk summary .zh,.gtk summary .en{font-size:inherit;color:inherit}
+details.body ul{padding-left:22px}
+details.body .note{font-size:.85em;opacity:.75}
+details.body>summary{cursor:pointer;font-size:1.25em;font-weight:800;list-style:none;padding:12px 16px}
+details.body>summary::-webkit-details-marker{display:none}
+details.body>summary:before{content:"▸ ";color:var(--spruce)}
+details.body[open]>summary:before{content:"▾ "}
+details.body .hint{font-size:.6em;font-weight:600;opacity:.7}
+details.body>:not(summary){margin-left:16px;margin-right:16px}
+details.body>:last-child{margin-bottom:16px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
+</style>
+</head>
+<body data-l="zh">
+<header>
+  <div class="top"><a href="index.html">← <span class="zh">返回行程地图</span><span class="en"> Back to trip map</span></a></div>
+  <img src="img/c07.svg" alt="">
+  <h1><span class="zh">家具博物馆中文导览</span><span class="en">Furniture Museum guide</span></h1>
+  <p><span class="zh">皇帝坐过的椅子、各种家具风格，还有中国漆器的故事</span><span class="en">Imperial chairs, furniture styles, and the story of Chinese lacquer.</span></p>
+</header>
+<main>
+  <div class="bar">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="zh">中文</button>
+      <button type="button" data-set="both">中文 + English</button>
+      <button type="button" data-set="en">English</button>
+    </div>
+    <div class="spd zh" id="spd" hidden><span>语速：</span><button type="button" data-r="0.8">慢</button><button type="button" data-r="1">正常</button></div>
+  </div>
+  <div id="home">
+  <section class="card know"><div class="body">
+    <details class="gtk"><summary><span class="zh">先知道这些</span><span class="en">Good to know</span></summary>
+    <img src="img/c21.svg" alt="" width="110" style="float:right;margin:0 0 6px 8px">
+    <ul class="zh">
+      <li><b>这是什么：</b>维也纳<b>家具博物馆</b>（Möbel Museum Wien），原来是哈布斯堡宫廷的<b>家具仓库</b>。你们已经去过了，所以这份导览是<b>回顾</b>：每件东西是什么、什么风格、背后的历史。</li>
+      <li><b>怎么用：</b>卡片按<b>官方展厅的名字</b>排，从<b>巴洛克</b>到<b>现代</b>，<b>不是楼层路线</b>。你看到的顺序可能不同，没关系。</li>
+      <li><b>中国线索：</b>看<b>第3、4、5张卡片</b>：女皇玛丽亚·特蕾西亚时代，<b>中国漆器、屏风和瓷器</b>在宫廷里是最奢侈的东西。第4张最详细。</li>
+      <li><b>照片：</b>来自维基共享资源。有几张是<b>美泉宫</b>或<b>别的博物馆</b>的，图片说明里都写了，是为了让你看到<b>样子</b>。</li>
+      <li>每张卡片上有<b>▶ 听讲解</b>，让手机念中文。</li>
+    </ul>
+    <ul class="en">
+      <li><b>What it is:</b> Vienna's <b>furniture museum</b> (Möbel Museum Wien), formerly the Habsburg court's <b>furniture depot</b>. You have already been, so this guide is a <b>look back</b>: what each thing is, its style and its history.</li>
+      <li><b>How to use this:</b> the cards follow the <b>official section names</b>, from <b>Baroque</b> to <b>modern</b>, <b>not a floor route</b>. Your order of rooms may differ, which is fine.</li>
+      <li><b>The Chinese thread:</b> see <b>cards 3, 4 and 5</b>: in Maria Theresa's time <b>Chinese lacquer, screens and porcelain</b> were the court's top luxuries. Card 4 has the most detail.</li>
+      <li><b>Photos</b> are from Wikimedia Commons. A few are of <b>Schönbrunn</b> or <b>other museums</b>, always captioned, to show <b>the look</b>.</li>
+      <li>Each card has <b>▶ 听讲解</b> so the phone reads it in Chinese.</li>
+    </ul>
+  </details></div></section>
+  <div id="grid"></div>
+  
+  <section class="card"><div class="body">
+    <h2><span class="zh">家具德语词</span><span class="en">Furniture words</span></h2>
+    <p class="zh">展厅牌子上常见的德语词：</p>
+    <table id="signs"></table>
+  </div></section>
+  <section class="card alan"><div class="body">
+    <h2>For Alan (English only)</h2>
+    <ul style="font-size:15.5px">
+      <li><b>Which museum.</b> I took "the furniture museum" to be the Möbel Museum Wien (Hofmobiliendepot, Andreasgasse 7). The cards follow the official section names, not the floor plan (the site gives none), so Mom may meet the rooms in a different order. I do not know which rooms you actually saw.</li>
+      <li><b>Chinese influence, what is solid.</b> The official site names <b>East Asian lacquer work</b> in the Maria Theresa Room, and it is the only Asian item the site lists. A Chinese folding screen is photographed in the museum on Commons (room not stated). The court-wide story (Far Eastern lacquer, porcelain and silk as top luxuries under Maria Theresa, called "Indianisch", lacquer cut up and set into panelling) is from habsburger.net. The Vieux-Laque Room, the two Chinese Cabinets (Kangxi-period coromandel lacquer, 1743 to 1764 rebuilding, the 1754 porcelain-cabinet visit) and the Porcelain Room are from Schönbrunn's own page, Wikipedia and habsburger.net. Those rooms are at Schönbrunn, not in the museum, and the photos on card 4 slides 2 to 4 are Schönbrunn.</li>
+      <li><b>Tonight.</b> Your notes say tonight's highlights tour probably ends in the Great Gallery, so these rooms may not be on the route. Card 4 links to our Schönbrunn guide for them.</li>
+      <li><b>Unverified.</b> Items marked "general knowledge, unchecked" (Biedermeier name, how lacquer is made, the "coromandel" name, Vienna's 1718 porcelain factory, the 1900 Secession Japanese exhibition, Vienna and the Turks) are from memory, not looked up. Several museum details (Sisi's scales and fan, the oldest Thonet 14, the Café Museum chair, sitting in the Biedermeier room) are from one visitor's review and are marked.</li>
+      <li><b>Photos</b> are Wikimedia Commons. Stand-ins, all captioned: Schönbrunn rooms, Thonet chairs (a street photo and the MAK), Hoffmann chairs (other museums). The old depot picture is the building at Mariahilfer Straße 88, not the museum.</li>
+      <li><b>Not covered:</b> the 2026 special exhibition "MADE IN AUSTRIA. Furniture Design 1948 to 1960", the postwar rooms and the interwar section (only named in card 13).</li>
+    </ul>
+  </div></section>
+  </div>
+  <div id="cards"></div>
+</main>
+<footer>
+  <p><span id="credits"></span></p>
+</footer>
+<script>
+(function () {
+  // Stop data. z = Chinese, e = English. Photos are in img/fm/.
+  var SRC = {"mm": ["Möbel Museum Wien (official site)", "https://www.moebelmuseumwien.at/en"], "wi": ["Vienna Tourist Board: Imperial Furniture Collection", "https://www.wien.info/en/sightseeing/sights/imperial/furniture-collection-346560"], "hb": ["habsburger.net: The emperor's furniture", "https://www.habsburger.net/en/chapter/emperors-furniture-hofmobiliendepot"], "hbc": ["habsburger.net: The allure of the exotic (Habsburgs and all things Chinese)", "https://www.habsburger.net/en/chapter/allure-exotic-habsburgs-and-fashion-all-things-chinese"], "bm": ["Austrian ministry (Bundesmobilienverwaltung): History", "https://bmwet.gv.at/en/Topics/CulturalHeritage/Bundesmobilienverwaltung/History.html"], "wp": ["Wikipedia: Imperial Furniture Collection", "https://en.wikipedia.org/wiki/Imperial_Furniture_Museum"], "cc": ["Wikipedia: Chinese Cabinets in Schönbrunn Palace", "https://en.wikipedia.org/wiki/Chinese_Cabinets_in_Sch%C3%B6nbrunn_Palace"], "vl": ["Schönbrunn: Vieux-Laque Room (official)", "https://www.schoenbrunn.at/en/about-schoenbrunn/the-palace/tour-of-the-palace/vieux-laque-room"], "vv": ["Visiting Vienna: Hofmobiliendepot highlights (one visitor's review)", "https://www.visitingvienna.com/sights/museums/hofmobilien-highlights/"], "cm": ["Wikimedia Commons: Interior of the Imperial Furniture Collection (photo captions)", "https://commons.wikimedia.org/wiki/Category:Interior_of_the_Imperial_Furniture_Collection"]};
+  var GAL = {"chi": [["oval", "（美泉宫，不是这个博物馆）椭圆形中国厅 / (Schönbrunn, not this museum) the Oval Chinese Cabinet", "（美泉宫，不是这个博物馆）椭圆形中国厅 / (Schönbrunn, not this museum) the Oval Chinese Cabinet", "Wikimedia Commons, CC BY-SA 2.0, <a href=\"https://commons.wikimedia.org/wiki/File:Oval_Chinese_Cabinet_in_Sch%C3%B6nbrunn_castle.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"], ["cc", "（美泉宫）中国厅，女皇在这里和大臣商量事情 / (Schönbrunn) the Chinese Cabinets, where Maria Theresa met her ministers", "（美泉宫）中国厅，女皇在这里和大臣商量事情 / (Schönbrunn) the Chinese Cabinets, where Maria Theresa met her ministers", "Wikimedia Commons, CC BY-SA 2.0, <a href=\"https://commons.wikimedia.org/wiki/File:Austria-00184_-_Chinese_Cabinets_%289163521695%29.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"], ["vl", "（美泉宫）旧漆厅：中国黑金漆板 / (Schönbrunn) the Vieux-Laque Room: Chinese black-and-gold lacquer panels", "（美泉宫）旧漆厅：中国黑金漆板 / (Schönbrunn) the Vieux-Laque Room: Chinese black-and-gold lacquer panels", "Wikimedia Commons, CC BY-SA 2.0, <a href=\"https://commons.wikimedia.org/wiki/File:Austria-00689M_%2820571603908%29.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"]], "bie": [["b25", "比德迈尔客厅，1830年：圆桌和蓝色软垫椅 / A Biedermeier salon, 1830: round table and blue upholstered chairs", "比德迈尔客厅，1830年：圆桌和蓝色软垫椅 / A Biedermeier salon, 1830: round table and blue upholstered chairs", "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_Mayerling_24042013_25.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"], ["b26", "少女房间，1830年 / A young girl's room, 1830", "少女房间，1830年 / A young girl's room, 1830", "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_Mayerling_24042013_26.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"]], "sofa": [["b32", "维也纳咖啡馆的20支烟斗架 / A Viennese coffeehouse stand for 20 pipes", "维也纳咖啡馆的20支烟斗架 / A Viennese coffeehouse stand for 20 pipes", "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_Mayerling_24042013_32.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"], ["sp", "比德迈尔时代的痰盂 / Biedermeier spittoons", "比德迈尔时代的痰盂 / Biedermeier spittoons", "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_24042013_03.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"]], "sisi": [["por", "Portois & Fix 的椅子，1874年，美泉宫皇后的客厅 / Chair by Portois & Fix, 1874, for the Empress's salon at Schönbrunn", "Portois & Fix 的椅子，1874年，美泉宫皇后的客厅 / Chair by Portois & Fix, 1874, for the Empress's salon at Schönbrunn", "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_24042013_16.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"], ["cot", "皇后孩子们的婴儿床 / The cot for the Empress's children", "皇后孩子们的婴儿床 / The cot for the Empress's children", "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_24042013_17.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"]], "mod": [["sitz", "（样子参考）霍夫曼的“坐的机器”，1908年的设计 / (For reference) Hoffmann's “Sitzmaschine”, a 1908 design", "（样子参考）霍夫曼的“坐的机器”，1908年的设计 / (For reference) Hoffmann's “Sitzmaschine”, a 1908 design", "Wikimedia Commons, GFDL, <a href=\"https://commons.wikimedia.org/wiki/File:MAKK_Josef_Hoffmann_M_670.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"]], "fun": [["ret", "室内厕所（Laurenz Mayers Söhne，维也纳）/ A room toilet by Laurenz Mayers Söhne, Vienna", "室内厕所（Laurenz Mayers Söhne，维也纳）/ A room toilet by Laurenz Mayers Söhne, Vienna", "Wikimedia Commons, CC BY-SA 4.0, <a href=\"https://commons.wikimedia.org/wiki/File:Hofmobiliendepot_Wien_Zimmerretirade.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"], ["depot", "走廊里的仓库架子 / Depot shelving along a corridor", "走廊里的仓库架子 / Depot shelving along a corridor", "Wikimedia Commons, CC BY-SA 4.0, <a href=\"https://commons.wikimedia.org/wiki/File:Hofmobiliendepot_Wien_04.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"]]};
+  var S = [
+ {
+  "id": "ov",
+  "rn": "★",
+  "pose": [
+   "10",
+   "先认一认这个博物馆！",
+   "First, what is this museum?"
+  ],
+  "zn": "家具博物馆：哈布斯堡皇室的“家具仓库”",
+  "cz": "Möbel Museum Wien (Hofmobiliendepot)",
+  "en": "The Furniture Museum: the Habsburg court's own furniture depot",
+  "sign": "Möbel Museum Wien · Hofmobiliendepot (Andreasgasse 7)",
+  "look": [
+   "这里原来是皇室的**家具仓库**，现在是博物馆。展出的是**真正用过的东西**：皇帝的宝座、皇后的婴儿床、台球桌，还有王宫里的普通桌椅。它还展示**从巴洛克到现代**的维也纳家具样式，一路走下来，就像看一部**坐着的历史**。",
+   "This used to be the court's **furniture storage**, and now it is a museum. Everything was **really used**: emperors' thrones, imperial cots, billiard tables and plain palace chairs. It also shows **Viennese furniture styles from Baroque to modern**, like a history of Austria told through things you sit on."
+  ],
+  "hist": [
+   [
+    "**为什么要有“家具仓库”：**十九世纪以前，王宫里**很少有固定的家具**。宫廷搬到哪里，家具就**跟着搬到哪里**，由专门的人布置房间、挂挂毯、铺地毯，所以很多家具磨坏或丢失了。",
+    "**Why a furniture depot:** before the 19th century palaces had **little permanent furniture**. When the court moved, the furniture **moved with it**; specialist staff set up rooms, hung tapestries and laid carpets, so a lot of it wore out or got lost."
+   ],
+   [
+    "**1747年：**女皇**玛丽亚·特蕾西亚**设立了第一位**宫廷家具总管**，负责登记、保养和运输家具。**1809年**这个部门改名为宫廷家具局，开始为皇室**购买新家具**。",
+    "**1747:** Empress **Maria Theresa** appointed the first **court furniture inspector** to catalogue, look after and transport the furniture. In **1809** the office became the Court Furniture Directorate and began **buying new pieces**."
+   ],
+   [
+    "**1901年：**在玛丽亚希尔夫大街88号建成**中央仓库**，带工场和马车房，存放暂时不用的家具。**1919/20年**帝国结束，藏品归**奥地利共和国**。**1924年**对外开放了第一批展厅。",
+    "**1901:** a **central depot** with workshops and a coach house opened at Mariahilfer Straße 88 for furniture not in use. In **1919/20**, after the monarchy ended, the stock passed to the **Republic of Austria**. The first showrooms opened to the public in **1924**."
+   ],
+   [
+    "**1998年：**经过五年改建，重新开放为现在的“**Möbel Museum Wien**”（维也纳家具博物馆）。展览楼在**安德烈亚斯小巷7号**（Andreasgasse 7）。官网的虚拟导览分**地面层、一层、二层**，但没有写哪个厅在哪一层，所以下面的卡片按**官方展厅名称**排，不按楼层。",
+    "**1998:** after five years of rebuilding it reopened as the **Möbel Museum Wien**. The exhibition building is at **Andreasgasse 7**. The official site's virtual tour has **three floors** (ground, 1st, 2nd) but does not say which room is on which, so the cards follow the **official section names**, not floors."
+   ],
+   [
+    "**今天还在用：**奥地利共和国的部长们可以**借皇室家具**布置办公室，大使馆和电影公司也会借。有些哈布斯堡家具现在还用在**国家接待活动**上。",
+    "**Still in use today:** Austrian ministers can **borrow imperial furniture** for their offices, and embassies and film companies borrow too. Some Habsburg pieces are still used at **official state receptions**."
+   ]
+  ],
+  "time": [
+   [
+    "约1650–1700 · 巴洛克",
+    "c.1650–1700 · Baroque",
+    "黑色木柜、宝石镶嵌、雕花（第2张卡片）。",
+    "Black cabinets, stone inlay, carving (card 2)."
+   ],
+   [
+    "1740–1780 · 洛可可与中国风",
+    "1740–1780 · Rococo and Chinoiserie",
+    "女皇玛丽亚·特蕾西亚的时代：曲线、镀金、**东亚漆器**（第3、4张卡片）。",
+    "Maria Theresa's time: curves, gilding, **East Asian lacquer** (cards 3 and 4)."
+   ],
+   [
+    "约1800–1815 · 帝国风格",
+    "c.1800–1815 · Empire",
+    "直线、狮爪脚、狮身人面像（第6张卡片）。",
+    "Straight lines, lion-paw feet, sphinxes (card 6)."
+   ],
+   [
+    "约1815–1850 · 比德迈尔",
+    "c.1815–1850 · Biedermeier",
+    "朴素、舒适、给家里人用的家具（第7、8张卡片）。",
+    "Plain, comfortable furniture for family life (cards 7 and 8)."
+   ],
+   [
+    "19世纪下半叶 · 历史主义",
+    "later 19th century · Historicism",
+    "弗朗茨·约瑟夫时代：仿文艺复兴、仿洛可可（第9–11张卡片）。",
+    "Franz Joseph's time: neo-Renaissance and neo-Rococo styles (cards 9–11)."
+   ],
+   [
+    "约1900 · 维也纳现代",
+    "c.1900 · Vienna Modern",
+    "瓦格纳、霍夫曼、路斯，弯木椅（第12、13张卡片）。",
+    "Wagner, Hoffmann, Loos, bentwood chairs (cards 12 and 13)."
+   ]
+  ],
+  "fun": [
+   [
+    "**今晚和圣诞节的联系：**今晚去的**美泉宫**里的家具，就是这个博物馆管理的那一类。12月25日去的**美景宫**里的家具，这里也有（“欧根亲王厅”）。",
+    "**Link to the next days:** tonight's **Schönbrunn** furniture is the kind this museum looks after. Furniture from the **Belvedere** is here too (the “Prince Eugene Room”), and you visit the Belvedere on Dec 25."
+   ],
+   [
+    "**一张有名的桌子：**官网说，这里有1955年签署**奥地利国家条约**时用的家具（条约在美景宫签的）。",
+    "**A famous table:** the official site lists furniture used for the signing of the **1955 Austrian State Treaty** (signed in the Belvedere). See the <a href=\"belvedere.html\">Belvedere guide</a>."
+   ]
+  ],
+  "src": [
+   "mm",
+   "hb",
+   "bm",
+   "wp"
+  ],
+  "img": "ext",
+  "alt": "家具博物馆的入口（院子里）/ The museum entrance, in the courtyard",
+  "imgs": "Wieland K, CC BY 3.0, <a href=\"https://commons.wikimedia.org/wiki/File:Hofmobiliendepot-Moebel-Museum-Wien_aussen.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>",
+  "img2": "dep",
+  "alt2": "旧的中央仓库大门，玛丽亚希尔夫大街88号（门楣上写着“联邦家具管理局”）/ The old central depot, Mariahilfer Straße 88 (the lintel says Federal Furniture Administration)",
+  "imgs2": "Guger, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Wien_07_Hofmobiliendepot_a.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ },
+ {
+  "id": "mv",
+  "rn": "1",
+  "pose": [
+   "04",
+   "宫廷搬家啦！",
+   "The court is moving house!"
+  ],
+  "zn": "会搬家的宫廷：旅行宝座和轮椅",
+  "cz": "Der Hof unterwegs / Reisethron",
+  "en": "The court on the move: travelling throne and wheelchair",
+  "sign": "Der Hof unterwegs (The court on the move)",
+  "look": [
+   "找一把**用布套罩着的大扶手椅**：它是一个**可以折叠的旅行宝座**。旁边可能有一辆**带两个大轮子的绿色软垫轮椅**。它们说明了一件事：**皇室出门，家具也要一起出门**。",
+   "Look for a **big armchair under a cloth cover**: a **folding travelling throne**. Nearby there may be a **green padded wheelchair with two big wheels**. Both show one thing: **when the court travelled, the furniture travelled too**."
+  ],
+  "hist": [
+   [
+    "**旅行宝座：**官方介绍把“**旅行用的宝座**”放在展览的第一部分，说明从1747年第一位家具总管起，宫廷就要**搬运自己的家具**。habsburger.net 提到一把约**1780年**的**折叠旅行宝座**。",
+    "**The travelling throne:** the official site puts “**travelling thrones**” in the first section, tied to the first furniture inspector of 1747, when the court had to **carry its own furniture**. habsburger.net mentions a **folding travelling throne of about 1780**."
+   ],
+   [
+    "**轮椅：**照片说明写的是**伊丽莎白·克里斯蒂娜皇后**（1691–1750）的轮椅，约**1740年**。她是**玛丽亚·特蕾西亚的母亲**。",
+    "**The wheelchair:** the photo caption says it belonged to **Empress Elisabeth Christine** (1691–1750), around **1740**. She was **Maria Theresa's mother**."
+   ],
+   [
+    "**等级决定家具：**宫廷人员的**等级越高，家具越多、材料越好**。旧了的家具会**降级**给低一级的人用，最后才报废。",
+    "**Rank decided furniture:** the **higher your court rank, the more and better your furniture**. Worn pieces were **passed down** to the next rank until they were scrapped."
+   ]
+  ],
+  "fun": [
+   [
+    "**要不要看：**这张卡片的东西不大，但它们是理解整个博物馆的**钥匙**：家具原本是**会移动的财产**。",
+    "**Why it matters:** these pieces are small, but they are the **key** to the whole museum: furniture was **movable property**."
+   ]
+  ],
+  "src": [
+   "mm",
+   "hb",
+   "cm"
+  ],
+  "img": "reise",
+  "alt": "旅行宝座（可以折叠的扶手椅）/ The travelling throne (a folding armchair)",
+  "imgs": "Wikimedia Commons, CC BY-SA 4.0, <a href=\"https://commons.wikimedia.org/wiki/File:Hofmobiliendepot_-_Reisethron.JPG\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>",
+  "img2": "wheel",
+  "alt2": "伊丽莎白·克里斯蒂娜皇后的轮椅，约1740年 / Wheelchair of Empress Elisabeth Christine, about 1740",
+  "imgs2": "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_24042013_09.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ },
+ {
+  "id": "bar",
+  "rn": "2",
+  "pose": [
+   "06",
+   "黑色的柜子，像小房子",
+   "Black cabinets that look like little houses"
+  ],
+  "zn": "黑色大柜：巴洛克时代的家具",
+  "cz": "Laxenburg-Zimmer / Prinz-Eugen-Zimmer",
+  "en": "The black cabinets: Baroque furniture",
+  "sign": "Laxenburg-Zimmer · Prinz-Eugen-Zimmer (Laxenburg Room, Prince Eugene Room)",
+  "look": [
+   "找**黑色的高柜子**，有很多抽屉和小门，镶着**白色或彩色的石头**，像一座**小宫殿**。这就是**巴洛克**（约1600–1750年）最有代表性的家具：**又大又华丽**，要让人**看了惊叹**。",
+   "Look for **tall black cabinets** with many drawers and little doors, inlaid with **pale or coloured stone**, like a **tiny palace**. This is the typical piece of **Baroque** (about 1600–1750): **big and showy**, made to **amaze** visitors."
+  ],
+  "hist": [
+   [
+    "**照片里的柜子：**图片说明写，这个柜子是**奥格斯堡**（德国）做的，约**1660年**，材料是**染黑的梨木**，镶**青金石**（蓝色宝石）和一种叫**“风景石”**（paesine）的石头，石头里的纹路像山水画。",
+    "**The cabinet in the photo:** the caption says it was made in **Augsburg** (Germany) around **1660**, of **pearwood stained black**, with **lapis lazuli** and **“landscape stone”** (paesine), a stone whose patterns look like a painted landscape."
+   ],
+   [
+    "**黑色是染的：**当时最贵的是**乌木**（黑檀）。便宜一点的办法是把**梨木染成黑色**，看起来像乌木。",
+    "**The black is dyed:** the luxury wood was **ebony**. A cheaper trick was to **stain pearwood black** so it looked like ebony."
+   ],
+   [
+    "**劳森堡厅和欧根亲王厅：**官方介绍说，“劳森堡厅”里有来自**弗朗岑斯堡**（Laxenburg 城堡）的家具，还有**美景宫**的一些东西；“欧根亲王厅”展示**欧根亲王**宫殿里的家具。一位游客写道，劳森堡厅的柜子是**十七世纪后期**的**乌木和梨木**做的，有花纹镶嵌（这是个人记述）。",
+    "**Laxenburg and Prince Eugene rooms:** the official site says the Laxenburg Room has furniture from the **Franzensburg** (Laxenburg castle) plus pieces from the **Belvedere**, and the Prince Eugene Room shows furniture from **Prince Eugene's palaces**. One visitor writes that the Laxenburg cabinets are **late 17th century**, of **ebony and pearwood** with patterned inlay (a personal report)."
+   ]
+  ],
+  "fun": [
+   [
+    "**小提示：**看这些柜子时，试着数一数**有多少个抽屉**。很多柜子里面还有**暗格**，用来藏信和珠宝（这是常识，不是官方说法）。",
+    "**Try this:** count the **drawers**. Many such cabinets also have **secret compartments** for letters and jewels (common knowledge, not from the museum)."
+   ]
+  ],
+  "src": [
+   "mm",
+   "cm",
+   "vv"
+  ],
+  "img": "cab",
+  "alt": "染黑的梨木柜，镶青金石和风景石，奥格斯堡约1660年 / Black-stained pearwood cabinet with lapis lazuli and landscape stone, Augsburg, about 1660",
+  "imgs": "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_24042013_11.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ },
+ {
+  "id": "mt",
+  "rn": "3",
+  "pose": [
+   "21",
+   "金色曲线，像奶油一样",
+   "Golden curves, like cream"
+  ],
+  "zn": "玛丽亚·特蕾西亚厅：洛可可，加上东亚漆器",
+  "cz": "Maria-Theresia-Zimmer",
+  "en": "The Maria Theresa Room: Rococo, plus East Asian lacquer",
+  "sign": "Maria-Theresia-Zimmer (Maria Theresa Room)",
+  "look": [
+   "找**弯弯的桌腿**、**镀金的边**和**黑底金花的漆面**。**洛可可**（约1730–1770年）的特点是**曲线**：椅腿像花茎，桌子边像贝壳。到了后期家具又变回**直线**，那是**新古典主义**，学的是古希腊罗马。",
+   "Look for **curved table legs**, **gilded edges** and **gold-on-black lacquer**. **Rococo** (about 1730–1770) loves **curves**: chair legs like flower stems, table edges like shells. Later the lines turn **straight** again, which is **Neoclassicism**, copying ancient Greece and Rome."
+  ],
+  "hist": [
+   [
+    "**官方怎么说：**官网说“玛丽亚·特蕾西亚厅”展出**从洛可可到新古典主义**的家具，还有**东亚漆器**（East Asian lacquer work）。这是官网里**唯一**提到亚洲物品的地方。",
+    "**What the museum says:** the official site says the Maria Theresa Room shows pieces **from Rococo to Neoclassicism** and **East Asian lacquer work**. This is the **only** place the site mentions Asian objects."
+   ],
+   [
+    "**她的时代：**玛丽亚·特蕾西亚统治了**1740到1780年**。就是她在1747年设立了宫廷家具总管，所以这个博物馆的历史从她开始。",
+    "**Her time:** Maria Theresa ruled **1740 to 1780**. She set up the court furniture office in 1747, so the museum's own history starts with her."
+   ],
+   [
+    "**漆器的故事：**在她的时代，**东亚的瓷器、漆家具和丝绸壁挂**是宫廷里最奢侈的东西。下一张卡片专门讲这个。",
+    "**The lacquer story:** in her time **East Asian porcelain, lacquer furniture and silk wall-hangings** were the height of court luxury. The next card is all about that."
+   ]
+  ],
+  "fun": [
+   [
+    "**图片说明：**这张图是**美泉宫**的“Vieux-Laque 厅”（旧漆厅），**不是**这个博物馆。我用它来让你看到**当时的漆器房间**长什么样。",
+    "**About the photo:** it shows the “Vieux-Laque Room” at **Schönbrunn**, **not** this museum. I use it so you can see what a **lacquer room of that time** looked like."
+   ]
+  ],
+  "src": [
+   "mm",
+   "hb",
+   "hbc",
+   "vl"
+  ],
+  "img": "vl",
+  "alt": "（不是这个博物馆）美泉宫的 Vieux-Laque 厅：黑金漆板镶在镀金的墙上 / (Not this museum) the Vieux-Laque Room at Schönbrunn: black and gold lacquer panels set in gilded walls",
+  "imgs": "Wikimedia Commons, CC BY-SA 2.0, <a href=\"https://commons.wikimedia.org/wiki/File:Austria-00689M_%2820571603908%29.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ },
+ {
+  "id": "chi",
+  "rn": "4",
+  "pose": [
+   "14",
+   "中国的漆，维也纳的宫殿",
+   "Chinese lacquer in a Vienna palace"
+  ],
+  "zn": "中国线索：漆器、屏风和“中国风”",
+  "cz": "Chinesischer Paravent · Lack · Chinoiserie",
+  "en": "The Chinese thread: lacquer, screens and “Chinoiserie”",
+  "sign": "Chinesischer Paravent (Chinese folding screen) · Lackarbeiten (lacquer work)",
+  "look": [
+   "找**多扇的折屏**：**蓝绿色的边框**，每一扇上有**花、鸟、蝴蝶**，这是一架**中国屏风**（Chinesischer Paravent）。再找**黑色或红色底、画着金色山水花鸟的漆器**。这些就是欧洲人说的**“东方的奢侈品”**。",
+   "Look for a **folding screen with many panels**, a **blue-green frame** and **flowers, birds and butterflies** on each: a **Chinese screen** (Chinesischer Paravent). Also look for **lacquer in black or red with gold landscapes and birds**. These were Europe's **“luxuries from the East”**."
+  ],
+  "hist": [
+   [
+    "**博物馆里的中国东西：**这里有一架**中国折屏**（照片是在博物馆里拍的，但没写在哪个厅）；官网说**玛丽亚·特蕾西亚厅**有**东亚漆器**。除此以外，官网没有更多关于中国家具的说明，所以下面的故事，很多是**从美泉宫的房间**来的，那些房间是**同一个宫廷、同一个时代**留下的。",
+    "**Chinese things in the museum:** there is a **Chinese folding screen** (the photo was taken in the museum, but the room is not stated), and the official site lists **East Asian lacquer** in the **Maria Theresa Room**. The site says nothing more about Chinese furniture, so much of the story below comes from the **Schönbrunn rooms**, left by **the same court in the same era**."
+   ],
+   [
+    "**宫廷为什么爱中国货：**奥地利**不是殖民国家**，也没有出海的港口，但宫廷还是爱**远东的奢侈品**。在玛丽亚·特蕾西亚时期（1740–1780），**远东的瓷器、漆家具和丝绸壁挂**特别流行。当时人们把这些东西**统称“Indianisch”**（印度的），**不管它们到底从哪里来**。",
+    "**Why the court loved Chinese goods:** Austria **was not a colonial power** and had no sea ports, yet the court loved **Far Eastern luxury**. Under Maria Theresa (1740–1780) **Far Eastern porcelain, lacquer furniture and silk hangings** were especially fashionable. People **lumped them all together as “Indianisch”** (“Indian”), **whatever their real origin**."
+   ],
+   [
+    "**漆板怎么用：**中国的漆器常常是**专门卖给欧洲人的屏风和柜子**。欧洲人拿到以后，会把它们**切开**，**镶进墙板和家具**里，再和**欧洲仿制品**拼在一起。habsburger.net 说，东西被**拆开重组**是常事。",
+    "**How lacquer was used:** Chinese lacquer often came as **screens and cabinets made for the European market**. Europeans then **cut them up** and **set them into wall panelling and furniture**, mixing them with **European imitations**. habsburger.net says pieces were often **taken apart and recombined**."
+   ],
+   [
+    "**美泉宫的“旧漆厅”（Vieux-Laque）：**这是**弗朗茨一世·斯蒂芬**（玛丽亚·特蕾西亚的丈夫）的**书房**。墙上是**中国的黑金漆板**，原来是**屏风**，后来被**裁小**，镶进镀金的墙板。**1765年**他突然去世，女皇把这个房间**改成纪念他的房间**，在里面挂了画像。她从此**只穿丧服**。",
+    "**Schönbrunn's “Vieux-Laque” Room:** the **study of Franz Stephan** (Maria Theresa's husband). The walls hold **Chinese black-and-gold lacquer panels**, originally **screens**, **cut down** and set in gilded panelling. When he died suddenly in **1765**, the Empress **remade the room as a memorial** with portraits. She wore **only mourning dress** from then on."
+   ],
+   [
+    "**美泉宫的两间“中国厅”：**一间**椭圆形**，一间**圆形**，由建筑师**帕卡西**主持改建（1743–1764年）。里面的漆板有**中国的彩漆**、**中国的描金漆**，还有**康熙年间（1662–1722）的款彩雕漆（Coromandel）**。**圆厅**被称为“**密谋小间**”，女皇在这里和大臣商量事情，里面有一张**会升降的桌子**，后来（1760年）把洞封了。**椭圆厅**用来家人小宴和打牌。",
+    "**Schönbrunn's two “Chinese Cabinets”:** one **oval**, one **round**, rebuilt under the architect **Pacassi** (1743–1764). The lacquer includes **Chinese polychrome**, **Chinese gilt**, and **coromandel lacquer from the Kangxi period (1662–1722)**. The **round cabinet** was nicknamed the “**chambre de conspiration**”: Maria Theresa met her ministers there, with a **table that rose and sank through the floor** (the opening was closed in 1760). The **oval cabinet** hosted small family dinners and card games."
+   ],
+   [
+    "**一次参观带来的灵感：**据说**1754年**女皇和丈夫参观了**利希滕施泰因亲王**的**中国瓷器厅**，这促使她改装美泉宫的房间。",
+    "**A visit that inspired it:** in **1754** Maria Theresa and Franz Stephan visited **Prince Liechtenstein's Chinese porcelain cabinet**, which inspired the redecoration at Schönbrunn."
+   ],
+   [
+    "**“瓷器厅”：**美泉宫还有一间**瓷器厅**，墙上镶着**两百多幅钢笔画**，是**皇室成员**画的，照着法国画家**布歇**的样子，画的是**“像中国”的生活场景**（欧洲人想象出来的中国）。",
+    "**The “Porcelain Room”:** Schönbrunn also has a **Porcelain Room** with **over 200 pen-and-ink drawings** by **members of the imperial family**, after models by the French painter **Boucher**, showing **pseudo-Chinese scenes** (China as Europeans imagined it)."
+   ]
+  ],
+  "time": [
+   [
+    "1662–1722 · 康熙年间",
+    "1662–1722 · Kangxi era",
+    "美泉宫中国厅里的一种漆板属于这个时期（中国）。",
+    "A type of lacquer in Schönbrunn's Chinese Cabinets dates from this Chinese period."
+   ],
+   [
+    "1740–1780 · 玛丽亚·特蕾西亚",
+    "1740–1780 · Maria Theresa",
+    "远东漆器、瓷器、丝绸在宫廷最流行。",
+    "Far Eastern lacquer, porcelain and silk at their most fashionable at court."
+   ],
+   [
+    "1743–1764 · 帕卡西改建",
+    "1743–1764 · Pacassi's rebuilding",
+    "美泉宫的中国厅在1743–1750年建成，1755–1760年定型。",
+    "Schönbrunn's Chinese Cabinets built 1743–50 and given their present look 1755–60."
+   ],
+   [
+    "1747 · 家具总管",
+    "1747 · Furniture inspector",
+    "宫廷开始系统地管理家具，包括这些漆器。",
+    "The court begins to manage its furniture systematically, lacquer included."
+   ],
+   [
+    "1754 · 参观瓷器厅",
+    "1754 · Porcelain cabinet visit",
+    "利希滕施泰因亲王的中国瓷器厅带来灵感。",
+    "Prince Liechtenstein's Chinese porcelain cabinet gives the idea."
+   ],
+   [
+    "1765 · 旧漆厅",
+    "1765 · The Vieux-Laque Room",
+    "弗朗茨去世，书房改成纪念室。",
+    "Franz Stephan dies and his study becomes a memorial."
+   ]
+  ],
+  "fun": [
+   [
+    "**今晚的美泉宫：**今晚的**亮点导览**可能到**大画廊（21号）**就结束，所以中国厅和旧漆厅**可能不在今晚的路线上**。我们的美泉宫导览里有这两处：<a href=\"schoenbrunn.html#r28\">蓝色中国厅</a>、<a href=\"schoenbrunn.html#r29\">旧漆厅</a>。如果导游提到它们，你就已经知道故事了。",
+    "**Tonight at Schönbrunn:** tonight's **highlights tour** may end at the **Great Gallery (room 21)**, so the Chinese Cabinets and the Vieux-Laque Room **may not be on tonight's route**. Our Schönbrunn guide covers both: <a href=\"schoenbrunn.html#r28\">Blue Chinese Salon</a> and <a href=\"schoenbrunn.html#r29\">Vieux-Laque Room</a>. If the guide mentions them, you already know the story."
+   ],
+   [
+    "**图片说明：**下面的第2、3、4张图是**美泉宫**，**不是**这个博物馆；第一张的屏风是博物馆里的。",
+    "**About the photos:** slides 2 to 4 are **Schönbrunn**, **not** this museum; the first, the screen, is from the museum."
+   ]
+  ],
+  "story": [
+   [
+    "**“漆”：**中国漆来自**漆树的汁液**，要涂**很多层**，每一层要干透，所以很费时间，也很贵。欧洲没有这种树，一开始**学不会**，只能**仿造**（常识，未核实）。",
+    "**Lacquer:** Chinese lacquer is the **sap of the lacquer tree**, applied in **many thin coats**, each left to dry, so it was slow and costly. Europe had no such tree and at first **could not copy it**, only **imitate** it (general knowledge, unchecked)."
+   ],
+   [
+    "**“Coromandel”这个名字：**据说是因为这类雕漆屏风是**经印度的科罗曼德尔海岸**运到欧洲的，所以欧洲人这样叫（常识，未核实）。",
+    "**The name “coromandel”:** said to come from these carved-lacquer screens being **shipped to Europe via India's Coromandel Coast** (general knowledge, unchecked)."
+   ],
+   [
+    "**“Chinoiserie”（中国风）：**指**欧洲人想象的中国**：宝塔、龙、鸟、戴帽子的人。它和真正的中国**不一样**，是**洛可可**的一种装饰游戏（常识，未核实）。",
+    "**“Chinoiserie”:** **China as Europeans imagined it**: pagodas, dragons, birds, men in hats. It is **not** the real China but a decorative game of **Rococo** (general knowledge, unchecked)."
+   ],
+   [
+    "**瓷器是“白色的金子”：**欧洲人很久**做不出瓷器**。**维也纳**在**1718年**开了欧洲第二家瓷厂（杜帕基耶），**1744年**由玛丽亚·特蕾西亚的政府接管（常识，未核实）。",
+    "**Porcelain as “white gold”:** Europe long **could not make porcelain**. **Vienna** opened Europe's second porcelain factory (du Paquier) in **1718**, and the state under Maria Theresa took it over in **1744** (general knowledge, unchecked)."
+   ]
+  ],
+  "src": [
+   "mm",
+   "hbc",
+   "cc",
+   "vl",
+   "cm"
+  ],
+  "img": "parav",
+  "alt": "博物馆里的中国折屏（花鸟蝴蝶）/ The Chinese folding screen in the museum (flowers, birds, butterflies)",
+  "imgs": "Wikimedia Commons, CC BY-SA 4.0, <a href=\"https://commons.wikimedia.org/wiki/File:Hofmobiliendepot_-_Chinesischer_Paravent.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ },
+ {
+  "id": "ori",
+  "rn": "5",
+  "pose": [
+   "16",
+   "东方？是哪一个东方？",
+   "The East? Which East?"
+  ],
+  "zn": "东方趣味：土耳其房间和“抽烟的东方人”",
+  "cz": "Türkisches Zimmer · Ägyptisches Kabinett",
+  "en": "Fashion for the East: the Turkish Room and the “smoking oriental”",
+  "sign": "Türkisches Zimmer (Turkish Room) · Ägyptisches Kabinett (Egyptian Cabinet)",
+  "look": [
+   "找一张**红黄条纹的大帐篷式床**，上面挂着帘子，旁边有**地毯和软垫沙发**：这是**土耳其房间**的一部分。再找一个**戴头巾、拿着烟管的小人偶**：它是一个**会动的音乐机械人偶**。这里的“东方”是**土耳其和近东**，**不是中国**，但它是**同一种时尚**。",
+   "Look for a **big tent-style bed with red and yellow stripes** and curtains, with **carpets and padded sofas** beside it: part of the **Turkish Room**. Then look for a **small turbaned figure holding a pipe**: a **musical automaton**. This “East” is **Turkey and the Near East**, **not China**, but it is **the same fashion**."
+  ],
+  "hist": [
+   [
+    "**鲁道夫的土耳其房间：**图片说明说，这是**皇储鲁道夫**的私人工作室，一共有**151件**东西，包括扶手椅、长沙发、地毯等。",
+    "**Rudolf's Turkish Room:** the photo caption says this was the private working room of **Crown Prince Rudolf**, made up of **151 objects** such as armchairs, divans and carpets."
+   ],
+   [
+    "**“抽烟的东方人”：**这是一个**1822年**的**音乐自动人偶**，**1840年前后**放在维也纳的一家**咖啡馆**里。（图片说明）",
+    "**The “smoking oriental”:** a **musical automaton of 1822**, displayed in a Viennese **coffeehouse around 1840** (photo caption)."
+   ],
+   [
+    "**埃及柜：**官网列出一个“**埃及柜**”（Egyptian Cabinet），里面是**1810/12年**为**玛丽亚·路德维卡**皇后的房间做的家具。那时拿破仑刚从埃及回来不久，**埃及风**正流行。（后一句是常识）",
+    "**The Egyptian Cabinet:** the official site lists an “**Egyptian Cabinet**” with furniture from **1810/12** for the apartments of Empress **Maria Ludovica**. Egypt was fashionable after Napoleon's campaign there (that last point is general knowledge)."
+   ],
+   [
+    "**和中国风的关系：**十八世纪是**中国风**，十九世纪是**土耳其风、埃及风**：欧洲人总是对“**远方的东西**”着迷，但每一代人**想象的东方不一样**。",
+    "**The link to Chinoiserie:** the 18th century loved **Chinese style**, the 19th loved **Turkish and Egyptian style**. Europeans were always fascinated by **faraway things**, but each generation **imagined a different East**."
+   ]
+  ],
+  "story": [
+   [
+    "**维也纳与土耳其：**维也纳在**1529年和1683年**被**奥斯曼军队**围攻过；有名的故事说**咖啡**是**1683年**后传进维也纳的（传说，未核实）。所以“土耳其风”在维也纳**有特别的味道**。",
+    "**Vienna and the Turks:** Vienna was besieged by the **Ottomans in 1529 and 1683**; a famous story says **coffee** arrived in Vienna after **1683** (legend, unchecked). So “Turkish style” had a **special flavour** in Vienna."
+   ]
+  ],
+  "src": [
+   "mm",
+   "cm"
+  ],
+  "img": "turk",
+  "alt": "鲁道夫的土耳其房间的一部分：条纹帐篷床和地毯 / Part of Rudolf's Turkish Room: striped tent bed and carpets",
+  "imgs": "Wikimedia Commons, CC BY-SA 4.0, <a href=\"https://commons.wikimedia.org/wiki/File:Hofmobiliendepot_-_T%C3%BCrkisches_Zimmer_von_Kronprinz_Rudolf.JPG\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>",
+  "img2": "smok",
+  "alt2": "“抽烟的东方人”，1822年的音乐自动人偶 / The “smoking oriental”, a musical automaton of 1822",
+  "imgs2": "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_Mayerling_24042013_31.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ },
+ {
+  "id": "emp",
+  "rn": "6",
+  "pose": [
+   "17",
+   "直线、狮爪、狮身人面像",
+   "Straight lines, lion paws, sphinxes"
+  ],
+  "zn": "弗朗茨皇帝厅：帝国风格和他的书房",
+  "cz": "Kaiser-Franz-Zimmer",
+  "en": "The Emperor Franz Room: Empire style and his study",
+  "sign": "Kaiser-Franz-Zimmer (Emperor Franz Room)",
+  "look": [
+   "找**线条笔直、有点严肃**的家具：**狮子爪子形的脚**、**狮身人面像**、**很少的装饰**。这是**帝国风格**（Empire，约1800–1815年），模仿**古罗马和古埃及**，因为那是**拿破仑的时代**。",
+   "Look for **straight, slightly severe** furniture: **lion-paw feet**, **sphinxes** and **little ornament**. This is **Empire style** (about 1800–1815), copying **ancient Rome and Egypt**, because it was **Napoleon's era**."
+  ],
+  "hist": [
+   [
+    "**官方说明：**“弗朗茨皇帝厅”展示**帝国风格和比德迈尔风格**的成套家具，包括**弗朗茨二世（一世）在霍夫堡宫的书房和卧室**。",
+    "**What the site says:** the Emperor Franz Room shows **Empire and Biedermeier** ensembles, including **Franz II/I's study and bedroom from the Hofburg**."
+   ],
+   [
+    "**弗朗茨是谁：**他是**最后一位神圣罗马皇帝**（弗朗茨二世），**1804年**成为**奥地利皇帝弗朗茨一世**，**1806年**放弃了神圣罗马皇帝的称号，**1835年**去世（常识）。他是**玛丽亚·特蕾西亚的孙子**。",
+    "**Who Franz was:** the **last Holy Roman Emperor** (Franz II), who became **Emperor Franz I of Austria** in **1804**, gave up the Holy Roman title in **1806** and died in **1835** (general knowledge). He was **Maria Theresa's grandson**."
+   ],
+   [
+    "**宝座：**一位游客写道，弗朗茨的宝座有**狮身人面像**和**狮爪脚**，他在**1815年**的一幅画里见过它（个人记述）。",
+    "**The throne:** one visitor writes that Franz's throne has **sphinxes** and **lion-paw feet** and appears in an **1815 painting** (a personal report)."
+   ],
+   [
+    "**皇帝的金丝雀：**图片库里有这里展出的**弗朗茨二世**的两只**标本金丝雀**，名叫“Bibi”和“Büberl”。（图片说明）",
+    "**The emperor's canaries:** photos from the museum show two **stuffed pet canaries** of **Franz II**, named “Bibi” and “Büberl” (photo caption)."
+   ]
+  ],
+  "src": [
+   "mm",
+   "vv",
+   "cm"
+  ],
+  "img": "b22",
+  "alt": "比德迈尔式书桌，1825–1830年 / A Biedermeier desk, 1825–1830",
+  "imgs": "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_Mayerling_24042013_22.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>",
+  "img2": "b21",
+  "alt2": "比德迈尔式餐厅，1825/1830年 / A Biedermeier dining room, 1825/1830",
+  "imgs2": "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_Mayerling_24042013_21.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ },
+ {
+  "id": "bie",
+  "rn": "7",
+  "pose": [
+   "18",
+   "朴素，但是舒服",
+   "Simple, but comfy"
+  ],
+  "zn": "比德迈尔房间：给“家”用的家具",
+  "cz": "Empire und Biedermeier · Biedermeier-Nischen",
+  "en": "Biedermeier rooms: furniture for the home",
+  "sign": "Empire und Biedermeier · Biedermeier-Nischen (Biedermeier alcoves)",
+  "look": [
+   "找**像舞台布景一样的小房间**：有**花纹墙纸**、**圆桌**、**软垫椅**、**木床和白纱帐**。家具**线条简单**、**木头颜色温暖**，不太用金色。这就是**比德迈尔**（约1815–1850年）。",
+   "Look for **little stage-set rooms** with **patterned wallpaper**, **round tables**, **padded chairs** and a **wooden bed with white curtains**. The furniture has **simple lines** and **warm wood**, with little gold. This is **Biedermeier** (about 1815–1850)."
+  ],
+  "hist": [
+   [
+    "**官方说明：**“**比德迈尔小间**”（Biedermeier-Nischen）是**1920年代**布置的**市民家庭房间的样板**。而“帝国与比德迈尔”部分展示**维也纳细木工**的作品，**躺椅和长沙发**是亮点。",
+    "**What the site says:** the “**Biedermeier alcoves**” are model **middle-class interiors set up in the 1920s**. The “Empire and Biedermeier” section shows **Viennese cabinetmaking**, with **chaises longues and canapés** as highlights."
+   ],
+   [
+    "**照片里的房间：**图片说明写着：餐厅**1825/1830年**；卧室**1820–1825年**；两间客厅**1825–1830年**和**1830年**；**少女房间1830年**；书桌**1825–1830年**。",
+    "**The rooms in the photos:** captions give a dining room of **1825/1830**, a bedroom of **1820–1825**, salons of **1825–1830** and **1830**, a **young girl's room of 1830** and a desk of **1825–1830**."
+   ],
+   [
+    "**一位游客说：**这里有一个重新布置的十九世纪初餐厅，里面的椅子和沙发**游客可以坐**（个人记述，请以现场牌子为准）。",
+    "**One visitor says:** there is a reconstructed early-19th-century dining room whose chairs and sofas **visitors may sit on** (a personal report; trust the signs on site)."
+   ]
+  ],
+  "story": [
+   [
+    "**名字的来历：**“比德迈尔”其实是**一个玩笑**。**1850年代**，报纸上的一个**虚构的老实市民**叫“Biedermeier”，后来人们就用这个名字称呼这个时代的**朴素生活和家具**（常识，未核实）。",
+    "**Where the name comes from:** “Biedermeier” began as a **joke**. In the **1850s** a **fictional honest citizen** called Biedermeier appeared in newspapers, and the name later stuck to the **plain home life and furniture** of the era (general knowledge, unchecked)."
+   ],
+   [
+    "**为什么这时候流行：**拿破仑战争结束（1815年）以后，政府管得很严，人们**不爱出门议论政治**，更多时间**待在家里**，所以**客厅、音乐、舒适**变得重要（常识，未核实）。",
+    "**Why then:** after the Napoleonic wars (1815) the regime was strict and people **stayed home rather than talk politics**, so **the salon, music and comfort** mattered (general knowledge, unchecked)."
+   ]
+  ],
+  "src": [
+   "mm",
+   "wi",
+   "cm"
+  ],
+  "img": "b23",
+  "alt": "比德迈尔卧室，1820–1825年 / A Biedermeier bedroom, 1820–1825",
+  "imgs": "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_Mayerling_24042013_23.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>",
+  "img2": "b24",
+  "alt2": "比德迈尔客厅，1825–1830年 / A Biedermeier salon, 1825–1830",
+  "imgs2": "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_Mayerling_24042013_24.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ },
+ {
+  "id": "sofa",
+  "rn": "8",
+  "pose": [
+   "20",
+   "躺椅是皇室的最爱",
+   "Imperial favourites: the chaise longue"
+  ],
+  "zn": "长沙发、躺椅和一些奇怪的小东西",
+  "cz": "Chaiselongue · Kanapee · Spucknapf",
+  "en": "Sofas, daybeds and some odd little things",
+  "sign": "Chaiselongue · Kanapee (canapé) · Spucknapf (spittoon)",
+  "look": [
+   "找**弧形的蓝色长沙发**（两头翘起像天鹅的脖子）和一张**绿色的躺椅**。再找**一排小碗一样的东西**：那是**痰盂**；还有一个**能插20根烟斗的架子**。这些都属于**比德迈尔**时代。",
+   "Look for a **curved blue sofa** (ends rising like a swan's neck) and a **green daybed**. Then look for a **row of little bowls**: **spittoons**; and a **stand for 20 pipes**. All of these belong to the **Biedermeier** era."
+  ],
+  "hist": [
+   [
+    "**蓝色长沙发：**图片说明说，这是**卡罗琳娜·奥古斯塔皇后**在霍夫堡宫**餐厅**的大沙发，**恩斯特·吉斯尔**做的，**1828年**。",
+    "**The blue sofa:** the caption says this is the big divan from **Empress Carolina Augusta's dining room** in the Hofburg, by **Ernst Gissl**, **1828**."
+   ],
+   [
+    "**绿色躺椅：**这是**斐迪南皇储**在霍夫堡宫的住处用的躺椅，**1831年**。另一张躺椅来自**劳森堡旧宫**，约**1832年**，也是维也纳做的。",
+    "**The green daybed:** from the apartment of **Crown Prince Ferdinand** in the Hofburg, **1831**. Another daybed comes from the **Old Palace at Laxenburg**, about **1832**, also made in Vienna."
+   ],
+   [
+    "**痰盂和烟斗架：**官网说，这里有“**优雅地伪装成座椅的**痰盂和马桶椅”。图片里的痰盂是**比德迈尔时代（1800–1850）**的；烟斗架是**维也纳咖啡馆**用的，能放**20支**烟斗。",
+    "**Spittoons and pipe stand:** the official site says there are spittoons and commodes “**elegantly disguised as seating**”. The spittoons in the photo are from the **Biedermeier era (1800–1850)**; the pipe stand is from a **Viennese coffeehouse**, holding **20 pipes**."
+   ]
+  ],
+  "src": [
+   "mm",
+   "wi",
+   "cm"
+  ],
+  "img": "b28",
+  "alt": "蓝色长沙发，恩斯特·吉斯尔，1828年 / The blue divan by Ernst Gissl, 1828",
+  "imgs": "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_Mayerling_24042013_28.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>",
+  "img2": "b29",
+  "alt2": "绿色躺椅，斐迪南皇储的住处，1831年 / Green daybed from Crown Prince Ferdinand's apartment, 1831",
+  "imgs2": "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_Mayerling_24042013_29.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ },
+ {
+  "id": "sisi",
+  "rn": "9",
+  "pose": [
+   "13",
+   "茜茜公主用过的东西",
+   "Things Empress Sisi used"
+  ],
+  "zn": "弗朗茨·约瑟夫厅：茜茜皇后的家具",
+  "cz": "Kaiser-Franz-Joseph-Zimmer · Sisi",
+  "en": "The Emperor Franz Joseph Room: Empress Sisi's furniture",
+  "sign": "Kaiser-Franz-Joseph-Zimmer (Emperor Franz Joseph Room)",
+  "look": [
+   "找**乡村风格的木桌和瓷餐具**（这是**皇后的牛奶房**用的）、**一把绣花软垫的小椅子**、**一个有网的婴儿床**、还有一幅**穿白色大裙子的皇后画像**。",
+   "Look for **rustic wooden furniture and china** (from the **Empress's dairy**), a **small chair with embroidered seat**, a **cot with netting** and a **portrait of the Empress in a big white gown**."
+  ],
+  "hist": [
+   [
+    "**官方说明：**“弗朗茨·约瑟夫厅”里有**伊丽莎白皇后（茜茜）**、**鲁道夫皇储**等人用过的东西。官网还提到一个常设展“**电影里的茜茜**”（1950年代罗密·施奈德主演的三部曲）。",
+    "**What the site says:** the Emperor Franz Joseph Room holds things used by **Empress Elisabeth (Sisi)**, **Crown Prince Rudolf** and others. The site also mentions a permanent display on “**Sissi in the movies**” (the 1950s trilogy with Romy Schneider)."
+   ],
+   [
+    "**牛奶房的家具：**图片说明说，这套**乡村风格的家具**是为**美泉宫**皇后的**牛奶房**做的，餐具是**匈牙利**制造的，约**1895年**，餐具来自**Hollóháza**。",
+    "**The dairy furniture:** the caption says this **rustic furniture** was made for the Empress's **dairy farm at Schönbrunn**, with a dinner and dessert service made in **Hungary** about **1895** (from **Hollóháza**)."
+   ],
+   [
+    "**波尔图瓦和菲克斯的椅子：**这把椅子是维也纳的**Portois & Fix**公司**1874年**为皇后在**美泉宫的客厅**做的。",
+    "**The Portois & Fix chair:** made in **1874** by the firm **Portois & Fix** for the Empress's **salon at Schönbrunn**."
+   ],
+   [
+    "**婴儿床：**这是**伊丽莎白皇后和弗朗茨·约瑟夫**的**孩子们**用的床，外面有网。",
+    "**The cot:** the cot used by the **children of Empress Elisabeth and Franz Joseph**, with netting around it."
+   ],
+   [
+    "**一位游客说：**这里还有茜茜的**体重秤**（脚踏板被踩得很旧）和她**挡脸用的扇子**（个人记述，我没有在官方网页上查到）。",
+    "**One visitor says:** there are also Sisi's **weighing scales** (the footplate worn down) and the **fan she hid behind** (a personal report; I could not find it on official pages)."
+   ]
+  ],
+  "src": [
+   "mm",
+   "wi",
+   "cm",
+   "vv"
+  ],
+  "img": "sis2",
+  "alt": "伊丽莎白皇后，头发上有钻石星星（温特哈尔特的画）/ Empress Elisabeth with diamond stars in her hair (painting by Winterhalter)",
+  "imgs": "Franz Xaver Winterhalter (painting), photo Wikimedia Commons, public domain, <a href=\"https://commons.wikimedia.org/wiki/File:Hofmobiliendepot%2C_Sissi_-_2.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>",
+  "img2": "dairy",
+  "alt2": "牛奶房的乡村风格家具和匈牙利餐具，约1895年 / Rustic dairy furniture and Hungarian china, about 1895",
+  "imgs2": "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_24042013_14.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ },
+ {
+  "id": "hab",
+  "rn": "10",
+  "pose": [
+   "09",
+   "有些东西有点沉重",
+   "Some things here are heavy"
+  ],
+  "zn": "哈布斯堡厅：摇篮、棺材和台球桌",
+  "cz": "Habsburger-Zimmer · Das Vermächtnis",
+  "en": "The Habsburg Room: cradle, coffin and billiard table",
+  "sign": "Habsburger-Zimmer · Das Vermächtnis (The Legacy)",
+  "look": [
+   "找**鲁道夫皇储的摇篮**（官网说是亮点）、一张**绿色桌面的台球桌**，还有一个**盖着红色布的旧棺材**。",
+   "Look for **Crown Prince Rudolf's cradle** (the site calls it a highlight), a **billiard table with green cloth**, and an **old coffin under red velvet**."
+  ],
+  "hist": [
+   [
+    "**官方说明：**“哈布斯堡厅”展示与**玛丽亚·特蕾西亚、弗朗茨二世（一世）和弗朗茨·约瑟夫**有关的家具，**鲁道夫的摇篮**是亮点。“**遗产**”部分有从**枝形吊灯到痰盂**的皇室用品，还有**1955年国家条约**签字时用的家具。",
+    "**What the site says:** the Habsburg Room has furniture linked to **Maria Theresa, Franz II/I and Franz Joseph**, with **Rudolf's cradle** as a highlight. “**The Legacy**” holds imperial items **from chandeliers to spittoons**, including furniture used at the **1955 State Treaty** signing."
+   ],
+   [
+    "**台球桌：**图片说明说，这是**鲁道夫皇储**在**迈耶林**（Mayerling）**狩猎行宫**用的台球桌。鲁道夫（1858–1889）**在迈耶林去世**，是哈布斯堡家族的一个著名悲剧（常识）。",
+    "**The billiard table:** the caption says this is **Crown Prince Rudolf's** table from the **Mayerling hunting lodge**. Rudolf (1858–1889) **died at Mayerling**, a famous Habsburg tragedy (general knowledge)."
+   ],
+   [
+    "**棺材：**图片说明说，这是**1867年**把**墨西哥皇帝马克西米利安**的遗体**运回奥地利**用的棺材。他是**弗朗茨·约瑟夫的弟弟**，在墨西哥被处决（常识）。",
+    "**The coffin:** the caption says it carried the body of **Emperor Maximilian of Mexico** back to Austria in **1867**. He was **Franz Joseph's younger brother**, executed in Mexico (general knowledge)."
+   ]
+  ],
+  "src": [
+   "mm",
+   "cm",
+   "vv"
+  ],
+  "img": "coffin",
+  "alt": "运送马克西米利安遗体的棺材，1867年 / The casket that carried Maximilian's body to Austria, 1867",
+  "imgs": "Wikimedia Commons, CC BY-SA 4.0, <a href=\"https://commons.wikimedia.org/wiki/File:Hofmobiliendepot_-_Sarg_zur_%C3%9Cberf%C3%BChrung_von_Kaiser_Maximilian_von_Mexiko.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>",
+  "img2": "bill",
+  "alt2": "鲁道夫皇储的台球桌（迈耶林行宫）/ Crown Prince Rudolf's billiard table (Mayerling lodge)",
+  "imgs2": "Wikimedia Commons, CC BY-SA 4.0, <a href=\"https://commons.wikimedia.org/wiki/File:Hofmobiliendepot_-_Billardtisch_von_Kronprinz_Rudolf.JPG\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ },
+ {
+  "id": "hist",
+  "rn": "11",
+  "pose": [
+   "15",
+   "什么风格都要一点",
+   "A bit of every style"
+  ],
+  "zn": "历史主义：新文艺复兴、猎人室和绅士书房",
+  "cz": "Historismus · Herrenzimmer",
+  "en": "Historicism: neo-Renaissance, hunting room and gentleman's study",
+  "sign": "Historismus und Herrenzimmer (Historicism and a Gentleman's Study)",
+  "look": [
+   "找**很重、很多雕刻的深色木床和柜子**，像**文艺复兴时代**的。这就是**历史主义**（约1850–1900年）：**十九世纪的人，爱模仿以前的各种风格**，有**新文艺复兴**、**新巴洛克**、**新洛可可**。",
+   "Look for **heavy, deeply carved dark wood beds and cabinets** that look like the **Renaissance**. This is **Historicism** (about 1850–1900): **19th-century people loved to copy older styles**: **neo-Renaissance**, **neo-Baroque**, **neo-Rococo**."
+  ],
+  "hist": [
+   [
+    "**官方说明：**“历史主义和绅士书房”部分有一间**新文艺复兴风格的餐厅**、一间**用鹿角做家具的狩猎室**，还有**阿道夫·路斯**为**格奥尔格·罗伊**设计的书房。",
+    "**What the site says:** the “Historicism and a Gentleman's Study” section has a **neo-Renaissance dining room**, a **hunting room with antler furniture**, and **Adolf Loos's study for Georg Roy**."
+   ],
+   [
+    "**照片里的床：**图片说明说，这张**新文艺复兴风格**的床、床头柜和**坐浴盆**来自**格德勒**（Gödöllő，**布达佩斯附近**的十八世纪城堡），墙上挂着戴着**匈牙利色彩珠宝**的**伊丽莎白皇后**画像。",
+    "**The bed in the photo:** the caption says the **neo-Renaissance** bed, bedside cabinet and **bidet** come from **Gödöllő** (an 18th-century castle **near Budapest**), with a portrait of **Empress Elisabeth** in jewellery in **Hungarian colours**."
+   ],
+   [
+    "**和维也纳的关系：**十九世纪下半叶，**弗朗茨·约瑟夫**拆掉旧城墙，建了**环城大道**（Ringstraße），沿街的**歌剧院、议会、大学**也是**仿希腊、文艺复兴、哥特**的“历史主义”建筑（常识）。你**12月25日上午**要走的就是这条路。",
+    "**The link to Vienna:** in the later 19th century **Franz Joseph** had the old walls torn down and built the **Ringstraße**; the **opera, parliament and university** along it are **Historicist** buildings copying **Greek, Renaissance and Gothic** styles (general knowledge). You walk that road on the **morning of Dec 25**."
+   ]
+  ],
+  "src": [
+   "mm",
+   "cm"
+  ],
+  "img": "goll",
+  "alt": "新文艺复兴风格的床，来自格德勒城堡 / Neo-Renaissance bed from Gödöllő castle",
+  "imgs": "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_24042013_15.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ },
+ {
+  "id": "thonet",
+  "rn": "12",
+  "pose": [
+   "12",
+   "一把椅子，卖了上千万把",
+   "One chair, sold in millions"
+  ],
+  "zn": "弯木椅：托奈特14号",
+  "cz": "Bugholzmöbel · Thonet Nr. 14",
+  "en": "Bentwood chairs: Thonet No. 14",
+  "sign": "Bugholzmöbel (Bentwood furniture) · Thonet",
+  "look": [
+   "找**细细的、弯弯的黑色或棕色木椅**，**椅背是圆圈**，**座位是藤编**。它看起来**很轻**，没有雕花。这就是**托奈特14号**，世界上**最成功的椅子之一**。",
+   "Look for **slim, curved dark-brown wooden chairs** with **round backs** and **woven cane seats**. They look **light**, with no carving. This is the **Thonet No. 14**, one of the **most successful chairs in the world**."
+  ],
+  "hist": [
+   [
+    "**官方说明：**“弯木家具”部分展示**米夏埃尔·托奈特**的椅子、桌子和**摇椅**。**奥托·瓦格纳**为**邮政储蓄银行**设计的家具（约**1904/06年**）是由**托奈特**做的。",
+    "**What the site says:** the “Bentwood furniture” section shows **Michael Thonet's** chairs, tables and **rocking chairs**. **Otto Wagner's** furniture for the **Postal Savings Bank** (about **1904/06**) was made by **Thonet**."
+   ],
+   [
+    "**14号椅子：**这个设计**1859年**出现，**大量销售**。一位游客认为，这里的一把可能是**现存最早的**（这是他的看法，没有官方证实）。",
+    "**Chair No. 14:** the design appeared in **1859** and sold in **large numbers**. One visitor thinks the example here may be **the oldest on display anywhere** (his claim, not confirmed)."
+   ],
+   [
+    "**为什么重要：**它**只有六根木条、两个圈**和十个螺丝（常识），可以**拆开装箱运输**，所以**很便宜、卖到世界各地**。它让“**椅子**”第一次变成**普通人买得起的东西**。",
+    "**Why it matters:** it is **six wooden parts, two rings and ten screws** (general knowledge), can be **shipped flat**, and so was **cheap and sold worldwide**. It made the **chair** something **ordinary people could afford** for the first time."
+   ]
+  ],
+  "fun": [
+   [
+    "**图片说明：**这里的两张照片是**托奈特椅子的样子**（不是这个博物馆里的那一把）。第二张是在**维也纳应用艺术博物馆**拍的。",
+    "**About the photos:** both show **what a Thonet chair looks like**, **not** the exact chair in this museum. The second was taken at the **MAK museum** in Vienna."
+   ]
+  ],
+  "src": [
+   "mm",
+   "wi",
+   "vv"
+  ],
+  "img": "th14",
+  "alt": "（样子参考）托奈特14号椅子，1859年设计 / (For reference) Thonet chair No. 14, designed 1859",
+  "imgs": "Henry Townsend, free art licence, <a href=\"https://commons.wikimedia.org/wiki/File:Thonet_Chair_No._14.JPG\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>",
+  "img2": "thmak",
+  "alt2": "（样子参考）维也纳应用艺术博物馆里的托奈特椅子 / (For reference) Thonet chairs at the MAK in Vienna",
+  "imgs2": "Wikimedia Commons, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Thonet_MAK_Vienna_2020_22.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ },
+ {
+  "id": "mod",
+  "rn": "13",
+  "pose": [
+   "22",
+   "越来越简单！",
+   "Simpler and simpler!"
+  ],
+  "zn": "维也纳现代：瓦格纳、霍夫曼和路斯",
+  "cz": "Wiener Moderne · Otto Wagner · Josef Hoffmann · Adolf Loos",
+  "en": "Vienna Modern: Wagner, Hoffmann and Loos",
+  "sign": "Die Wiener Moderne (The Vienna Modern movement)",
+  "look": [
+   "找**几何形的椅子和整套的深色木家具**：**方形、直线、几乎没有装饰**，有的椅背上有**小方格的洞**。这是**1900年前后**的**维也纳现代**，是对**历史主义的反叛**。",
+   "Look for **geometric chairs and sets of dark wood furniture**: **square, straight, almost no ornament**, sometimes with a **grid of small square holes** in the back. This is **Vienna Modern around 1900**, a **rebellion against Historicism**."
+  ],
+  "hist": [
+   [
+    "**官方说明：**“维也纳现代”部分有**奥托·瓦格纳**的设计、**约瑟夫·霍夫曼**为**维也纳工坊**做的家具，和**阿道夫·路斯**的第一套餐厅家具。官网还提到**两次大战之间**的**约瑟夫·弗兰克**和**战后**的作品。",
+    "**What the site says:** the “Vienna Modern” section has designs by **Otto Wagner**, **Josef Hoffmann's** furniture for the **Wiener Werkstätte**, and **Adolf Loos's** first dining suite. It also lists **interwar** work by **Josef Frank** and **postwar** pieces."
+   ],
+   [
+    "**霍夫曼的椅子：**游客介绍页提到，博物馆有霍夫曼为**蝙蝠酒馆**（Cabaret Fledermaus，约**1907年**）设计的椅子。",
+    "**Hoffmann's chairs:** the Vienna Tourist Board page lists chairs by Hoffmann for the **Cabaret Fledermaus** (about **1907**)."
+   ],
+   [
+    "**路斯的书房：**博物馆**2018年**的展览**重新布置**了路斯为**格奥尔格·罗伊**（**1901–1904年**）设计的房子：皮沙发、深色木板。图片里就是那套。",
+    "**Loos's study:** a **2018** exhibition **recreated** Loos's rooms for **Georg Roy** (**1901–1904**): leather armchairs and dark panelling. The photo shows that set."
+   ],
+   [
+    "**路斯的椅子：**一位游客说，这里有路斯为**咖啡博物馆**（Café Museum，**1899年**开业）设计的椅子（个人记述）。",
+    "**Loos's chair:** one visitor says the museum has a Loos chair for **Café Museum** (opened **1899**) (a personal report)."
+   ]
+  ],
+  "story": [
+   [
+    "**日本的影响：**据说**1900年**维也纳分离派办过一次**日本艺术**展，对霍夫曼他们**追求简洁**有影响（常识，未核实）。这可以算是**东亚对维也纳设计的间接影响**。",
+    "**The Japanese influence:** the Vienna Secession is said to have held a **Japanese art** exhibition in **1900**, which influenced Hoffmann and others in **seeking simplicity** (general knowledge, unchecked). This could count as an **indirect East Asian influence on Viennese design**."
+   ]
+  ],
+  "fun": [
+   [
+    "**图片说明：**第2、3张是**霍夫曼的椅子**，在**别的博物馆**拍的，用来**让你看样子**，不是这里的那一把。第1张是这个博物馆里的路斯房间。",
+    "**About the photos:** slides 2 and 3 show **Hoffmann chairs** photographed in **other museums**, to show **the look**, not the exact ones here. Slide 1 is the Loos room in this museum."
+   ]
+  ],
+  "src": [
+   "mm",
+   "wi",
+   "vv",
+   "cm"
+  ],
+  "img": "roy",
+  "alt": "路斯为罗伊设计的房间（2018年展览中重建）/ Loos's Roy rooms, recreated for the 2018 exhibition",
+  "imgs": "Wikimedia Commons, CC BY-SA 4.0, <a href=\"https://commons.wikimedia.org/wiki/File:Adolf_Loos-Wohnung-Georg-Roy-1901-1904.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>",
+  "img2": "fled",
+  "alt2": "（样子参考）霍夫曼为蝙蝠酒馆设计的椅子，约1904年 / (For reference) Hoffmann's chair for the Cabaret Fledermaus, about 1904",
+  "imgs2": "Sailko, CC BY 3.0, <a href=\"https://commons.wikimedia.org/wiki/File:Manifattura_jacob_%26_josef_kohn%2C_joseph_hoffmann%2C_sedia_n%C2%B0_728%2C_creata_per_il_cabaret_fledermaus_a_vienna%2C_1904_ca.JPG\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ },
+ {
+  "id": "fun",
+  "rn": "14",
+  "pose": [
+   "23",
+   "皇帝也要上厕所",
+   "Even emperors need the toilet"
+  ],
+  "zn": "厕所椅、牙刷架和仓库",
+  "cz": "Sanitärmöbel · Begehbares Depot · Sesseldepot",
+  "en": "Toilet chairs, toothbrush stand and the depot",
+  "sign": "Sanitärmöbel · Begehbares Depot · Sesseldepot (Sanitary furniture, Walk-in Depot, Chair Depot)",
+  "look": [
+   "找**像普通扶手椅的箱子**：掀开盖子，里面是**便桶**！这就是**马桶椅**。还有一个**白色的小塔**，是**牙刷架**。最后是**一排排放在铁网架后面的家具**：**仓库**。",
+   "Look for a **box that looks like an armchair**: lift the lid and there is a **chamber pot**! A **commode chair**. Then a **small white tower**: a **toothbrush stand**. Finally **rows of furniture behind wire mesh**: the **depot**."
+  ],
+  "hist": [
+   [
+    "**官方说明：**“**卫生家具**”部分有**梳妆台、坐浴盆和马桶椅**。官网还提到“**可以走进去的仓库**”和“**椅子仓库**”：成排的椅子。",
+    "**What the site says:** the “**Sanitary furniture**” section has **toilet tables, bidets and commodes**. It also lists a **walk-in depot** and a **chair depot** of seats in rows."
+   ],
+   [
+    "**图片说明：**这件**马桶椅**来自**美泉宫**，十九世纪下半叶，**Oswald & Co.** 在维也纳做的。另一件“**室内厕所**”由**Laurenz Mayers Söhne**（维也纳）制造，其中一件来自**米尔茨施泰格狩猎行宫**。",
+    "**Photo captions:** this **commode chair** comes from **Schönbrunn**, second half of the 19th century, made in Vienna by **Oswald & Co.** Another “**room toilet**” was made by **Laurenz Mayers Söhne** (Vienna); one is from the **Mürzsteg hunting lodge**."
+   ],
+   [
+    "**一位游客的感想：**他说看到**堆满的皇室家具**，想到**地位和财富不是永远的**。**仓库**让你看到：**宫廷的日常是靠这么多东西撑起来的**。",
+    "**A visitor's thought:** seeing the **stacked imperial furniture** he reflects that **rank and wealth do not last**. The **depot** shows how much stuff **court daily life depended on**."
+   ]
+  ],
+  "src": [
+   "mm",
+   "cm",
+   "vv"
+  ],
+  "img": "comm",
+  "alt": "美泉宫的马桶椅，19世纪下半叶 / A commode chair from Schönbrunn, second half of the 19th century",
+  "imgs": "Vassil, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Vienna_Kaiserliches_Hofmobiliendepot_Mayerling_24042013_33.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>",
+  "img2": "zahn",
+  "alt2": "牙刷架 / A toothbrush stand",
+  "imgs2": "Wikimedia Commons, CC BY-SA 4.0, <a href=\"https://commons.wikimedia.org/wiki/File:Hofmobiliendepot_Wien_Zahnb%C3%BCrstentrockner.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"
+ }
+];
+  var SIGNS = [["Stuhl / Sessel", "椅子 / 扶手椅"], ["Tisch", "桌子"], ["Schrank", "柜子"], ["Kommode", "五斗柜"], ["Bett", "床"], ["Kanapee / Sofa", "长沙发"], ["Chaiselongue", "躺椅"], ["Thron", "宝座"], ["Spiegel", "镜子"], ["Lack", "漆"], ["Paravent / Wandschirm", "屏风"], ["Porzellan", "瓷器"], ["Barock", "巴洛克"], ["Rokoko", "洛可可"], ["Biedermeier", "比德迈尔"], ["Historismus", "历史主义"], ["Jugendstil", "新艺术（青春风格）"], ["Bugholz", "弯木"]];
+  var SAYS = [];
+
+  function F(t) { return t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[\[(.+?)\|(\d+)\]\]/g, '<a href="#" class="ph" data-i="$2">$1<span aria-hidden="true"> 📷</span></a>'); }
+  function carousel(s) {
+    if (!s.img) return '';
+    var sl = [[s.img, s.alt, s.alt, s.imgs]];
+    if (s.img2) sl.push([s.img2, s.alt2, s.alt2, s.imgs2]);
+    (GAL[s.id] || []).forEach(function (g) { sl.push(g); });
+    return '<div class="car" data-n="' + sl.length + '"><div class="slides">' + sl.map(function (g, i) {
+      var cap = g[1].split(' / ');
+      return '<figure><img ' + (i ? 'loading="lazy" ' : '') + 'src="img/fm/' + g[0] + '.jpg" alt="' + g[1] + '"><figcaption><b class="zh">' + cap[0] + '</b><b class="en">' + (cap[1] || cap[0]) + '</b><span class="cr">' + g[3] + '</span></figcaption></figure>'; }).join('') + '</div>' +
+      (sl.length > 1 ? '<button type="button" class="pv" aria-label="previous">‹</button><button type="button" class="nx" aria-label="next">›</button><span class="ct">1 / ' + sl.length + '</span>' : '') + '</div>';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.ph'); if (!a) return;
+    e.preventDefault();
+    var c = a.closest('.card'), sl = c.querySelector('.slides'); if (!sl) return;
+    sl.scrollTo({ left: (+a.dataset.i) * sl.clientWidth, behavior: 'smooth' });
+    c.querySelector('.car').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.car button'); if (!b) return;
+    var sl = b.parentNode.querySelector('.slides'); sl.scrollBy({ left: (b.className === 'nx' ? 1 : -1) * sl.clientWidth });
+  });
+  document.addEventListener('scroll', function (e) {
+    var sl = e.target; if (!sl.classList || !sl.classList.contains('slides')) return;
+    var ct = sl.parentNode.querySelector('.ct'); if (ct) ct.textContent = (Math.round(sl.scrollLeft / sl.clientWidth) + 1) + ' / ' + sl.parentNode.dataset.n;
+  }, true);
+  var cards = document.getElementById('cards'), grid = document.getElementById('grid');
+  var h = '', g = '';
+  S.forEach(function (s, n) {
+    var tl = '';
+    if (s.time) tl = '<h3><span class="zh">时间线</span><span class="en">Timeline</span></h3><ul class="tl">' + s.time.map(function (t) {
+      return '<li><b><span class="zh">' + t[0] + '</span><span class="en">' + t[1] + '</span></b><span class="zh">' + t[2] + '</span><span class="en">' + t[3] + '</span></li>'; }).join('') + '</ul>';
+    g += '<a class="tile" href="#' + s.id + '"><img loading="lazy" src="' + (s.img ? 'img/fm/' + s.img + '.jpg' : 'img/c' + s.pose[0] + '.svg') + '" alt="" style="' + (s.img ? '' : 'object-fit:contain;padding:10px;background:#fff') + '"><span class="tn">' + (s.rn || (n || '★')) + '</span><span class="tt"><span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></span></a>';
+    h += '<section class="card" id="' + s.id + '" hidden><a class="back" href="#home">← <span class="zh">返回所有景点</span><span class="en">All stops</span></a>' +
+      carousel(s) +
+      '<div class="body"><h2><span class="num">' + (s.rn || (n || '★')) + '</span><span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></h2>' +
+      '<div class="say zh"><button type="button" data-say="' + n + '" aria-pressed="false">▶ 听讲解</button><input type="range" class="seek" data-seek="' + n + '" min="0" max="0" value="0" step="1" aria-label="进度 / progress"><span class="pos" data-pos="' + n + '"></span></div><p class="nov zh">这个手机没有中文语音，请在手机设置里下载中文语音。</p>' +
+      '<div class="pose"><img src="img/c' + s.pose[0] + '.svg" alt="" width="84"><p><span class="zh">' + s.pose[1] + '</span><span class="en">' + s.pose[2] + '</span></p></div>' +
+      '<div class="sign"><span class="zh">展厅名：</span><span class="en">Hall name: </span><b>' + s.sign + '</b></div>' +
+      '<h3><span class="zh">怎么认出来</span><span class="en">How to recognise it</span></h3><p class="zh">' + F(s.look[0]) + '</p><p class="en">' + F(s.look[1]) + '</p>' +
+      '<h3><span class="zh">历史故事</span><span class="en">History</span></h3>' +
+      s.hist.map(function (p) { return '<p class="zh">' + F(p[0]) + '</p><p class="en">' + F(p[1]) + '</p>'; }).join('') + tl +
+      (s.fun ? '<h3><span class="zh">参观提示和小知识</span><span class="en">Tips and extras</span></h3><ul>' + s.fun.map(function (p) { return '<li><span class="zh">' + F(p[0]) + '</span><span class="en">' + F(p[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
+      (s.story ? '<h3><span class="zh">小故事（一般常识，未核实）</span><span class="en">Stories (general knowledge, unverified)</span></h3><p class="note zh">这些是流传很广的说法，我没有在官方网站上逐条核实，请当作故事来听。</p><p class="note en">Widely told stories I have not checked on official sites. Treat them as stories.</p><ul>' + s.story.map(function (p) { return '<li><span class="zh">' + F(p[0]) + '</span><span class="en">' + F(p[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
+      
+      '<p class="cap">Sources: ' + s.src.map(function (k) { return '<a href="' + SRC[k][1] + '" target="_blank" rel="noopener">' + SRC[k][0] + '</a>'; }).join(' · ') + '</p>' +
+      '<a class="back bottom" href="#home">← <span class="zh">返回所有景点</span><span class="en">All stops</span></a></div></section>';
+  });
+  cards.innerHTML = h; grid.innerHTML = g;
+  function view() {
+    var id = (location.hash || '#home').slice(1), found = S.some(function (x) { return x.id === id; });
+    if (typeof stop === 'function') stop();
+    document.getElementById('home').hidden = found;
+    Array.prototype.forEach.call(cards.children, function (c) { c.hidden = c.id !== id; });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', view);
+  document.getElementById('signs').innerHTML = SIGNS.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="zh">' + r[1] + '</td></tr>'; }).join('');
+  document.getElementById('credits').parentNode.innerHTML = '<span class="zh">讲解根据维也纳家具博物馆官网、维也纳旅游局、habsburger.net、美泉宫官网和维基百科整理。小肉桂插图来自 Cute Dreamy Store。</span><span class="en">Commentary written from the Möbel Museum Wien site, the Vienna Tourist Board, habsburger.net, Schönbrunn and Wikipedia; photos from Wikimedia Commons. Cinnamoroll clipart from Cute Dreamy Store.</span>';
+
+  // Chinese voiceover: the phone's own text-to-speech (no audio files, works offline once a Chinese voice is installed).
+  var TTS = 'speechSynthesis' in window ? window.speechSynthesis : null, rate = 1, cur = -1;
+  function zvoice() { var v = TTS.getVoices(); return v.filter(function (x) { return /^zh[-_]CN|^zh_CN|cmn/i.test(x.lang); })[0] || v.filter(function (x) { return /^zh/i.test(x.lang); })[0]; }
+  function script(s) {
+    var t = [s.zn];
+    t.push(s.look[0]);
+    s.hist.forEach(function (p) { t.push(p[0]); });
+    if (s.time) s.time.forEach(function (x) { t.push(x[0] + '，' + x[2]); });
+    if (s.fun) s.fun.forEach(function (x) { t.push(x[0]); });
+    return t.join('。 ').replace(/\[\[(.+?)\|\d+\]\]/g, '$1').replace(/\*\*/g, '').replace(/。。/g, '。').replace(/\(Mucha\)|（Mucha）/g, '').replace(/[“”]/g, '');
+  }
+  function chunks(txt) { return (txt.match(/[^。！？]+[。！？]?/g) || []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function setBtn(n, on) { var b = document.querySelector('[data-say="' + n + '"]'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '■ 停止' : '▶ 听讲解'; } }
+  var gen = 0;
+  function seekEl(n) { return document.querySelector('[data-seek="' + n + '"]'); }
+  function posLab(n, k, N) { var l = document.querySelector('[data-pos="' + n + '"]'); if (l) l.textContent = (k + 1) + ' / ' + N; }
+  function stop() { if (!TTS) return; gen++; TTS.cancel(); if (cur >= 0) setBtn(cur, false); cur = -1; }
+  function play(n, from) {
+    var v = zvoice();
+    var nov = document.querySelectorAll('.nov');
+    if (!v && TTS.getVoices().length) { nov[n].style.display = 'block'; }
+    var was = cur; stop(); if (was === n && from == null) return;
+    var sk = seekEl(n), parts = chunks(script(S[n])), N = parts.length, my = gen;
+    if (from == null) { from = +sk.value || 0; if (from >= N - 1) from = 0; }
+    cur = n; setBtn(n, true); sk.max = N - 1; sk.value = from; posLab(n, from, N);
+    parts.forEach(function (c, k) {
+      if (k < from) return;
+      var u = new SpeechSynthesisUtterance(c); u.lang = 'zh-CN'; if (v) u.voice = v; u.rate = rate;
+      u.onstart = function () { if (gen === my) { sk.value = k; posLab(n, k, N); } };
+      u.onend = function () { if (gen === my && k === N - 1) { setBtn(n, false); cur = -1; sk.value = 0; posLab(n, 0, N); } };
+      TTS.speak(u);
+    });
+  }
+  if (TTS) {
+    document.getElementById('spd').hidden = false;
+    document.querySelectorAll('[data-say]').forEach(function (b) { b.addEventListener('click', function () { play(+b.dataset.say); }); });
+    document.querySelectorAll('[data-seek]').forEach(function (r) {
+      var n = +r.dataset.seek, N = chunks(script(S[n])).length; r.max = N - 1; posLab(n, 0, N);
+      r.addEventListener('input', function () { posLab(n, +r.value, N); });
+      r.addEventListener('change', function () { play(n, +r.value); });
+    });
+    var sb = document.querySelectorAll('#spd button');
+    function setRate(r) { rate = r; sb.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.r === r); }); try { localStorage.setItem('castleRate', r); } catch (e) {} }
+    sb.forEach(function (b) { b.addEventListener('click', function () { setRate(+b.dataset.r); if (cur >= 0) { var n = cur; play(n, +seekEl(n).value); } }); });
+    var sr = 1; try { sr = +localStorage.getItem('castleRate') || 1; } catch (e) {} setRate(sr);
+    TTS.getVoices(); window.addEventListener('pagehide', stop);
+  } else { document.querySelectorAll('.say').forEach(function (e) { e.style.display = 'none'; }); }
+
+  var body = document.body, btns = document.querySelectorAll('.lang button');
+  function set(l) {
+    body.dataset.l = l; document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
+    try { localStorage.setItem('castleLang', l); } catch (e) {}
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
+  var l = 'zh'; try { l = localStorage.getItem('castleLang') || 'zh'; } catch (e) {}
+  set(l); view();
+})();
+</script>
+</body>
+</html>
