@@ -268,7 +268,7 @@ window.TRIP = {
             ['Near the hotel (suggestion)', [['Coffee Lounge by Helmut Sacher', 'Rochusmarkt, Landstraße; roasts its own; confirm hours', gm('Helmut Sacher Coffee Lounge Rochusmarkt Wien')]]],
             ['Lunch (Asian)', [['Tofu und Chili', 'Hand-pulled noodles, cash only', gm('Tofu und Chili Wien')],
                                ['Dancing Noodles', 'Lamian, on the U4 line', gm('Dancing Noodles Schönbrunner Straße 40 Wien')]]],
-            ['Nearby (suggestion)', [['Karlsplatz Christmas market', '5 min walk from Naschmarkt, opens at noon', gm('Art Advent Karlsplatz Wien')], ['Schönbrunn Christmas market', 'In front of the palace, open until 9 PM', gm('Weihnachtsmarkt Schloss Schönbrunn')]]]] },
+            ['Nearby (suggestion)', [['Karlsplatz Christmas market', '5 min walk from Naschmarkt, opens at noon', gm('Art Advent Karlsplatz Wien')], ['Schönbrunn Christmas market', 'Parade Court in front of the palace, free, 10 AM–9 PM today. Go before the 5:15 tour; it closes before the concert ends', 'https://www.schoenbrunn.at/en/events/all-events/event/christmas-market-schoenbrunn-palace']]]] },
 
     { d: '2026-12-24', t: 'Christmas Eve', c: 'Vienna', pins: ['hil', 'ste', 'grb', 'sac', 'dnv'],
       go: ['9:30 AM', '9:00 PM'], tip: 'Shops close around 1 PM, so shop in the morning. Book Christmas Eve dinner ahead.',

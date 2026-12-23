@@ -283,6 +283,7 @@ window.ZH = {
 "Grand Hotel Wien (Christmas Eve table check)": "维也纳大酒店 Grand Hotel Wien(平安夜订位)",
 "Long, late day: palace tour 5:15 PM, dinner 6:30, concert 8:30, home about 11 PM.": "漫长的一天:5:15宫殿导览,6:30晚餐,8:30音乐会,约11点到家。",
 "U4 from Landstraße to Schönbrunn (about 17 min), then a 7 min walk. About 30 min.": "从Landstraße搭U4到美泉宫(约17分钟),再走7分钟。约30分钟。",
+"Parade Court in front of the palace, free, 10 AM–9 PM today. Go before the 5:15 tour; it closes before the concert ends": "宫殿前的阅兵场(Parade Court),免费,今天10 AM–9 PM。请在5:15导览前去逛;音乐会结束前它就关门了。",
 "Schönbrunn concert voucher": "美泉宫音乐会凭证",
 "Open the voucher (PDF)": "打开凭证(PDF)",
 "Times, venue map, doors 8:00, coat check; works offline once the app has loaded": "时间、场地地图、8:00开厅、寄存外套;应用加载后可离线查看",
