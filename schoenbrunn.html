@@ -80,7 +80,7 @@ td:first-child{width:36%;font-weight:700}
 #grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .tile{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
 .tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.tile .tn{position:absolute;top:8px;left:8px;min-width:30px;height:30px;border-radius:15px;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
+.tile .tn{position:absolute;top:8px;left:8px;min-width:30px;padding:0 6px;padding:0 6px;height:30px;border-radius:15px;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
 .tile .tt{display:block;padding:8px 10px 10px;font-weight:800;line-height:1.3}
 .tile .zh{font-size:17px}
 .tile .en{font-size:14px}
@@ -179,17 +179,18 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   var S = [
  {
   "id": "ov",
+  "rn": "★",
   "pose": [
    "10",
    "先认一认，再进去！",
    "Have a look first, then go in!"
   ],
-  "zn": "今晚的安排和导览说明",
+  "zn": "今晚的安排和美泉宫的历史",
   "cz": "Schloss Schönbrunn",
-  "en": "Tonight's plan and how the tour works",
+  "en": "Tonight's plan and the history of the palace",
   "sign": "Schloss Schönbrunn / Schönbrunn Palace",
   "look": [
-   "正门在大院子的尽头，是一座很大的**黄色**宫殿（叫“美泉宫”）。集合点在票上地图的**1号**位置。",
+   "正门在大院子的尽头，是一座很大的**黄色**宫殿，叫“美泉宫”。集合点在票上地图的**1号**位置。",
    "The palace is the very large **yellow** building at the end of the big courtyard. The meeting point is **No. 1** on the map on your voucher."
   ],
   "hist": [
@@ -198,12 +199,28 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     "**Tonight:** **5:15 PM** palace tour with audioguide, **6:30 PM** dinner (Restaurant Gerstner), **8:30 PM** concert, ending around **10:15 PM**."
    ],
    [
-    "**语音导览：**组织方的网页说这个参观**有中文**（共17种语言），带语音导览。每个房间门口有**号码牌**，在导览机上按号码听那个房间。借机器时请选**中文**。下面的页面可以和它对照着看。",
+    "**语音导览：**组织方的网页说这个参观**有中文**（共17种语言），带语音导览。每个房间门口有**号码牌**，在导览机上按号码听那个房间。借机器时请说“**中文**”。这个页面可以和它对照着看。",
     "**Audioguide:** the organiser's page lists **Chinese** among 17 tour languages, with an audioguide. Rooms have a **number** at the door; type it into the device. Ask for **Chinese** when you collect it. Use this page alongside it."
    ],
    [
-    "**今晚的路线：**这是**晚间精华参观**，大约不到一小时，**终点是大画廊**。网页没有列出经过哪些房间，所以**大画廊之后的房间（23号起）今晚大概率不会走到**，后面的卡片已标出。",
-    "**Tonight's route:** an after-hours **highlights tour** that **ends in the Great Gallery**. The pages do not list the rooms, so rooms **after the Great Gallery (23 onward) are probably not on tonight's tour**; those cards are marked."
+    "**今晚的路线：**这是**晚间精华参观**，**终点是大画廊（21号）**。网页没有列出经过哪些房间，所以**大画廊之后的房间（23号起）今晚大概率不会走到**，后面的卡片已标出。前面的房间可能只走一部分。",
+    "**Tonight's route:** an after-hours **highlights tour** that **ends in the Great Gallery (Room 21)**. The pages do not list the rooms, so rooms **after the Great Gallery (23 onward) are probably not on tonight's tour**; those cards are marked. Some of the earlier rooms may also be skipped."
+   ],
+   [
+    "**最早的历史：**这块地方在17世纪有一座小夏宫，**1683年第二次土耳其围攻维也纳**时被毁。打败土耳其人之后，**利奥波德一世**请奥地利巴洛克建筑师**菲舍尔·冯·埃拉赫**在这里盖了一座**狩猎行宫**。",
+    "**Earliest history:** in the 17th century the Habsburgs had a small summer palace here, destroyed in the **second Turkish siege of Vienna in 1683**. After the Turks were defeated, **Emperor Leopold I** commissioned the Austrian Baroque architect **Fischer von Erlach** to build a **hunting lodge**."
+   ],
+   [
+    "**玛丽亚·特蕾西亚的改建：**大约五十年后，**女皇玛丽亚·特蕾西亚**请宫廷建筑师**帕卡西**把它改成**洛可可**风格。她每年夏天带着**超过1500人**的宫廷人员住在这里。皇室成员自己也参与了一些房间的布置。",
+    "**Maria Theresa's remodelling:** about fifty years later **Empress Maria Theresa** had her court architect **Nicolaus Pacassi** remodel it in the **Rococo** style. She spent the summers here with a court household of **more than 1,500 people**. Members of the imperial family helped furnish and decorate some rooms."
+   ],
+   [
+    "**弗朗茨·约瑟夫：**女皇的玄孙**弗朗茨·约瑟夫皇帝**也在这里留下了很多痕迹。他**出生在美泉宫**，**1916年在这里去世**，在位**68年**。",
+    "**Franz Joseph:** her great-great-grandson **Emperor Franz Joseph** also left his mark. He was **born in the palace** and **died here in 1916**, after a **68-year reign**."
+   ],
+   [
+    "**进门以后：**上到二楼，先向右转进**人字拼花厅**。左边的窗户看出去是一个叫**大皇家庭院**的院子，现在是**儿童博物馆**，可以体验宫廷的日常生活。透过开着的门能看到**侍从武官室**：侍从武官要随时给皇帝送最新的军事情报，所以住得离皇帝的房间很近。",
+    "**Once inside:** go up to the first floor and turn right into the **Herringbone Room**. The window on the left looks into a courtyard called the **Grosser Kaiserhof**, now the **Children's Museum**, where visitors can try out court life. Through the open door you see the **Aide-de-Camp's Room**: his main duty was to supply the Emperor with the latest military intelligence, so he was lodged close to the imperial apartments."
    ]
   ],
   "src": [
@@ -211,7 +228,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   ],
   "fun": [
    [
-    "**参观前：**室内**不要大声说话，包和外套**可能要寄存**。拍照规定请看门口的牌子，很多宫殿房间**不让拍照**。",
+    "**参观前：**室内**不要大声说话**，包和外套**可能要寄存**。拍照规定请看门口的牌子，很多宫殿房间**不让拍照**。",
     "**Before you go in:** keep your voice down; bags and coats may have to be checked. Photo rules are posted at the door; many palace rooms are **no photography**."
    ],
    [
@@ -224,32 +241,109 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   "imgs": "Schönbrunn Palace (Dennis G. Jarvis, CC BY-SA 2.0)"
  },
  {
-  "id": "w1",
+  "id": "r1",
+  "rn": "1",
   "pose": [
    "12",
    "从守卫室开始",
    "Starting at the Guards' Room"
   ],
-  "zn": "1-3号 守卫室、台球室、核桃厅",
-  "cz": "1 Wachzimmer · 2 Billardzimmer · 3 Nussholzzimmer",
-  "en": "Rooms 1–3: Guards' Room, Billiard Room, Walnut Room",
-  "sign": "1 Guards' Room · 2 Billiard Room · 3 Walnut Room",
+  "zn": "1号 守卫室",
+  "cz": "Wachzimmer",
+  "en": "Room 1: Guards' Room",
+  "sign": "1 Guards' Room (Wachzimmer)",
   "look": [
-   "进门后先是几间不大的房间，墙上有深色木板和画。",
-   "The first rooms are modest, with dark wood panelling and paintings."
+   "进门后第一间房，不大，有一个**陶瓷大火炉**在右手边。",
+   "The first room you enter. Modest in size, with a large **ceramic stove** on your right."
   ],
   "hist": [
    [
-    "**1号守卫室：**皇帝弗朗茨·约瑟夫的**贴身卫兵**在这里守着通往皇帝房间的入口。房间里的火炉是从墙后面的通道添柴的，这样仆人不会进到房间里打扰。",
-    "**Room 1, Guards' Room:** the Emperor's personal guard watched the entrance to his apartments. The stove was fed from a passage behind the walls."
+    "**这间房的作用：**皇帝弗朗茨·约瑟夫的**贴身卫兵**站在这里，看守通往皇帝房间的入口。",
+    "**Its purpose:** Emperor Franz Joseph's **personal guard** was stationed here to keep watch over the entrance to his apartments."
    ],
    [
-    "**2号台球室：**这是**等候觐见**的房间，墙上有三幅画，纪念**玛丽亚·特蕾西亚勋章**。",
-    "**Room 2, Billiard Room:** a **waiting room** for people who had an audience with the Emperor, with three paintings commemorating the **Order of Maria Theresa**."
+    "**火炉的小秘密：**宫殿里所有的陶瓷火炉，都是从**房间后面的夹道**里添柴的（最早烧木柴）。这样皇室一家**不会被打扰**，房间里也**少一些脏东西**。",
+    "**The stove's secret:** like all stoves in the palace, it was fed (originally with wood) from a **passage running behind the walls**, so the imperial family was **not disturbed** and there was **less dirt**."
    ],
    [
-    "**3号核桃厅：**皇帝在这里**接见**民众，有时一个上午接见**多达一百人**，每个人通常只有**几分钟**。",
-    "**Room 3, Walnut Room:** the Emperor received people here, sometimes **up to a hundred in one morning**, usually only for **a few minutes** each."
+    "**暖气：**19世纪时宫里装了**蒸汽暖气系统**，一直用到**1992年**。",
+    "**Heating:** in the 19th century a **steam heating system** was installed. It stayed in use until **1992**."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
+ },
+ {
+  "id": "r2",
+  "rn": "2",
+  "pose": [
+   "13",
+   "等着被召见",
+   "Waiting for an audience"
+  ],
+  "zn": "2号 台球室",
+  "cz": "Billardzimmer",
+  "en": "Room 2: Billiard Room",
+  "sign": "2 Billiard Room (Billardzimmer)",
+  "look": [
+   "房间里有一张**台球桌**，墙上挂着**三幅大画**。",
+   "A **billiard table** and **three large paintings** on the walls."
+  ],
+  "hist": [
+   [
+    "**这间房的作用：**这是**等候觐见**的房间。皇帝的**接见日每周两次**，来见皇帝的人先在这里等。",
+    "**Its purpose:** a **waiting room** for people with an audience. **Imperial audiences were held twice a week.**"
+   ],
+   [
+    "**台球桌：**这张桌子原来属于弗朗茨·约瑟夫的**祖父弗朗茨一世皇帝**，军官们用它来**打发等候的时间**。",
+    "**The billiard table:** it belonged to Franz Joseph's **grandfather, Emperor Franz I**, and army officers used it to **pass the time**."
+   ],
+   [
+    "**三幅大画：**中间那幅画的是**1758年第一次颁发玛丽亚·特蕾西亚勋章**。这个勋章是女皇创立的，是君主国**第一个功勋勋章**，也是皇室颁发的**最高荣誉之一**。",
+    "**The three paintings:** the central one shows the **first award of the Order of Maria Theresa in 1758**. Founded by Maria Theresa, it was the monarchy's **first order of merit** and one of the **highest honours** the dynasty gave."
+   ],
+   [
+    "左右两幅纪念勋章**成立一百周年**。当时弗朗茨·约瑟夫在宫里的**大画廊**办了一场**盛大的宴会**，还在**花园里**举行了招待会。",
+    "The paintings on the left and right commemorate the order's **centenary**. To mark it Franz Joseph gave a **magnificent banquet in the Great Gallery** and held a **reception in the park**."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
+ },
+ {
+  "id": "r3",
+  "rn": "3",
+  "pose": [
+   "14",
+   "皇帝接见民众",
+   "Audiences with the Emperor"
+  ],
+  "zn": "3号 核桃厅",
+  "cz": "Nussholzzimmer",
+  "en": "Room 3: Walnut Room",
+  "sign": "3 Walnut Room (Nussholzzimmer)",
+  "look": [
+   "墙壁是**深棕色的核桃木**，配**金色雕花**，有一盏**大吊灯**。",
+   "Walls of **dark walnut panelling** with **gilded ornament** and a **big chandelier**."
+  ],
+  "hist": [
+   [
+    "**名字的由来：**墙上贵重的**核桃木护墙板**、金色装饰和边桌，都是**玛丽亚·特蕾西亚时代**留下的洛可可原貌。**吊灯是19世纪**的。",
+    "**The name:** the precious **walnut panelling**, gilded ornament and console tables are the original **Rococo décor from Maria Theresa's time**. The **chandelier dates from the 19th century**."
+   ],
+   [
+    "**皇帝在这里接见谁：**弗朗茨·约瑟夫在这里接见申请觐见的人。有的人是来**感谢皇帝授予荣誉**，有的是来**递交请求**，有的是**新任官职来报到**。",
+    "**Who came:** Franz Joseph received people who had requested an audience: to **thank him for an honour**, to **submit a petition**, or to **present themselves on taking an official post**."
+   ],
+   [
+    "**一上午接见一百人：**他一个上午最多接见**一百人**，而且以**记忆力惊人**出名，**从不忘记任何人的名字和脸**。",
+    "**A hundred in a morning:** he would receive **up to a hundred people** in a morning and was famous for his **phenomenal memory**, never forgetting a **name or a face**."
+   ],
+   [
+    "**怎么结束：**一般每次只有**几分钟**，皇帝**微微点一下头**就表示结束了。",
+    "**How it ended:** as a rule an audience lasted only **a few minutes** and ended when the Emperor **inclined his head slightly**."
    ]
   ],
   "src": [
@@ -260,28 +354,79 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   "imgs": "Nussholzzimmer in Schönbrunn (J. Jaunbersin, public domain)"
  },
  {
-  "id": "fj",
+  "id": "r4",
+  "rn": "4",
   "pose": [
-   "13",
-   "皇帝的一天",
-   "The Emperor's day"
+   "15",
+   "皇帝的书房",
+   "The Emperor's study"
   ],
-  "zn": "4-5号 皇帝的书房和卧室",
-  "cz": "4 Arbeitszimmer · 5 Schlafzimmer des Kaisers",
-  "en": "Rooms 4–5: Franz Joseph's study and bedroom",
-  "sign": "4 Study · 5 Bedroom of the Emperor",
+  "zn": "4号 弗朗茨·约瑟夫的书房",
+  "cz": "Arbeitszimmer des Kaisers",
+  "en": "Room 4: Franz Joseph's Study",
+  "sign": "4 Study of Emperor Franz Joseph",
   "look": [
-   "这两间是皇帝**最私人**的房间：一张大书桌，一张很简单的**铁床**。",
-   "The Emperor's most private rooms: a large desk and a very plain **iron bed**."
+   "右手边是他的**大书桌**，墙上有**两幅大肖像**：皇帝和皇后。",
+   "His **big desk** on the right and **two large portraits** on the wall: the Emperor and the Empress."
   ],
   "hist": [
    [
-    "**4号书房：**弗朗茨·约瑟夫**天亮前就起床**在书桌前工作，常常**就在书桌上吃饭**。",
-    "**Room 4, Study:** Franz Joseph worked at this desk **from before dawn** and often **ate his meals** there."
+    "**18岁登基：**弗朗茨·约瑟夫**只有18岁**就登上了奥地利的皇位。他每天要处理**海量的公文**。",
+    "**On the throne at 18:** Franz Joseph became Emperor of Austria when he was **only eighteen**, and dealt with a **phenomenal amount of work** every day."
    ],
    [
-    "**5号卧室：**皇帝过着**非常严格**的作息，睡的是**铁床**。**1916年他就在这个房间去世**，享年86岁。",
-    "**Room 5, Bedroom:** he kept a **very strict daily routine** and slept in an **iron bedstead**. He **died in this room in 1916**, aged 86."
+    "**一天的工作：**他**早上5点以前**就开工，整天坐在右边的**书桌**前批阅送来的文件，连**早餐和午餐**都是**送到书桌上**吃的。他喜欢称自己是国家的“**第一公务员**”，大部分时间就这样度过。",
+    "**His working day:** he started **before five in the morning** and sat at the **desk** on the right working through the files put in front of him. He even had **breakfast and lunch** served at the desk. He liked to call himself the state's **“first public servant”**."
+   ],
+   [
+    "**朴素的房间：**皇帝**不爱把房间装饰得奢华**，只用**私人的画、家人的照片**和**孩子、孙子送的纪念品**围绕自己。",
+    "**A plain room:** the Emperor was **uninterested in sumptuous decoration** and surrounded himself with **private paintings, photographs of his family** and **keepsakes from his children and grandchildren**."
+   ],
+   [
+    "**两幅大肖像：**一幅画的是**33岁的弗朗茨·约瑟夫**，另一幅是皇后**伊丽莎白**，家里人叫她“**茜茜**（Sisi）”。这个名字后来成了这位**悲剧皇后**长久不衰的传说的代名词。",
+    "**Two portraits:** one shows Franz Joseph **aged 33**, the other **Empress Elisabeth**, called **“Sisi”** in the family, a name that has come to stand for the **enduring myth of the tragic empress**."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
+ },
+ {
+  "id": "r5",
+  "rn": "5",
+  "pose": [
+   "16",
+   "皇帝的卧室",
+   "The Emperor's bedroom"
+  ],
+  "zn": "5号 皇帝的卧室",
+  "cz": "Schlafzimmer des Kaisers",
+  "en": "Room 5: Emperor's Bedroom",
+  "sign": "5 Bedroom of Emperor Franz Joseph",
+  "look": [
+   "一张很简单的**铁床**，床边有**跪凳**，画架上有一幅画。",
+   "A very plain **iron bed**, a **prayer stool** beside it and a painting on an easel."
+  ],
+  "hist": [
+   [
+    "**一天从凌晨4点开始：**皇帝作息**非常严格**。起床后用**冷水**洗漱，然后跪在床左边的**跪凳**上做**早祷**，他是一位**虔诚的天主教徒**。",
+    "**The day began at 4 AM:** his routine was **strictly timed**. After rising and washing in **cold water** he said his **morning prayers** kneeling on the **prayer stool** to the left of the bed. He was a **strict Catholic**."
+   ],
+   [
+    "**铁床：**这张**铁床**也说明他的生活相当**简朴**。",
+    "**The iron bed:** the **iron bedstead** is more evidence of his rather **Spartan lifestyle**."
+   ],
+   [
+    "**在这里去世：**弗朗茨·约瑟夫**1916年在这张床上去世**，享年**86岁**，在位**68年**，当时正是**第一次世界大战**的动荡中。画架上的画画的是他**临终时的样子**。",
+    "**He died here:** Franz Joseph **died in this bed in 1916, aged 86**, after a **68-year reign**, amid the turmoil of the **First World War**. The painting on the easel shows him **on his deathbed**."
+   ],
+   [
+    "**一连串打击：**他一生遭受了很多不幸：**长女索菲**两岁就夭折；**弟弟马克西米利安**（墨西哥皇帝）被革命者**处决**；**独子鲁道夫**不幸**自杀**；**皇后伊丽莎白**被意大利无政府主义者**刺杀**。",
+    "**Blows of fate:** his **eldest daughter Sophie** died at two; his **brother Maximilian**, Emperor of Mexico, was **executed** by revolutionaries; his **only son Rudolf** died by **suicide**; and **Empress Elisabeth** was **assassinated** by an Italian anarchist."
+   ],
+   [
+    "**小细节：**出这间房时，左手边的门后是皇帝的**厕所**，1899年按“**英国方式**”装的。",
+    "**A small detail:** at the exit, on the left after the door, is the Emperor's **lavatory**, installed **“on the English system”** in **1899**."
    ]
   ],
   "src": [
@@ -292,32 +437,131 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   "imgs": "Rijksmuseum, Schlaf- u. Sterbezimmer Kaiser Franz Josef I (CC0)"
  },
  {
-  "id": "el",
+  "id": "r7",
+  "rn": "7",
   "pose": [
-   "14",
-   "茜茜的房间",
-   "Sisi's rooms"
+   "17",
+   "皇后的书房",
+   "The Empress's study"
   ],
-  "zn": "7-10号 伊丽莎白皇后（茜茜）的房间",
-  "cz": "7 Stiegenkabinett · 8 Toilettezimmer · 9 Ehezimmer · 10 Salon",
-  "en": "Rooms 7–10: Empress Elisabeth's rooms",
-  "sign": "7 Stairs Cabinet · 8 Dressing Room · 9 Marriage Bedroom · 10 Salon",
+  "zn": "7号 楼梯小间（皇后的书房）",
+  "cz": "Stiegenkabinett",
+  "en": "Room 7: Stairs Cabinet (Elisabeth's study)",
+  "sign": "7 Stairs Cabinet (Stiegenkabinett)",
   "look": [
-   "这几间比皇帝的房间**更柔和**：有花纹的墙、梳妆台，和一间**大婚卧室**。",
-   "These feel **softer** than the Emperor's rooms: patterned walls, a dressing table and the **marriage bedroom**."
+   "这是**皇后伊丽莎白套间**的第一间。下面三间都属于她。",
+   "The first of **Empress Elisabeth's** suite. The next three rooms belong to her."
   ],
   "hist": [
    [
-    "**7号楼梯小间：**皇后的**书房**，她可以通过一道小楼梯去自己的房间。",
-    "**Room 7, Stairs Cabinet:** the Empress's **study**, with a small stair to her own rooms."
+    "**皇后的书房：**伊丽莎白把这里当**书房**，在这里写**大量的书信**、**日记**和**诗**。",
+    "**The Empress's study:** Elisabeth used it as her **study**, where she kept up her **extensive correspondence** and wrote her **diaries and poetry**."
    ],
    [
-    "**8号梳妆室：**这里记录了茜茜**每天花很多时间保养头发和身材**的习惯。",
-    "**Room 8, Dressing Room:** it tells of Sisi's **daily beauty routine**, hours spent on her hair and figure."
+    "**消失的楼梯：**这里原来有一道**螺旋楼梯**，通到楼下**皇后的私人房间**。君主制结束后，这道楼梯**被拆除**了。",
+    "**The vanished stair:** a **spiral staircase** once led down to the Empress's **private apartments** on the ground floor. It was **removed after the fall of the monarchy**."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
+ },
+ {
+  "id": "r8",
+  "rn": "8",
+  "pose": [
+   "18",
+   "茜茜的保养",
+   "Sisi's beauty routine"
+  ],
+  "zn": "8号 梳妆室",
+  "cz": "Toilettezimmer",
+  "en": "Room 8: Dressing Room",
+  "sign": "8 Dressing Room (Toilettezimmer)",
+  "look": [
+   "这间是皇后**梳妆**的房间。",
+   "The room where the Empress **dressed and groomed**."
+  ],
+  "hist": [
+   [
+    "**美容和运动：**伊丽莎白被认为是**她那个时代最美的女人之一**，她自己也很清楚。为了保持**苗条的身材**，**保养和运动**占据了她每天的生活。",
+    "**Beauty and sport:** Elisabeth was considered **one of the most beautiful women of her time** and knew it. Her **beauty regime** and **sporting activities** to keep her **slender figure** dominated her day."
    ],
    [
-    "**9号卧室：**这是为他们**1854年婚礼**布置的夫妻卧室。**10号沙龙**是皇后接待客人的客厅。",
-    "**Room 9, Bedroom:** furnished for their **1854 wedding**. **Room 10, Salon** was the Empress's reception room."
+    "**长发：**她的**及踝长发**非常漂亮，**每天要花好几个小时**打理。",
+    "**Her hair:** her magnificent **ankle-length hair** took **several hours a day** to care for."
+   ],
+   [
+    "**接下来：**穿过这间房，进入9号，皇帝和皇后的卧室。",
+    "**Next:** go through this room into Room 9, the bedroom of Franz Joseph and Elisabeth."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
+ },
+ {
+  "id": "r9",
+  "rn": "9",
+  "pose": [
+   "19",
+   "新婚的卧室",
+   "The wedding bedroom"
+  ],
+  "zn": "9号 皇帝和皇后的卧室",
+  "cz": "Ehezimmer",
+  "en": "Room 9: Bedroom of Franz Joseph and Elisabeth",
+  "sign": "9 Bedroom of Emperor Franz Joseph and Empress Elisabeth",
+  "look": [
+   "一间布置得很讲究的**大卧室**，是为**婚礼**准备的。",
+   "A well-furnished **grand bedroom**, prepared for the **wedding**."
+  ],
+  "hist": [
+   [
+    "**1854年的婚礼：**弗朗茨·约瑟夫**1854年**娶了他的**表妹伊丽莎白**，她当时**只有16岁**。这间房就是为他们的**婚礼**布置成夫妻卧室的。",
+    "**The 1854 wedding:** in **1854** Franz Joseph married his **cousin Elisabeth**, who was **just sixteen**. This room was furnished as their **bedroom** for the wedding."
+   ],
+   [
+    "**他的感情：**据说弗朗茨·约瑟夫**一生都崇拜自己的妻子**。至于她是不是同样深爱他，**只能靠猜测**。",
+    "**His feelings:** Franz Joseph **worshipped his wife all his life**. Whether it was **returned to the same degree** remains a matter of **speculation**."
+   ],
+   [
+    "**茜茜的性格：**伊丽莎白从一开始就**反感宫廷刻板的礼仪**，多年以后成长为一个**自信**的女人。她过着**独立**的生活，**到处旅行**，晚年**很少在维也纳**露面。",
+    "**Sisi's character:** Elisabeth **rejected rigid court etiquette** from the start and grew into a **self-confident** woman. She led an **independent life**, **travelled widely** and in later years was **rarely seen in Vienna**."
+   ],
+   [
+    "**悲剧的结局：**1898年9月，她在**日内瓦**被意大利无政府主义者**卢伊吉·卢凯尼**用**一把锉刀**刺死。",
+    "**The tragic end:** in **September 1898** she was **stabbed to death with a file** by the Italian anarchist **Luigi Lucheni** in **Geneva**."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
+ },
+ {
+  "id": "r10",
+  "rn": "10",
+  "pose": [
+   "20",
+   "皇后的客厅",
+   "The Empress's salon"
+  ],
+  "zn": "10号 皇后的沙龙",
+  "cz": "Salon der Kaiserin Elisabeth",
+  "en": "Room 10: Empress Elisabeth's Salon",
+  "sign": "10 Salon of Empress Elisabeth",
+  "look": [
+   "**白色和金色**的护墙板，**淡色丝绸**墙面，一座**镜子前的钟**。",
+   "**White and gold** panelling, **pale silk** wall hangings and a **clock in front of a mirror**."
+  ],
+  "hist": [
+   [
+    "**用途：**这间房是伊丽莎白的**会客室**。气氛由**白金护墙板、浅色丝绸墙布**和华丽的**新洛可可家具**决定。",
+    "**Its purpose:** Elisabeth's **reception room**. Its atmosphere comes from the **white-and-gold panelling, pale silk wall hangings** and sumptuous **Neo-Rococo furniture**."
+   ],
+   [
+    "**有趣的钟：**镜子前面的那座钟有**第二个镜像表盘**，这样从**镜子里**也能读出时间。",
+    "**The clever clock:** the clock in front of the mirror has a **second, mirror-image face** so it can also be **read in the reflection**."
    ]
   ],
   "src": [
@@ -328,28 +572,41 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   "imgs": "Rijksmuseum, Salon der Kaiserin Elisabeth (CC0)"
  },
  {
-  "id": "fam",
+  "id": "r11",
+  "rn": "11",
   "pose": [
-   "15",
+   "21",
    "一家人吃饭",
    "Family dining"
   ],
-  "zn": "11-12号 玛丽·安托瓦内特厅和孩子们的房间",
-  "cz": "11 Marie-Antoinette-Zimmer · 12 Kinderzimmer",
-  "en": "Rooms 11–12: Marie Antoinette Room and Children's Room",
-  "sign": "11 Marie Antoinette Room · 12 Children's Room",
+  "zn": "11号 玛丽·安托瓦内特厅（家庭餐厅）",
+  "cz": "Marie-Antoinette-Zimmer",
+  "en": "Room 11: Marie Antoinette Room (family dining room)",
+  "sign": "11 Marie Antoinette Room",
   "look": [
-   "11号是**家庭餐厅**，12号墙上挂着**很多小姑娘**的画像。",
-   "Room 11 was the **family dining room**; Room 12 has portraits of **many young girls** on the walls."
+   "一张**摆好餐具的长桌**，红色的椅子。",
+   "A **long table laid with tableware** and red chairs."
   ],
   "hist": [
    [
-    "**11号玛丽·安托瓦内特厅：**皇室一家在这里吃饭。弗朗茨·约瑟夫**喜欢传统的维也纳菜**，比如炖牛肉和炸肉排。",
-    "**Room 11, Marie Antoinette Room:** the imperial family dined here. Franz Joseph **preferred traditional Viennese dishes**."
+    "**家庭餐厅：**皇室一家的晚餐有**严格的宫廷礼仪**，桌上总是摆着**镀金的装饰品**，配着**鲜花、水果和糖果**。",
+    "**The family dining room:** imperial family dinners followed **strict court ceremonial**, with **gilded centrepieces** decorated with **flowers, fruit and sweetmeats**."
    ],
    [
-    "**12号孩子们的房间：**挂着**玛丽亚·特蕾西亚女儿们**的画像。她一共有**十六个孩子**，其中**玛丽·安托瓦内特**后来成了法国王后。",
-    "**Room 12, Children's Room:** portraits of **Maria Theresa's daughters**. She had **sixteen children**, among them **Marie Antoinette**, later Queen of France."
+    "**吃什么：**正式晚宴吃**法国菜**，但家里吃饭时，弗朗茨·约瑟夫更爱**传统维也纳菜**：**炸肉排、匈牙利炖牛肉、水煮牛里脊**，还有有名的“**皇帝煎饼**”（Kaiserschmarren，加葡萄干的撕碎甜煎饼）。",
+    "**What they ate:** official dinners served **French cuisine**, but at family meals Franz Joseph preferred **traditional Viennese dishes** such as **schnitzel, beef goulash, boiled fillet of beef** and the famous **Kaiserschmarren** (shredded sweet pancakes with raisins)."
+   ],
+   [
+    "**怎么保温：**菜从**宫廷厨房**那一翼用**加热的箱子**送过来，在旁边一个房间里用**烧煤（后来烧煤气）的保温炉**保持热度。",
+    "**Keeping it warm:** the food came from the **court kitchens' wing** in **heated boxes** and was kept warm in an adjoining room in **warming ovens fuelled by coal and later gas**."
+   ],
+   [
+    "**谁坐哪里：**皇帝坐在桌子**中间**，皇后坐在他**对面**，不过她**很少出席**：伊丽莎白常常**为了保持身材而节食**。家宴一般**晚上6点**开始，有**三到六道菜**。",
+    "**Who sat where:** the Emperor sat at the **centre** with the Empress **opposite** on the rare occasions she came. Elisabeth often **fasted to keep her figure**. Family dinners usually began at **6 PM** with **three to six courses**."
+   ],
+   [
+    "**桌上的餐具：**是从维也纳**皇宫（霍夫堡）的皇家银器收藏馆**借来的，那里还有**玛丽亚·特蕾西亚的金餐具**和**伊丽莎白皇后的私人餐具**。",
+    "**The tableware:** on loan from the **Imperial Silver Collection in the Hofburg**, which also holds **Maria Theresa's gold cutlery** and **Elisabeth's personal service**."
    ]
   ],
   "src": [
@@ -360,28 +617,108 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   "imgs": "Schonbrunn palace family dining room (VasuVR, CC BY 4.0, cropped)"
  },
  {
-  "id": "mir",
+  "id": "r12",
+  "rn": "12",
   "pose": [
-   "17",
+   "22",
+   "女儿们的画像",
+   "Maria Theresa's daughters"
+  ],
+  "zn": "12号 孩子们的房间",
+  "cz": "Kinderzimmer",
+  "en": "Room 12: Children's Room",
+  "sign": "12 Children's Room (Kinderzimmer)",
+  "look": [
+   "墙上挂着**很多女孩子的画像**。",
+   "Walls hung with portraits of **many young women**."
+  ],
+  "hist": [
+   [
+    "**画像：**房间里挂着**玛丽亚·特蕾西亚的女儿们**的画像。她有**十一个女儿**，大多数**很小就被嫁出去**，是为了**政治联姻**。",
+    "**The portraits:** portraits of **Maria Theresa's daughters**. Most of her **eleven daughters** were **married off young** for **political reasons**."
+   ],
+   [
+    "**最受宠的女儿：**门左边的画是**玛丽·克里斯蒂娜**，女皇**最疼爱的女儿**，也是**唯一一个被允许为爱结婚**的，丈夫是**萨克森-特申的阿尔贝特**，也就是**阿尔贝蒂娜博物馆的创办人**。",
+    "**The favourite daughter:** just left of the door hangs **Marie Christine**, the **favourite daughter** and the **only one allowed to marry for love**. Her husband, **Albert of Saxony-Teschen**, **founded the Albertina**."
+   ],
+   [
+    "**浴室：**这里还能看到为**最后一位哈布斯堡皇后齐塔**在**1917年**装的**浴室**。",
+    "**Bathroom:** you can look into the **bathroom installed in 1917** for **Zita**, the **last Habsburg empress**."
+   ],
+   [
+    "**早餐小间：**离开这间房前可以看一眼**早餐小间**，墙上圆形图案的**贴布绣**是**玛丽亚·特蕾西亚的母亲伊丽莎白·克里斯蒂娜**做的。",
+    "**Breakfast Cabinet:** before leaving, look into the **Breakfast Cabinet**. The **appliqué work in the wall medallions** was made by **Elisabeth Christine, Maria Theresa's mother**."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
+ },
+ {
+  "id": "r14",
+  "rn": "14",
+  "pose": [
+   "23",
+   "黄色的客厅",
+   "The Yellow Salon"
+  ],
+  "zn": "14号 黄厅",
+  "cz": "Gelber Salon",
+  "en": "Room 14: Yellow Salon",
+  "sign": "14 Yellow Salon (Gelber Salon)",
+  "look": [
+   "墙上有**粉彩画**，画的是**小孩子**。",
+   "Walls with **pastel portraits** of **children**."
+  ],
+  "hist": [
+   [
+    "**位置：**黄厅是**面向花园一侧**的套房里的**第一间**。",
+    "**Location:** the first room of the apartments on the **garden side** of the palace."
+   ],
+   [
+    "**利奥塔的粉彩画：**墙上有**日内瓦画家利奥塔**画的很特别的**粉彩画**，画的是**中产家庭的孩子**，非常**写实**。它们和宫廷里**典型的皇室孩子肖像**形成**强烈对比**。",
+    "**Liotard's pastels:** remarkable **pastel paintings** by the **Genevan artist Liotard** showing realistic depictions of **middle-class children**. They contrast starkly with the typical **courtly portraits** of Maria Theresa's children."
+   ],
+   [
+    "**下一间有什么：**在下一间房里可以看到**宫廷风格的皇室孩子肖像**，还有**宫廷画家马丁·范·迈滕斯**画的**匈牙利女王玛丽亚·特蕾西亚**。",
+    "**In the next room:** you can see the **courtly portraits** of her children and a portrait of **Maria Theresa as Queen of Hungary** by the court painter **Martin van Meytens**."
+   ]
+  ],
+  "src": [
+   "off"
+  ],
+  "img": "mir_1",
+  "alt": "14号黄厅的老明信片 / Old postcard of the Yellow Salon (Room 14)",
+  "imgs": "Rijksmuseum, Gelber Salon (CC0)"
+ },
+ {
+  "id": "r16",
+  "rn": "16",
+  "pose": [
+   "24",
    "六岁的莫扎特",
    "Six-year-old Mozart"
   ],
   "zn": "16号 镜厅（莫扎特在这里演奏）",
-  "cz": "16 Spiegelsaal",
+  "cz": "Spiegelsaal",
   "en": "Room 16: Hall of Mirrors (Mozart played here)",
-  "sign": "16 Hall of Mirrors",
+  "sign": "16 Hall of Mirrors (Spiegelsaal)",
   "look": [
    "一个有**很多大镜子**的房间，镜框是**白色和金色**的。",
    "A room with **big mirrors** in **white and gold** frames."
   ],
   "hist": [
    [
-    "**1762年**，**六岁的莫扎特**在这个房间里为**女皇玛丽亚·特蕾西亚**演奏。",
-    "In **1762**, **six-year-old Mozart** played in this room for **Empress Maria Theresa**."
+    "**用途：**镜厅在玛丽亚·特蕾西亚时代用于**家庭庆祝**，也办**小型音乐会**。",
+    "**Its purpose:** under Maria Theresa the Mirrors Room was used for **family celebrations**, including **small concerts**."
    ],
    [
-    "**14号黄厅**也值得看一眼，里面是**粉彩画**，画的是普通人家的孩子，作者是**利奥塔**。**17-19号玫瑰厅**挂着**罗萨**画的风景画。",
-    "Glance at **Room 14, Yellow Salon**: pastel portraits of middle-class children by **Liotard**. **Rooms 17–19, the Rosa Rooms**, hold landscapes by **Joseph Rosa**."
+    "**1762年：**就在这个房间，**六岁的莫扎特**第一次在**女皇**面前演奏。",
+    "**1762:** this room saw the **first concert given by six-year-old Mozart** before the empress."
+   ],
+   [
+    "**小莫扎特的举动：**演出结束后，据他**骄傲的父亲**说，“小沃尔夫冈**跳到女皇的膝盖上，搂住她的脖子，亲了她一脸**”。",
+    "**Little Mozart's reaction:** after the performance, according to his **proud father**, “Wolferl **jumped onto her majesty's lap, threw his arms around her neck and smothered her with kisses**”."
    ]
   ],
   "src": [
@@ -389,34 +726,86 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   ],
   "img": "mir_0",
   "alt": "莫扎特在美泉宫演奏的画 / Painting of Mozart playing at Schönbrunn",
-  "imgs": "Mozart in Schönbrunn (Heinrich Lefler, public domain)",
-  "img2": "mir_1",
-  "alt2": "14号黄厅的老明信片 / Old postcard of the Yellow Salon (Room 14)",
-  "imgs2": "Rijksmuseum, Gelber Salon (CC0)"
+  "imgs": "Mozart in Schönbrunn (Heinrich Lefler, public domain)"
+ },
+ {
+  "id": "r17",
+  "rn": "17–19",
+  "pose": [
+   "16",
+   "罗萨画的风景",
+   "Rosa's landscapes"
+  ],
+  "zn": "17-19号 罗萨厅",
+  "cz": "Rosa-Zimmer",
+  "en": "Rooms 17–19: Rosa Rooms",
+  "sign": "17-19 Rosa Rooms",
+  "look": [
+   "三间连着的房间，墙上都是**风景画**。",
+   "Three connected rooms hung with **landscape paintings**."
+  ],
+  "hist": [
+   [
+    "**名字的由来：**这三间房都以画家**约瑟夫·罗萨**命名，墙上的**风景画**都是他画的。",
+    "**The name:** all three rooms are named after the painter **Joseph Rosa**, whose **landscapes** hang here."
+   ],
+   [
+    "**家族的发源地：**进门左边第一幅画画的是瑞士阿尔高州的**哈比希特城堡**（Habichtsburg），也就是**哈布斯堡王朝的祖居**。",
+    "**The dynasty's seat:** the first painting left of the door shows the **Habichtsburg in Aargau, Switzerland**, the **ancestral seat of the Habsburgs**."
+   ],
+   [
+    "**女皇的丈夫：**这里有**弗朗茨一世（洛林的弗朗茨·斯特凡）**的肖像。在**妻子玛丽亚·特蕾西亚**的巧妙政治运作下，他**1745年在法兰克福**被选为并加冕为**神圣罗马帝国皇帝**。",
+    "**The empress's husband:** a portrait of **Emperor Francis I, Francis Stephen of Lorraine**. After skilful political manoeuvring by his wife **Maria Theresa**, he was **elected and crowned Holy Roman Emperor at Frankfurt in 1745**."
+   ],
+   [
+    "**分工：**玛丽亚·特蕾西亚**统治哈布斯堡各领地**，而弗朗茨·斯特凡除了皇帝的职责，还投入**自然科学和财务**。画里他身边的物品，显示他对**艺术、历史和自然科学**的兴趣。",
+    "**Division of labour:** Maria Theresa **ruled the Crown Lands** while Francis Stephen, besides his imperial duties, devoted himself to the **natural sciences and finance**. The objects around him show his interest in **art, history and science**."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
  },
  {
   "id": "gg",
+  "rn": "21",
   "pose": [
    "18",
    "最大的一间",
    "The biggest hall"
   ],
-  "zn": "21号 大画廊（今晚音乐会的可能场地）",
-  "cz": "21 Große Galerie",
-  "en": "Room 21: Great Gallery (possible concert hall tonight)",
-  "sign": "21 Great Gallery",
+  "zn": "21号 大画廊（今晚参观的终点）",
+  "cz": "Große Galerie",
+  "en": "Room 21: Great Gallery (where tonight's tour ends)",
+  "sign": "21 Great Gallery (Große Galerie)",
   "look": [
-   "**非常长、非常高**的大厅，天花板上是**彩色大壁画**，有很多**水晶吊灯**。",
-   "A **very long, very tall** hall with **colourful ceiling frescos** and **many chandeliers**."
+   "**非常长、非常高**的大厅，天花板上是**彩色大壁画**，有**两盏巨大的金色吊灯**。",
+   "A **very long, very tall** hall with **colourful ceiling frescos** and **two huge gilded chandeliers**."
   ],
   "hist": [
    [
-    "**大画廊**是宫殿里的**舞厅和宴会厅**，有**洛可可**风格的壁画。**22号小画廊**是用来办较小庆祝活动的。",
-    "The **Great Gallery** was the **ballroom and banquet hall**, with **Rococo** frescos. **Room 22, the Small Gallery**, was for smaller celebrations."
+    "**用途：**大画廊是皇室用来办**舞会、招待会和宴会**的地方。**长超过40米，宽将近10米**，是办宫廷盛典的理想场所。",
+    "**Its purpose:** the imperial family used the Great Gallery for **balls, receptions and banquets**. At **more than 40 m long and almost 10 m wide** it was ideal for court festivities."
    ],
    [
-    "**今晚的音乐会：**票上的地图写着音乐会**可能**在“**大画廊和白金厅**”，也可能在**橘园**。音乐会网站日历写的是**橘园（Orangerie）**，所以今晚大概率在橘园，请以现场告示为准。",
-    "**Tonight's concert:** the voucher map says the concert may be in the **Great Gallery and White-and-Gold Room** or in the **Orangery**. The concert calendar lists the **Orangery** for tonight, so that is most likely; follow the signs on site."
+    "**装饰：**大厅里有**水晶玻璃镜子、镀金灰泥装饰**和**天花板壁画**，是**洛可可艺术**的华丽典范。",
+    "**Decoration:** **crystal-glass mirrors, gilt stucco** and **ceiling frescos** make it a sumptuous example of **Rococo art**."
+   ],
+   [
+    "**壁画：**壁画是意大利画家**格雷戈里奥·圭列尔米**画的，内容是**歌颂玛丽亚·特蕾西亚的统治**。中央那幅画里，**弗朗茨·斯特凡和玛丽亚·特蕾西亚**并排坐在宝座上，周围是**统治者美德的化身**和代表**各个领地的寓意人物**。",
+    "**The frescos:** painted by the Italian **Gregorio Guglielmi**, they are a **glorification of Maria Theresa's rule**. In the central fresco **Francis Stephen and Maria Theresa sit enthroned**, surrounded by **personifications of a ruler's virtues** and **allegories of the Crown Lands**."
+   ],
+   [
+    "**吊灯：**两盏大的**木雕镀金吊灯**，在**1901年宫里通电**以前，每盏要点**70支蜡烛**。",
+    "**Chandeliers:** the two large **carved and gilded wooden chandeliers** each took **70 candles** before the palace was **electrified in 1901**."
+   ],
+   [
+    "**后来的历史：**君主制结束后，大画廊用来办**音乐会**。**1961年**，**美国总统肯尼迪**和**苏联领导人赫鲁晓夫**在这里**历史性地会面**。",
+    "**Later history:** since the end of the monarchy it has been used for **concerts**. In **1961** it hosted the **historic meeting of President Kennedy and Soviet premier Khrushchev**."
+   ],
+   [
+    "**今晚的音乐会：**票上的地图写着音乐会**可能**在“**大画廊和白金厅**”，也可能在**橘园**。音乐会网站日历写的是**橘园**，请以现场告示为准。",
+    "**Tonight's concert:** the voucher map says the concert may be in the **Great Gallery and White-and-Gold Room** or the **Orangery**. The concert calendar lists the **Orangery**; follow the signs."
    ]
   ],
   "src": [
@@ -426,6 +815,40 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   "img": "gg_0",
   "alt": "大画廊 / The Great Gallery",
   "imgs": "Inside Schoenbrunn Palace Vienna (Reubentg, CC BY-SA 3.0)"
+ },
+ {
+  "id": "r22",
+  "rn": "22",
+  "pose": [
+   "19",
+   "面向花园的小厅",
+   "The Small Gallery"
+  ],
+  "zn": "22号 小画廊",
+  "cz": "Kleine Galerie",
+  "en": "Room 22: Small Gallery",
+  "sign": "22 Small Gallery (Kleine Galerie)",
+  "look": [
+   "大画廊旁边**面向花园**的一间，窗外能看到**山坡上的凯旋门式建筑**（荣耀亭）。",
+   "Next to the Great Gallery, on the **garden side**, with a view of the **Gloriette** on the hill."
+  ],
+  "hist": [
+   [
+    "**用途：**小画廊用来办**命名日和生日庆祝**。",
+    "**Its purpose:** the Small Gallery was used for **name-day and birthday celebrations**."
+   ],
+   [
+    "**景色：**从这里可以看到美妙的**花园**和**荣耀亭（Gloriette）**，荣耀亭是**玛丽亚·特蕾西亚时代**建在**对面山顶**上的。",
+    "**The view:** a wonderful view of the **park** and the **Gloriette**, built in **Maria Theresa's reign** on the **crest of the hill** opposite the palace."
+   ],
+   [
+    "**修复：**最近的修复中，小画廊恢复了**19世纪原来的亮白色**表面。",
+    "**Restoration:** recent restoration brought back its **original glossy white 19th-century finish**."
+   ]
+  ],
+  "src": [
+   "off"
+  ]
  },
  {
   "id": "ch",
@@ -465,7 +888,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   ],
   "img": "ch_0",
   "alt": "28号蓝色中国厅 / Room 28, the Blue Chinese Salon",
-  "imgs": "Blue Chinese Salon (Dennis G. Jarvis, CC BY-SA 2.0)"
+  "imgs": "Blue Chinese Salon (Dennis G. Jarvis, CC BY-SA 2.0)",
+  "rn": "23–29"
  },
  {
   "id": "nm",
@@ -505,7 +929,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   ],
   "img": "nm_0",
   "alt": "百万厅里的印度小画 / A miniature from the Millions Room",
-  "imgs": "Mogul miniature from the Millionenzimmer (Anonymous, India, public domain)"
+  "imgs": "Mogul miniature from the Millionenzimmer (Anonymous, India, public domain)",
+  "rn": "30–32"
  },
  {
   "id": "lt",
@@ -544,7 +969,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   "imgs": "Gobelin Salon (Dennis G. Jarvis, CC BY-SA 2.0)",
   "img2": "lt_1",
   "alt2": "玛丽亚·特蕾西亚的床（37号富丽厅一带）/ Maria Theresa's bed (Rich Room area)",
-  "imgs2": "Maria Theresia's Bed (Dennis G. Jarvis, CC BY-SA 2.0)"
+  "imgs2": "Maria Theresia's Bed (Dennis G. Jarvis, CC BY-SA 2.0)",
+  "rn": "33–40"
  },
  {
   "id": "ev",
@@ -580,7 +1006,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   ],
   "img": "ev_0",
   "alt": "橘园 / The Orangery",
-  "imgs": "Orangery Schoenbrunn 1 (Gryffindor, CC BY-SA 3.0)"
+  "imgs": "Orangery Schoenbrunn 1 (Gryffindor, CC BY-SA 3.0)",
+  "rn": "🎵"
  }
 ];
   var SIGNS = [["Eingang / Entrance", "入口"], ["Ausgang / Exit", "出口"], ["Garderobe / Cloakroom", "衣帽寄存"], ["WC / Toiletten", "洗手间"], ["Fotografieren verboten / No photos", "禁止拍照"], ["Audioguide", "语音导览"], ["Kassa / Tickets", "售票处"], ["Geschlossen / Closed", "关门"], ["Konzert / Concert", "音乐会"], ["Stiege / Stairs", "楼梯"]];
@@ -618,10 +1045,10 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
     var tl = '';
     if (s.time) tl = '<h3><span class="zh">时间线</span><span class="en">Timeline</span></h3><ul class="tl">' + s.time.map(function (t) {
       return '<li><b><span class="zh">' + t[0] + '</span><span class="en">' + t[1] + '</span></b><span class="zh">' + t[2] + '</span><span class="en">' + t[3] + '</span></li>'; }).join('') + '</ul>';
-    g += '<a class="tile" href="#' + s.id + '"><img loading="lazy" src="' + (s.img ? 'img/sch/' + s.img + '.jpg' : 'img/c' + s.pose[0] + '.svg') + '" alt="" style="' + (s.img ? '' : 'object-fit:contain;padding:10px;background:#fff') + '"><span class="tn">' + (n || '★') + '</span><span class="tt"><span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></span></a>';
+    g += '<a class="tile" href="#' + s.id + '"><img loading="lazy" src="' + (s.img ? 'img/sch/' + s.img + '.jpg' : 'img/c' + s.pose[0] + '.svg') + '" alt="" style="' + (s.img ? '' : 'object-fit:contain;padding:10px;background:#fff') + '"><span class="tn">' + (s.rn || (n || '★')) + '</span><span class="tt"><span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></span></a>';
     h += '<section class="card" id="' + s.id + '" hidden><a class="back" href="#home">← <span class="zh">返回所有景点</span><span class="en">All stops</span></a>' +
       carousel(s) +
-      '<div class="body"><h2><span class="num">' + (n || '★') + '</span><span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></h2>' +
+      '<div class="body"><h2><span class="num">' + (s.rn || (n || '★')) + '</span><span class="zh">' + s.zn + '</span><span class="en">' + s.en + '</span></h2>' +
       '<div class="say zh"><button type="button" data-say="' + n + '" aria-pressed="false">▶ 听讲解</button><input type="range" class="seek" data-seek="' + n + '" min="0" max="0" value="0" step="1" aria-label="进度 / progress"><span class="pos" data-pos="' + n + '"></span></div><p class="nov zh">这个手机没有中文语音，请在手机设置里下载中文语音。</p>' +
       '<div class="pose"><img src="img/c' + s.pose[0] + '.svg" alt="" width="84"><p><span class="zh">' + s.pose[1] + '</span><span class="en">' + s.pose[2] + '</span></p></div>' +
       '<div class="sign"><span class="zh">牌子上写着：</span><span class="en">The sign says: </span><b>' + s.sign + '</b></div>' +
