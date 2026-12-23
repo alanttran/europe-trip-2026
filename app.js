@@ -178,10 +178,17 @@ function tick() {
 }
 setInterval(tick, 6e4);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+// center the chosen day button in the scrolling tab strip (horizontal only, so the page itself does not jump)
+function centerTab(i) {
+  const b = daysEl.querySelector('[data-i="' + i + '"]'); if (!b) return;
+  const go = () => daysEl.scrollTo({ left: Math.max(0, b.offsetLeft - (daysEl.clientWidth - b.offsetWidth) / 2), behavior: 'auto' });
+  go(); requestAnimationFrame(go);
+}
+window.addEventListener('load', () => centerTab(cur));
 function select(i, fly = true) {
   cur = i;
   for (const b of daysEl.children) b.setAttribute('aria-pressed', String(+b.dataset.i === i));
-  const b = daysEl.querySelector('[data-i="' + i + '"]'); b && b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  centerTab(i);
   dayEl.innerHTML = i < 0 ? overview() : dayHTML(i);
   curMins = i < 0 ? null : slotMins(D(i).it); tick();
   if (fly && narrowQ.matches) dayEl.scrollIntoView({ block: 'start', behavior: 'auto' });

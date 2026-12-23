@@ -70,8 +70,8 @@ main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);max-wi
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#mapw{height:var(--mh);z-index:4}.mapui{left:8px;top:8px;gap:6px}.mapui button{min-height:40px;padding:0 12px;font-size:14px}#ex{display:inline-flex}.days{top:var(--mh)!important}#day{scroll-margin-top:calc(var(--mh) + 76px)}.tl li{scroll-margin-top:calc(var(--mh) + 84px)}}
 
 #panel{padding:18px max(3vw,16px) 40px;border-left:1px solid var(--line)}
-.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 10px;position:sticky;top:0;z-index:3;background:var(--bg);scrollbar-width:none}
-.days button{scroll-snap-align:start;flex:none;min-height:56px;min-width:64px;padding:6px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;line-height:1.2}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 2px 10px;position:sticky;top:0;z-index:3;background:var(--bg);scrollbar-width:none}
+.days button{scroll-snap-align:center;flex:none;min-height:56px;min-width:64px;padding:6px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;line-height:1.2}
 .days button small{display:block;font-size:13px;color:var(--mut)}
 .days button[aria-pressed=true]{background:var(--spruce);color:#fff;border-color:var(--spruce)}
 .days button[aria-pressed=true] small{color:#dcefff}
@@ -162,10 +162,10 @@ ol.tl{list-style:none;margin:14px 0 0;padding:0;border-left:2px solid var(--line
     <div class="foot"><img class="cn" src="img/c08.svg" alt="" width="120" height="72"><span data-t="Have a fluffy, safe trip!">Have a fluffy, safe trip!</span></div>
   </section>
 </main>
-<script src="zh.js?v=39"></script>
-<script src="trip.js?v=39"></script>
-<script src="routes.js?v=39"></script>
+<script src="zh.js?v=40"></script>
+<script src="trip.js?v=40"></script>
+<script src="routes.js?v=40"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="app.js?v=39"></script>
+<script src="app.js?v=40"></script>
 </body>
 </html>
