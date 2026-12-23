@@ -1048,13 +1048,78 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
   }
   function chunks(txt) { return (txt.match(/[^。！？]+[。！？]?/g) || []).map(function (x) { return x.trim(); }).filter(Boolean); }
   function setBtn(n, on) { var b = document.querySelector('[data-say="' + n + '"]'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '■ 停止' : '▶ 听讲解'; } }
+  // Recorded Mandarin voiceover (one MP3 for the whole guide). One <audio> element plays from the first tap to the end,
+  // so Android keeps it running with the screen locked or another app open; lock-screen controls come from Media Session.
+  // If the file cannot load, the page falls back to the phone's own speech (code above and below).
+  var AM = null, AU = null, aCur = -1, aNav = 0;
+  function cardAt(t) { var i = 0; for (var j = 0; j < AM.cards.length; j++) if (t >= AM.cards[j].start - 0.05) i = j; return i; }
+  function chunkAt(c, t) { var k = 0; for (var j = 0; j < c.starts.length; j++) if (t >= c.start + c.starts[j] - 0.05) k = j; return k; }
+  function syncA() {
+    var playing = !!AU && !AU.paused && aCur >= 0;
+    S.forEach(function (x, n) { setBtn(n, playing && n === aCur); });
+    if (!playing) return;
+    var c = AM.cards[aCur], k = chunkAt(c, AU.currentTime), sk = seekEl(aCur);
+    sk.max = c.starts.length - 1; sk.value = k; posLab(aCur, k, c.starts.length);
+  }
+  function msUpdate() {
+    if (!('mediaSession' in navigator) || aCur < 0) return;
+    var c = AM.cards[aCur];
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: S[aCur].zn, artist: '美景宫 讲解', album: '维也纳', artwork: [{ src: 'img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'img/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+      navigator.mediaSession.playbackState = AU.paused ? 'paused' : 'playing';
+      if (navigator.mediaSession.setPositionState && isFinite(AU.duration)) navigator.mediaSession.setPositionState({ duration: c.end - c.start, playbackRate: AU.playbackRate, position: Math.max(0, Math.min(c.end - c.start, AU.currentTime - c.start)) });
+    } catch (e) {}
+  }
+  function playA(n, from) {
+    if (aCur === n && from == null && !AU.paused) { AU.pause(); return; }
+    var c = AM.cards[n], sk = seekEl(n), k = from;
+    if (k == null) { k = +sk.value || 0; if (k >= c.starts.length - 1) k = 0; }
+    AU.playbackRate = rate; aCur = n;
+    try { AU.currentTime = c.start + c.starts[k]; } catch (e) {}
+    var p = AU.play(); if (p && p.catch) p.catch(function () { aCur = -1; syncA(); });
+    syncA(); msUpdate();
+  }
+  function goCard(n) { if (n < 0 || n >= S.length) return; aNav = Date.now(); keep = true; location.hash = '#' + S[n].id; setTimeout(function () { keep = false; }, 400); }
+  function initAudio(m) {
+    AM = m; AU = new Audio(); AU.preload = 'auto'; AU.src = m.file;
+    document.getElementById('spd').hidden = false;
+    document.querySelectorAll('.say').forEach(function (e) { e.style.display = ''; });
+    AU.addEventListener('timeupdate', function () {
+      if (AU.paused || aCur < 0) return;
+      var i = cardAt(AU.currentTime);
+      if (i !== aCur) { aCur = i; goCard(i); msUpdate(); }
+      syncA();
+    });
+    AU.addEventListener('play', function () { syncA(); msUpdate(); });
+    AU.addEventListener('pause', function () { if (!AU.ended) { syncA(); msUpdate(); } });
+    AU.addEventListener('ended', function () { aCur = -1; syncA(); });
+    AU.addEventListener('error', function () { var n = aCur; AM = null; aCur = -1; syncA(); if (n >= 0 && TTS) play(n); });
+    if ('mediaSession' in navigator) {
+      var ms = navigator.mediaSession;
+      function h(a, f) { try { ms.setActionHandler(a, f); } catch (e) {} }
+      function rel() { return AM.cards[Math.max(aCur, 0)]; }
+      h('play', function () { if (aCur < 0) aCur = cardAt(AU.currentTime); AU.play(); });
+      h('pause', function () { AU.pause(); });
+      h('stop', function () { AU.pause(); });
+      h('previoustrack', function () { var c = rel(); if (AU.currentTime - c.start > 4 || aCur < 1) { AU.currentTime = c.start; } else { aCur--; AU.currentTime = AM.cards[aCur].start; goCard(aCur); } syncA(); msUpdate(); });
+      h('nexttrack', function () { if (aCur >= AM.cards.length - 1) return; aCur++; AU.currentTime = AM.cards[aCur].start; goCard(aCur); syncA(); msUpdate(); });
+      h('seekbackward', function () { var c = rel(); AU.currentTime = Math.max(c.start, AU.currentTime - 10); });
+      h('seekforward', function () { var c = rel(); AU.currentTime = Math.min(c.end - 0.1, AU.currentTime + 10); });
+      h('seekto', function (d) { var c = rel(); AU.currentTime = Math.min(c.end - 0.1, c.start + d.seekTime); msUpdate(); });
+    }
+  }
+  fetch('audio/bel/manifest.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(initAudio).catch(function () {});
   var gen = 0, keep = false;
   // Autoplay: when a card finishes, open the next card and keep reading until the user presses stop.
   function advance(m) { keep = true; location.hash = '#' + S[m].id; setTimeout(function () { keep = false; play(m, 0); }, 200); }
   function seekEl(n) { return document.querySelector('[data-seek="' + n + '"]'); }
   function posLab(n, k, N) { var l = document.querySelector('[data-pos="' + n + '"]'); if (l) l.textContent = (k + 1) + ' / ' + N; }
-  function stop() { if (!TTS) return; gen++; TTS.cancel(); if (cur >= 0) setBtn(cur, false); cur = -1; }
+  function stop() {
+    if (AU && aCur >= 0) { AU.pause(); aCur = -1; syncA(); }
+    if (!TTS) return; gen++; TTS.cancel(); if (cur >= 0) setBtn(cur, false); cur = -1;
+  }
   function play(n, from) {
+    if (AM) return playA(n, from);
     var v = zvoice();
     var nov = document.querySelectorAll('.nov');
     if (!v && TTS.getVoices().length) { nov[n].style.display = 'block'; }
@@ -1070,8 +1135,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       TTS.speak(u);
     });
   }
-  if (TTS) {
-    document.getElementById('spd').hidden = false;
+  if (TTS || 'fetch' in window) {
+    if (TTS) document.getElementById('spd').hidden = false;
     document.querySelectorAll('[data-say]').forEach(function (b) { b.addEventListener('click', function () { play(+b.dataset.say); }); });
     document.querySelectorAll('[data-seek]').forEach(function (r) {
       var n = +r.dataset.seek, N = chunks(script(S[n])).length; r.max = N - 1; posLab(n, 0, N);
@@ -1079,10 +1144,11 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px}
       r.addEventListener('change', function () { play(n, +r.value); });
     });
     var sb = document.querySelectorAll('#spd button');
-    function setRate(r) { rate = r; sb.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.r === r); }); try { localStorage.setItem('castleRate', r); } catch (e) {} }
-    sb.forEach(function (b) { b.addEventListener('click', function () { setRate(+b.dataset.r); if (cur >= 0) { var n = cur; play(n, +seekEl(n).value); } }); });
+    function setRate(r) { rate = r; sb.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.r === r); }); if (AU) AU.playbackRate = r; try { localStorage.setItem('castleRate', r); } catch (e) {} }
+    sb.forEach(function (b) { b.addEventListener('click', function () { setRate(+b.dataset.r); if (AM) return; if (cur >= 0) { var n = cur; play(n, +seekEl(n).value); } }); });
     var sr = 1; try { sr = +localStorage.getItem('castleRate') || 1; } catch (e) {} setRate(sr);
-    TTS.getVoices(); window.addEventListener('pagehide', stop);
+    if (TTS) { TTS.getVoices(); window.addEventListener('pagehide', function () { if (!AM) stop(); }); }
+    if (!TTS) document.querySelectorAll('.say').forEach(function (e) { e.style.display = 'none'; });
   } else { document.querySelectorAll('.say').forEach(function (e) { e.style.display = 'none'; }); }
 
   var body = document.body, btns = document.querySelectorAll('.lang button');
