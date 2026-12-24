@@ -188,7 +188,7 @@ window.TRIP = {
            ['7–8 PM', 'Charles Bridge lit up at night, about 15 min by Bolt.', 'chb'],
            ['8–9:15 PM', 'Dinner near the bridge in Malá Strana or the Old Town.', 'mst'],
            ['9:15 PM', 'Back to the hotel.', 'stg'], ['11:30 PM', 'Bedtime: 8 h before the 7:30 AM wake-up.']],
-      eat: [['Café Sacher at 9 AM (reservation)', [['Reserve online or by email', 'Open daily 7 AM–11 PM; Christmas Day hours not listed, so confirm when booking', 'https://www.sacher.com/en/restaurants/cafe-sacher-wien/']]], ['Café stop (suggestion)', [['Bergbrand', 'Roastery and café in the old town, Weißgerbergasse 38', gm('Bergbrand Weißgerbergasse 38 Nürnberg')], ['XOCO Café', 'Roasts its own coffee, makes chocolate; Vordere Sterngasse 20', gm('XOCO Café Vordere Sterngasse 20 Nürnberg')]]],
+      eat: [['Café stop (suggestion)', [['Bergbrand', 'Roastery and café in the old town, Weißgerbergasse 38', gm('Bergbrand Weißgerbergasse 38 Nürnberg')], ['XOCO Café', 'Roasts its own coffee, makes chocolate; Vordere Sterngasse 20', gm('XOCO Café Vordere Sterngasse 20 Nürnberg')]]],
             ['Lunch', [['Nuremberg market', 'Rostbratwurst (3 in a bun), Lebkuchen', gm('Nürnberger Christkindlesmarkt')]]],
             ['Dinner ideas (suggestion)', [['U Modré kachničky', 'Czech duck, Malá Strana; book', gm('U Modré kachničky Nebovidská 6 Praha')], ['Lokál U Bílé kuželky', 'Czech pub by the bridge, kitchen until 9:45 PM', gm('Lokál U Bílé kuželky Míšeňská 12 Praha')], ['Noi', 'Thai, Malá Strana', gm('Noi Újezd 19 Praha')]]]] },
 
@@ -305,7 +305,7 @@ window.TRIP = {
            ['5:15–7 PM', 'Upper Belvedere for Klimt’s The Kiss, a short walk from the hotel. The city’s Christmas list shows it open 9 AM–7 PM today; last entry is not listed, so be at the door at 5:15. Buy tickets online.', 'bel'],
            ['7:15–8:45 PM', 'Dinner. Chinese restaurants are the best bet. Call ahead.', 'dnc'],
            ['9:00 PM', 'Back to the hotel.', 'hil'], ['10:45 PM', 'Bedtime: early flight day tomorrow (6:45 AM wake-up). Pack tonight.']],
-      eat: [['Belvedere guide for Mom (中文)', [['Open the Belvedere guide', 'Klimt’s The Kiss, Marble Hall, Napoleon and more, in Mandarin and English', 'belvedere.html']]], ['Café stop (suggestion)', [['Demel', 'Classic coffee house on Kohlmarkt; confirm hours', gm('Demel Kohlmarkt 14 Wien')]]],
+      eat: [['Belvedere guide for Mom (中文)', [['Open the Belvedere guide', 'Klimt’s The Kiss, Marble Hall, Napoleon and more, in Mandarin and English', 'belvedere.html']]], ['Café Sacher at 9 AM (reservation)', [['Reserve online or by email', 'Open daily 7 AM–11 PM; Christmas Day hours not listed, so confirm when booking', 'https://www.sacher.com/en/restaurants/cafe-sacher-wien/']]], ['Café stop (suggestion)', [['Demel', 'Classic coffee house on Kohlmarkt; confirm hours', gm('Demel Kohlmarkt 14 Wien')]]],
             ['Near the State Hall (suggestion)', [['Schatzkammer (Imperial Treasury)', 'Open 9 AM–5:30 PM on Dec 25', gm('Schatzkammer Wien Hofburg')], ['Kaisergruft (Imperial Crypt)', 'Open 10 AM–4 PM on Dec 25', gm('Kaisergruft Wien Neuer Markt')], ['Haus der Musik', 'Open 10 AM–10 PM on Dec 25', gm('Haus der Musik Wien')]]],
             ['Likely open on Christmas', [["Chen's 面", 'Krugerstraße 7', gm("Chen's Krugerstraße 7 Wien")],
                                           ['China Kitchen', 'Sichuan', gm('China Kitchen Wien Sichuan')],
