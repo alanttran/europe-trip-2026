@@ -275,12 +275,12 @@ window.TRIP = {
       eat: [['Schönbrunn Palace guide for Mom (中文)', [['Open the Schönbrunn guide', 'Room-by-room story of the palace tour, in Mandarin and English', 'schoenbrunn.html']]], ['Furniture museum guide for Mom (中文)', [['Open the furniture guide', 'Imperial furniture, styles and the Chinese lacquer story, in Mandarin and English', 'fm.html']]], ['Belvedere garden guide for Mom (中文)', [['Open the garden guide', 'Every statue and fountain, walking uphill, in Mandarin and English', 'belvedere-garden.html']]], ['Schönbrunn concert voucher', [['Open the voucher (PDF)', 'Times, venue map, doors 8:00, coat check; works offline once the app has loaded', 'schoenbrunn-concert.pdf']]], ['Nearby (suggestion)', [['Schönbrunn Christmas market', 'Parade Court in front of the palace, free, 10 AM–9 PM today. Go before the 5:15 tour; it closes before the concert ends', 'https://www.schoenbrunn.at/en/events/all-events/event/christmas-market-schoenbrunn-palace']]]] },
 
     { d: '2026-12-24', t: 'Christmas Eve', c: 'Vienna', pins: ['hil', 'ste'],
-      go: ['9:30 AM', '8:15 PM'], tip: 'Shopping by St. Stephen’s and a hotpot dinner.',
+      go: ['9:30 AM', '8:15 PM'], tip: 'Shopping by St. Stephen’s and hotpot at HuHu Hotpot.',
       safe: ['Emergency: 112, police 133, ambulance 144. Health advice line 1450.'],
       it: [['Morning', 'Skipped the Albertina (Monet to Picasso).'],
            ['Late morning', 'Souvenir shopping next to St. Stephen’s Cathedral.', 'ste'],
            ['Lunch', 'McDonald’s.'],
-           ['Evening', 'Christmas Eve hotpot dinner.'],
+           ['Evening', 'Christmas Eve hotpot dinner at HuHu Hotpot.'],
            ['11:45 PM', 'Bedtime: 8 h before the 7:45 AM wake-up.']],
       eat: [] },
 
