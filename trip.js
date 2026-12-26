@@ -312,6 +312,6 @@ window.TRIP = {
            ['Security', 'Expect a pat-down. It is routine, so just be prepared and keep your pockets and belts clear.', 'vie'],
            ['After security', 'Vienna Lounge is amazing and well worth trying if you can get in.', 'vie'],
            ['Afternoon', 'Flight home. We flew Vienna → London → Los Angeles.', 'vie'],
-           ['London layover', 'London Heathrow layover: prebook a lounge, since they can fill up. We liked Clubrooms (No1 Lounges): with Priority Pass it costs about £20 extra, but it is much more spacious and quiet, and the drinks are strong. It is very convenient if your layover is in Terminal 3.']] }
+           ['London layover', 'London Heathrow layover: prebook a lounge, since they can fill up. We liked Clubrooms (No1 Lounges): with Priority Pass it costs about £20 extra, but it is much more spacious and quiet, and the drinks are strong. It is very convenient if your layover is in Terminal 3. Food: the buffalo chicken wings were the best thing we had (very light sauce, nicely grilled), so we recommend them. The Cajun prawn tacos and the prawn cocktail were okay, nothing great but enough, and service was quick. The signature cocktail, the Skyline 75 (gin, lemon and sparkling wine), is good and strong.']] }
   ]
 };
