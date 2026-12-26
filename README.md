@@ -1,7 +1,7 @@
-# Central Europe winter trip (Dec 16–26, 2026)
+# Central Europe winter itinerary (Dec 16–26, 2026)
 
-A 3D map of the trip: Frankfurt → Nuremberg → Prague → Český Krumlov → Vienna.
-Pick a day to fly the map to that day's stops and see the plan and places to eat.
+A shareable day-by-day itinerary with a 3D map: Frankfurt → Nuremberg → Prague → Český Krumlov → Vienna.
+Written after the trip, with tips on what worked (and what to check first). Pick a day to fly the map to that day's stops.
 
 Live site: https://alanttran.github.io/europe-trip-2026/
 

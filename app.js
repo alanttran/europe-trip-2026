@@ -9,7 +9,7 @@ const ZHM = window.ZH || {}, ZU = window.ZH_UI || {};
 let LANG = 'en'; try { LANG = localStorage.getItem('lang') === 'zh' ? 'zh' : 'en'; } catch (e) {}
 const zh = () => LANG === 'zh';
 const zt = s => s.replace(/(\d{1,2}(?::\d{2})?)\s?AM/g, '上午$1').replace(/(\d{1,2}(?::\d{2})?)\s?PM/g, '下午$1');
-const tr = s => zh() ? zt(ZHM[s] || s) : s;
+const tr = s => zh() ? zt(ZHM[s] || ZU[s] || s) : s;
 const U = s => zh() ? (ZU[s] || s) : s;
 const fmt = s => pd(s).toLocaleDateString(zh() ? 'zh-CN' : 'en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 const dtab = s => { const d = pd(s); return zh() ? (d.getMonth() + 1) + '月' + d.getDate() + '日' : fmt(s).split(', ')[1]; };
@@ -41,7 +41,8 @@ const slotMins = it => { let prev = -1, off = 0; return it.map(r => { const m = 
 // stop numbers: order of first appearance in the day's timeline
 const stopNums = x => { const o = {}; let n = 0; x.it.forEach(r => { if (r[2] && !(r[2] in o)) o[r[2]] = ++n; }); (x.pins || []).forEach(id => { if (!(id in o)) o[id] = ++n; }); return o; };
 const narrowQ = matchMedia('(max-width:860px)');
-const todayIdx = DAYS.findIndex(x => pd(x.d).getTime() === today.getTime());
+// Shared itinerary: no live "today" mode, so every reader sees the whole plan.
+const todayIdx = -1;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ll = p => typeof p === 'string' ? P[p].ll : p;
 // Alternate plans: a day can list alts; PLAN[i] is the chosen alt index (-1 = main plan).
@@ -50,11 +51,9 @@ const D = i => { const x = DAYS[i], k = PLAN[i]; if (!x || !x.alts || k == null 
 
 // header countdown
 function countdown() {
-  const s = pd(T.start), e = pd(T.end), n = Math.round((s - today) / 864e5);
-  const cd = document.getElementById('cd'), cl = document.getElementById('cdl');
-  if (today < s) { cd.textContent = zh() ? n + '天' : n + (n === 1 ? ' day' : ' days'); cl.textContent = U('until we leave'); }
-  else if (today > e) { cd.textContent = U('Home'); cl.textContent = U('Trip complete'); }
-  else { cd.textContent = zh() ? '第' + todayIdx + '天' : 'Day ' + todayIdx; cl.textContent = U('Today: ') + tr(DAYS[todayIdx].c); }
+  const n = Math.round((pd(T.end) - pd(T.start)) / 864e5) + 1;
+  document.getElementById('cd').textContent = zh() ? n + '天' : n + ' days';
+  document.getElementById('cdl').textContent = U('5 cities');
 }
 
 // panel
