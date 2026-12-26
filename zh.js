@@ -12,7 +12,7 @@ window.ZH = {
 "Security": "安检",
 "Expect a pat-down. It is routine, so just be prepared and keep your pockets and belts clear.": "很可能会被搜身。这是例行检查,有心理准备就好,口袋和皮带上不要放东西。",
 "After security": "安检后",
-"Vienna Lounge is amazing and well worth trying if you can get in.": "维也纳贵宾室(Vienna Lounge)非常棒,有机会一定要体验。",
+"Vienna Lounge is amazing and well worth it if you can get in: it is huge, has plenty of alcohol, and the food offering is excellent.": "维也纳贵宾室(Vienna Lounge)非常棒,有机会进去很值得:空间超大,酒水很丰富,餐食也非常出色。",
 "Flight home. We flew Vienna → London → Los Angeles.": "飞回家。我们的路线是维也纳 → 伦敦 → 洛杉矶。",
 "Central Europe winter trip": "中欧冬季之旅",
 "Frankfurt Airport (FRA)": "法兰克福机场 (FRA)",
