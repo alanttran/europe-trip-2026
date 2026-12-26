@@ -1,6 +1,8 @@
 // Mandarin text for the trip site. Keys are the exact English strings in trip.js / app.js.
 // Place names show the Chinese name plus the original in parentheses so you can still search it on a map.
 window.ZH = {
+"London layover": "伦敦转机",
+"London Heathrow layover: prebook a lounge, since they can fill up. We liked Clubrooms (No1 Lounges): with Priority Pass it costs about £20 extra, but it is much more spacious and quiet, and the drinks are strong. It is very convenient if your layover is in Terminal 3.": "伦敦希思罗转机:建议提前预订贵宾室,因为可能会满。我们很喜欢 Clubrooms(No1 Lounges):用 Priority Pass 需另付约£20,但空间大得多也安静,酒也够劲。如果你在3号航站楼转机会非常方便。",
 "Overnight flight to Frankfurt. We flew San Diego → Denver → Frankfurt; pick whatever routing suits you.": "夜航飞往法兰克福。我们是圣迭戈 → 丹佛 → 法兰克福;请选适合你的航线。",
 "Departure and airport tips": "离境与机场小贴士",
 "Check out by 8:45 AM and be at VIE about 2½ h before departure. Budget time for tax refund, security (a pat-down is likely) and the lounge.": "8:45 AM前退房,起飞前约2½小时到维也纳机场。请给退税、安检(很可能被搜身)和贵宾室留出时间。",
